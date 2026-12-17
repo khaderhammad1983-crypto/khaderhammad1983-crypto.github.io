@@ -43,7 +43,7 @@ jobs:
       - name: Fetch news and build site
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL || 'practicalaitodaycontact@gmail.com' }}
           ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
         run: python build.py
       - name: Save new articles
