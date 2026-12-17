@@ -14,6 +14,7 @@ import hashlib
 import html
 import json
 import os
+import random
 import re
 import shutil
 import signal
@@ -366,35 +367,54 @@ def add_one(it, iid, key, articles, used_slugs, now):
 
 # ---------------------------------------------------------------- rendering
 COLORS = {"News": ("#2563eb", "#7c3aed"), "Tools": ("#059669", "#0ea5e9"),
-          "Tutorials": ("#d97706", "#dc2626"), "Research": ("#7c3aed", "#db2777"),
-          "Business": ("#0f766e", "#334155")}
+          "Tutorials": ("#ea580c", "#db2777"), "Research": ("#7c3aed", "#2563eb"),
+          "Business": ("#0f766e", "#1e3a8a")}
 E = html.escape
+
+LOGO_SVG = ('<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><defs>'
+            '<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/>'
+            '<stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>'
+            '<rect width="32" height="32" rx="9" fill="url(#lg)"/>'
+            '<path d="M16 6.5l2.5 6.5 6.5 2.5-6.5 2.5L16 24.5l-2.5-6.5L7 15.5l6.5-2.5z" fill="#fff"/></svg>')
 
 
 def hero_svg(a):
     c1, c2 = COLORS.get(a["category"], COLORS["News"])
-    words, lines, cur = a["title"].split(), [], ""
-    for w in words:
-        if len(cur) + len(w) + 1 > 30:
-            lines.append(cur)
-            cur = w
-        else:
-            cur = f"{cur} {w}".strip()
-    lines.append(cur)
-    lines = lines[:4]
-    y0 = 330 - (len(lines) - 1) * 34
-    tspans = "".join(f'<text x="80" y="{y0 + i * 68}" font-size="54" font-weight="700" fill="#fff" '
-                     f'font-family="Segoe UI,Arial,sans-serif">{E(l)}</text>' for i, l in enumerate(lines))
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">'
-            f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/>'
-            f'<stop offset="1" stop-color="{c2}"/></linearGradient></defs>'
-            f'<rect width="1200" height="630" fill="url(#g)"/>'
-            f'<circle cx="1050" cy="120" r="220" fill="#fff" opacity=".07"/>'
-            f'<circle cx="1120" cy="560" r="160" fill="#fff" opacity=".06"/>'
-            f'<text x="80" y="110" font-size="28" fill="#fff" opacity=".9" letter-spacing="3" '
-            f'font-family="Segoe UI,Arial,sans-serif">{E(a["category"].upper())}</text>{tspans}'
-            f'<text x="80" y="570" font-size="26" fill="#fff" opacity=".85" '
-            f'font-family="Segoe UI,Arial,sans-serif">{E(SITE_NAME)}</text></svg>')
+    rnd = random.Random(hashlib.md5(a["slug"].encode()).hexdigest())
+    pts = [(rnd.randint(60, 1140), rnd.randint(50, 580)) for _ in range(20)]
+    edges = set()
+    for i, (x, y) in enumerate(pts):
+        near = sorted(range(len(pts)), key=lambda j: (pts[j][0] - x) ** 2 + (pts[j][1] - y) ** 2)[1:3]
+        for j in near:
+            edges.add(tuple(sorted((i, j))))
+    lines = "".join(f'<line x1="{pts[i][0]}" y1="{pts[i][1]}" x2="{pts[j][0]}" y2="{pts[j][1]}"/>'
+                    for i, j in sorted(edges))
+    dots = "".join(f'<circle cx="{x}" cy="{y}" r="{rnd.choice([3, 4, 5, 7])}" '
+                   f'fill-opacity="{rnd.choice([0.45, 0.65, 0.9])}"/>' for x, y in pts)
+    gx1, gy1 = rnd.randint(150, 500), rnd.randint(100, 300)
+    gx2, gy2 = rnd.randint(700, 1100), rnd.randint(300, 560)
+    sx, sy, ss = rnd.randint(780, 1020), rnd.randint(170, 380), rnd.choice([1.6, 2.0, 2.4])
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">'
+            '<defs>'
+            f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/>'
+            f'<stop offset="1" stop-color="{c2}"/></linearGradient>'
+            '<radialGradient id="gl"><stop offset="0" stop-color="#fff" stop-opacity=".35"/>'
+            '<stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+            '<radialGradient id="dk"><stop offset="0" stop-color="#020617" stop-opacity=".45"/>'
+            '<stop offset="1" stop-color="#020617" stop-opacity="0"/></radialGradient>'
+            '<pattern id="gr" width="44" height="44" patternUnits="userSpaceOnUse">'
+            '<path d="M44 0H0V44" fill="none" stroke="#fff" stroke-opacity=".08"/></pattern>'
+            '</defs>'
+            '<rect width="1200" height="630" fill="url(#bg)"/>'
+            '<rect width="1200" height="630" fill="url(#gr)"/>'
+            f'<circle cx="{gx1}" cy="{gy1}" r="360" fill="url(#gl)"/>'
+            f'<circle cx="{gx2}" cy="{gy2}" r="420" fill="url(#dk)"/>'
+            f'<g stroke="#fff" stroke-opacity=".22" stroke-width="2">{lines}</g>'
+            f'<g fill="#fff">{dots}</g>'
+            f'<path transform="translate({sx} {sy}) scale({ss})" '
+            'd="M0-60l15 39 39 15-39 15L0 48l-15-39-39-15 39-15z" fill="#fff" fill-opacity=".9"/>'
+            f'<text x="1140" y="590" text-anchor="end" font-size="22" fill="#fff" fill-opacity=".7" '
+            f'letter-spacing="2" font-family="Segoe UI,Arial,sans-serif">{E(SITE_NAME.upper())}</text></svg>')
 
 
 def ad_slot(name):
@@ -405,12 +425,19 @@ def ad_slot(name):
     return f'<!-- ad slot: {name} -->'
 
 
-def page(title, desc, body, root, path, extra_head=""):
+def logo(root):
+    return (f'<a class="logo" href="{root}index.html" aria-label="{E(SITE_NAME)} home">{LOGO_SVG}'
+            f'<span>Practical<b>AI</b>Today</span></a>')
+
+
+def page(title, desc, body, root, path, extra_head="", active=""):
     canonical = f"{SITE_URL}/{path}" if SITE_URL else ""
     ads = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={E(ADSENSE_CLIENT)}" '
            f'crossorigin="anonymous"></script>') if ADSENSE_CLIENT else ""
-    nav = "".join(f'<a href="{root}category/{c.lower()}.html">{c}</a>' for c in CATEGORIES)
-    year = dt.date.today().year
+    nav = "".join(f'<a href="{root}category/{c.lower()}.html"{" class=on" if c == active else ""}>{c}</a>'
+                  for c in CATEGORIES)
+    cats = "".join(f'<li><a href="{root}category/{c.lower()}.html">{c}</a></li>' for c in CATEGORIES)
+    today = dt.date.today().strftime("%A, %B %d, %Y")
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -422,24 +449,31 @@ def page(title, desc, body, root, path, extra_head=""):
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:site_name" content="{E(SITE_NAME)}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{root}style.css">
 <link rel="alternate" type="application/rss+xml" title="{E(SITE_NAME)}" href="{root}feed.xml">
 {extra_head}{ads}
 </head>
 <body>
-<header class="top"><div class="wrap">
-<a class="brand" href="{root}index.html">{E(SITE_NAME)}</a>
-<nav>{nav}</nav>
+<div class="topbar"><div class="wrap"><span>{today}</span><span>{E(SITE_TAGLINE)}</span></div></div>
+<header class="site-head"><div class="wrap head-row">
+{logo(root)}
+<nav class="nav" aria-label="Sections">{nav}</nav>
 </div></header>
 <main class="wrap">
 {body}
 </main>
-<footer><div class="wrap">
-<p><strong>{E(SITE_NAME)}</strong> &middot; {E(SITE_TAGLINE)}</p>
-<p><a href="{root}about.html">About</a> &middot; <a href="{root}contact.html">Contact</a> &middot;
-<a href="{root}privacy.html">Privacy Policy</a> &middot; <a href="{root}terms.html">Terms of Use</a> &middot;
-<a href="{root}feed.xml">RSS</a></p>
-<p class="muted">&copy; 2026 Khader Hammad. All rights reserved. Articles are written with AI assistance and link to their original sources.</p>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand">{logo(root)}<p>{E(SITE_TAGLINE)} Clear, practical guides to the newest AI tools and ideas, with a link to every original source.</p></div>
+<div><h4>Sections</h4><ul>{cats}</ul></div>
+<div><h4>Site</h4><ul><li><a href="{root}about.html">About</a></li><li><a href="{root}contact.html">Contact</a></li>
+<li><a href="{root}privacy.html">Privacy Policy</a></li><li><a href="{root}terms.html">Terms of Use</a></li>
+<li><a href="{root}feed.xml">RSS feed</a></li></ul></div>
+</div>
+<div class="foot-bottom">&copy; 2026 Khader Hammad. All rights reserved. Articles are written with AI assistance and link to their original sources.</div>
 </div></footer>
 </body>
 </html>
@@ -453,13 +487,32 @@ def fmt_date(iso):
         return ""
 
 
+def read_time(a):
+    words = len(strip_tags(a.get("body", "")).split())
+    return f"{max(1, round(words / 220))} min read"
+
+
+def badge(cat, cls=""):
+    return f'<span class="badge b-{cat.lower()} {cls}">{E(cat)}</span>'
+
+
 def card(a, root, big=False):
-    cls = "card big" if big else "card"
-    return (f'<article class="{cls}"><a href="{root}articles/{a["slug"]}.html">'
-            f'<img src="{root}images/{a["slug"]}.svg" alt="{E(a["title"])}" loading="lazy" width="1200" height="630">'
-            f'</a><div class="card-body"><span class="tag">{E(a["category"])}</span>'
-            f'<h{2 if big else 3}><a href="{root}articles/{a["slug"]}.html">{E(a["title"])}</a></h{2 if big else 3}>'
-            f'<p>{E(a["meta"])}</p><time>{fmt_date(a["published"])}</time></div></article>')
+    url = f'{root}articles/{a["slug"]}.html'
+    img = f'<img src="{root}images/{a["slug"]}.svg" alt="" loading="lazy" width="1200" height="630">'
+    meta = f'<div class="meta"><time datetime="{E(a["published"])}">{fmt_date(a["published"])}</time><span>{read_time(a)}</span></div>'
+    if big:
+        eager = img.replace(' loading="lazy"', ' fetchpriority="high"')
+        return (f'<article class="lead-card">{eager}<div class="lead-text">'
+                f'{badge(a["category"], "glass")}<h1><a href="{url}">{E(a["title"])}</a></h1>'
+                f'<p>{E(a["meta"])}</p>{meta}</div></article>')
+    return (f'<article class="card"><div class="card-media">{img}{badge(a["category"], "glass")}</div>'
+            f'<div class="card-body"><h3><a href="{url}">{E(a["title"])}</a></h3>'
+            f'<p>{E(a["meta"])}</p>{meta}</div></article>')
+
+
+def rank_item(a, root):
+    return (f'<li><div>{badge(a["category"])}<h3><a href="{root}articles/{a["slug"]}.html">{E(a["title"])}</a></h3>'
+            f'<div class="meta"><span>{read_time(a)}</span></div></div></li>')
 
 
 def write(rel, content):
@@ -472,8 +525,10 @@ def write(rel, content):
 def render_article(a, articles):
     root = "../"
     related = [x for x in articles if x["category"] == a["category"] and x["slug"] != a["slug"]][:3]
+    if len(related) < 3:
+        related += [x for x in articles if x["slug"] != a["slug"] and x not in related][:3 - len(related)]
     take = "".join(f"<li>{E(t)}</li>" for t in a.get("takeaways", []))
-    tags = " ".join(f'<span class="chip">{E(t)}</span>' for t in a.get("tags", []))
+    tags = "".join(f'<span class="chip">#{E(t)}</span>' for t in a.get("tags", []))
     ld = json.dumps({
         "@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"],
         "description": a["meta"], "datePublished": a["published"], "dateModified": a["published"],
@@ -483,21 +538,25 @@ def render_article(a, articles):
         "mainEntityOfPage": f"{SITE_URL}/articles/{a['slug']}.html" if SITE_URL else "",
     }).replace("</", "<\\/")
     body = f"""<article class="post">
-<p class="crumbs"><a href="{root}index.html">Home</a> &rsaquo; <a href="{root}category/{a['category'].lower()}.html">{E(a['category'])}</a></p>
+<header class="post-head">
+<p class="crumbs"><a href="{root}index.html">Home</a> <span>/</span> <a href="{root}category/{a['category'].lower()}.html">{E(a['category'])}</a></p>
+{badge(a['category'])}
 <h1>{E(a['title'])}</h1>
-<p class="byline">{E(SITE_NAME)} Editorial &middot; <time datetime="{E(a['published'])}">{fmt_date(a['published'])}</time></p>
+<p class="dek">{E(a['meta'])}</p>
+<div class="byline"><span class="avatar" aria-hidden="true">{LOGO_SVG}</span><span><strong>{E(SITE_NAME)} Editorial</strong><br><time datetime="{E(a['published'])}">{fmt_date(a['published'])}</time> &middot; {read_time(a)}</span></div>
+</header>
 <img class="hero" src="{root}images/{a['slug']}.svg" alt="{E(a['title'])}" width="1200" height="630">
-{f'<div class="takeaways"><h2>Key takeaways</h2><ul>{take}</ul></div>' if take else ''}
+{f'<aside class="takeaways"><h2>Key takeaways</h2><ul>{take}</ul></aside>' if take else ''}
 {ad_slot('article-top')}
 <div class="content">{a['body']}</div>
 {ad_slot('article-bottom')}
-<div class="source"><strong>Source:</strong> <a href="{E(a['source_url'])}" rel="nofollow noopener" target="_blank">{E(a['source_title'])}</a> ({E(a['source_name'])})</div>
-<p>{tags}</p>
+<div class="source"><span class="src-icon" aria-hidden="true">&#8599;</span><div><strong>Original source</strong><br><a href="{E(a['source_url'])}" rel="nofollow noopener" target="_blank">{E(a['source_title'])}</a> <span class="muted">({E(a['source_name'])})</span></div></div>
+{f'<div class="chips">{tags}</div>' if tags else ''}
 </article>
-{'<section><h2>Related</h2><div class="grid">' + ''.join(card(r, root) for r in related) + '</div></section>' if related else ''}"""
+{'<section class="block"><div class="block-head"><h2>Keep reading</h2></div><div class="grid">' + ''.join(card(r, root) for r in related) + '</div></section>' if related else ''}"""
     write(f"articles/{a['slug']}.html",
           page(f"{a['title']} | {SITE_NAME}", a["meta"], body, root, f"articles/{a['slug']}.html",
-               f'<script type="application/ld+json">{ld}</script>\n'))
+               f'<script type="application/ld+json">{ld}</script>\n', active=a["category"]))
     write(f"images/{a['slug']}.svg", hero_svg(a))
 
 
@@ -508,28 +567,42 @@ def render_home(articles):
                 f'<p>Our first practical AI guides are on the way. Check back soon.</p></section>')
     else:
         lead, rest = articles[0], articles[1:]
+        top = rest[:4]
+        rail = (f'<aside class="rail"><h2>Top stories</h2><ol class="rank">'
+                f'{"".join(rank_item(a, root) for a in top)}</ol></aside>') if top else ""
+        latest = rest[4:13]
         sections = ""
         for c in CATEGORIES:
-            items = [a for a in rest if a["category"] == c][:6]
+            items = [a for a in rest if a["category"] == c][:3]
             if items:
-                sections += (f'<section><h2 class="sec"><a href="category/{c.lower()}.html">{c}</a></h2>'
+                sections += (f'<section class="block b-{c.lower()}"><div class="block-head"><h2>{c}</h2>'
+                             f'<a class="more" href="category/{c.lower()}.html">See all &rarr;</a></div>'
                              f'<div class="grid">{"".join(card(a, root) for a in items)}</div></section>')
-        latest = "".join(card(a, root) for a in rest[:6])
-        body = (f'<section class="lead">{card(lead, root, big=True)}</section>{ad_slot("home-top")}'
-                f'{"<section><h2 class=sec>Latest</h2><div class=grid>" + latest + "</div></section>" if latest else ""}'
-                f'{sections}')
+        body = (f'<section class="top-grid{" solo" if not rail else ""}">{card(lead, root, big=True)}{rail}</section>'
+                f'{ad_slot("home-top")}'
+                + (f'<section class="block"><div class="block-head"><h2>Latest</h2></div>'
+                   f'<div class="grid">{"".join(card(a, root) for a in latest)}</div></section>' if latest else "")
+                + sections)
     write("index.html", page(f"{SITE_NAME} - {SITE_TAGLINE}", SITE_TAGLINE, body, root, ""))
+
+
+CAT_DESC = {"News": "The biggest AI announcements, explained in plain English.",
+            "Tools": "New AI apps and features, and exactly how to put them to work.",
+            "Tutorials": "Step-by-step guides to get real results with AI.",
+            "Research": "New AI research and what it could mean for you.",
+            "Business": "How companies are using AI, and the lessons you can take from them."}
 
 
 def render_categories(articles):
     root = "../"
     for c in CATEGORIES:
         items = [a for a in articles if a["category"] == c]
-        grid = "".join(card(a, root) for a in items) or "<p>No articles in this section yet.</p>"
-        body = f'<h1>{c}</h1>{ad_slot("category-top")}<div class="grid">{grid}</div>'
+        grid = "".join(card(a, root) for a in items) or '<p class="empty">No articles in this section yet. New guides arrive every few hours.</p>'
+        body = (f'<header class="page-head b-{c.lower()}"><span class="kicker">Section</span><h1>{c}</h1>'
+                f'<p>{CAT_DESC.get(c, "")}</p></header>{ad_slot("category-top")}<div class="grid">{grid}</div>')
         write(f"category/{c.lower()}.html",
               page(f"{c} | {SITE_NAME}", f"The latest {c.lower()} from {SITE_NAME}.", body, root,
-                   f"category/{c.lower()}.html"))
+                   f"category/{c.lower()}.html", active=c))
 
 
 STATIC = {
@@ -637,6 +710,7 @@ def build():
     os.makedirs(OUT)
     shutil.copy(os.path.join(ROOT, "style.css"), os.path.join(OUT, "style.css"))
     write(".nojekyll", "")
+    write("favicon.svg", LOGO_SVG.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1))
     for a in articles:
         render_article(a, articles)
     render_home(articles)
