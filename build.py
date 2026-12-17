@@ -32,7 +32,7 @@ except Exception:
 
 # ---------------------------------------------------------------- settings
 SITE_NAME = "Practical AI Today"
-SITE_TAGLINE = "What's new in AI, and how to actually use it."
+SITE_TAGLINE = "New AI tools and features, and how to actually use them."
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
 CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "")
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", "")  # e.g. ca-pub-123..., empty until approved
@@ -41,16 +41,15 @@ MAX_AGE_DAYS = 4
 TIME_BUDGET = int(os.environ.get("TIME_BUDGET", "540"))  # seconds of news work per run
 START = time.time()
 GEMINI_MODELS = [m for m in os.environ.get("GEMINI_MODEL", "gemini-flash-latest,gemini-flash-lite-latest").split(",") if m]
-CATEGORIES = ["News", "Tools", "Tutorials", "Research", "Business"]
+CATEGORIES = ["Tools", "Features", "Guides", "Apps"]
 
 FEEDS = [
+    # where new AI tools and features are launched (not general tech news)
+    ("Product Hunt", "https://www.producthunt.com/feed?category=artificial-intelligence"),
     ("OpenAI", "https://openai.com/news/rss.xml"),
-    ("Google AI Blog", "https://blog.google/technology/ai/rss/"),
-    ("Hugging Face", "https://huggingface.co/blog/feed.xml"),
-    ("Ars Technica", "https://arstechnica.com/ai/feed/"),
-    ("TechCrunch", "https://techcrunch.com/category/artificial-intelligence/feed/"),
+    ("Google", "https://blog.google/technology/ai/rss/"),
     ("The Verge", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
-    ("VentureBeat", "https://venturebeat.com/category/ai/feed/"),
+    ("TechCrunch", "https://techcrunch.com/category/artificial-intelligence/feed/"),
 ]
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -176,33 +175,37 @@ def source_text(url):
 
 
 # ---------------------------------------------------------------- gemini
-PROMPT = """You are the editor of "{site}", an English website that explains new AI
-developments and shows readers how to use them in practice.
+PROMPT = """You are the editor of "{site}", an English website that shows readers NEW AI tools,
+NEW AI apps and NEW features in AI products, and exactly how to use them - like a practical
+"there's a new AI tool that does X, here is how to use it" post, written as a proper article.
 
-Write an ORIGINAL article (do not copy sentences from the source) based only on the
-facts in the source material below. Never invent numbers, quotes, prices, dates or
-features that are not in the source. If something is unknown, say so plainly.
+Write an ORIGINAL article (do not copy sentences from the source) based only on the facts in the
+source material below. Never invent numbers, prices, dates, steps, buttons or features that are not
+in the source. If something (like the price) is not in the source, say it is not stated.
 
-Audience: curious professionals and creators, not engineers. Clear, friendly,
-practical, no hype.
+Audience: everyday people, creators and small business owners. Clear, friendly, practical, no hype.
 
 Structure of article_html (use only <p>, <h2>, <h3>, <ul>, <ol>, <li>, <strong>, <em>, <code>, <blockquote>):
-1. A short intro paragraph: what happened and why it matters.
-2. <h2>What's new</h2> - the key facts.
-3. <h2>How to use it</h2> - concrete, numbered steps or ideas a reader can try today.
-   If it cannot be used yet, explain how to prepare or what to watch for.
-4. <h2>Who it's for</h2> - who benefits and any limits or costs mentioned in the source.
-5. <h2>The bottom line</h2> - one short paragraph.
-Length: 700 to 1000 words, with real depth: concrete steps, examples and limits taken from the source. Do not include links, images, the title, or a sources section.
+1. Intro paragraph: what the tool or feature is and the problem it solves, in plain words.
+2. <h2>What it does</h2> - the main capabilities, from the source.
+3. <h2>How to use it</h2> - numbered steps a reader can follow today (where to get it, what to click
+   or type, what you get back). Only steps supported by the source.
+4. <h2>3 ways to use it</h2> - three concrete, realistic examples (e.g. for a creator, a student,
+   a small business), each tied to what the tool actually does.
+5. <h2>Price and availability</h2> - free or paid, price, platforms, countries, waitlist - only as stated.
+6. <h2>Good to know</h2> - limits, privacy points, and one or two well-known alternatives if obvious.
+Length: 500 to 900 words. Do not pad: if the source has too few facts to explain how to use it,
+set "relevant" to false. Do not include links, images, the title, or a sources section.
 
 Return JSON only with these keys:
-"relevant": true ONLY if the story is about a specific AI tool, model, feature, update or technique
-  that readers can try today, sign up for, or clearly prepare to use. Set false for stories that are
-  mainly about politics, government, lawsuits, regulation, funding rounds, acquisitions, stock prices,
-  company drama, hiring or opinion pieces with nothing a reader can actually use,
-"title": SEO-friendly headline under 70 characters, not clickbait,
+"relevant": true ONLY if the source launches or updates a specific AI tool, app or feature that an
+  ordinary reader can use now or sign up for now. false for company news, strategy, funding, lawsuits,
+  politics, regulation, research papers, enterprise-only or partner-only programs, and opinion pieces,
+"product": the tool/app name plus the feature, short and canonical (e.g. "ChatGPT Skydive", "Adobe Photoshop generative AI toggle"),
+"title": headline under 70 characters naming the tool and what it does for the reader, not clickbait,
 "meta_description": 140-160 characters,
-"category": one of {cats},
+"category": one of {cats} - Tools: a new standalone AI tool or website; Features: a new feature inside
+  an existing product; Guides: a how-to for getting a result with AI; Apps: a new mobile or desktop app,
 "tags": 3 to 5 short lowercase tags,
 "key_takeaways": 3 short bullet strings,
 "article_html": the article.
@@ -350,6 +353,39 @@ def add_new_articles(articles):
     return added
 
 
+def product_key(name):
+    """Words that identify a tool, ignoring filler, so "ChatGPT's Skydive" matches "ChatGPT Skydive mode"."""
+    stop = {"the", "new", "ai", "app", "tool", "feature", "features", "mode", "update", "for", "and",
+            "with", "by", "in", "of", "on", "to", "a", "an", "s", "agent", "assistant"}
+    return {w for w in re.findall(r"[a-z0-9]+", (name or "").lower()) if w not in stop and len(w) > 1}
+
+
+def already_covered(product, articles, days=30):
+    """True if the same tool/feature was written about in the last `days` days (or was removed)."""
+    key = product_key(product)
+    if not key:
+        return False
+    removed = []
+    if os.path.exists(REMOVED_FILE):
+        with open(REMOVED_FILE, encoding="utf-8") as f:
+            removed = json.load(f)
+    now = dt.datetime.now(dt.timezone.utc)
+    for a in articles + removed:
+        other = product_key(a.get("product") or "")
+        if not other:
+            continue
+        if "published" in a:
+            try:
+                if (now - dt.datetime.fromisoformat(a["published"])).days > days:
+                    continue
+            except ValueError:
+                pass
+        overlap = len(key & other) / max(1, min(len(key), len(other)))
+        if overlap >= 0.6:
+            return True
+    return False
+
+
 def add_one(it, iid, key, articles, used_slugs, now):
         page = source_text(it["link"])
         if len(page) < 400 and len(it["summary"]) < 200:
@@ -365,8 +401,12 @@ def add_one(it, iid, key, articles, used_slugs, now):
                 raise RuntimeError("HTTP 429")
             return False
         body = sanitize(res.get("article_html", ""))
-        if not res.get("relevant") or len(strip_tags(body).split()) < 500:
+        if not res.get("relevant") or len(strip_tags(body).split()) < 400:
             log("skip (not relevant / too short):", it["title"])
+            return False
+        product = strip_tags(res.get("product") or "")[:80]
+        if already_covered(product, articles):
+            log("skip (tool already covered):", product)
             return False
         title = strip_tags(res.get("title") or it["title"])[:110]
         slug = slugify(title)
@@ -374,9 +414,9 @@ def add_one(it, iid, key, articles, used_slugs, now):
         while slug in used_slugs:
             slug, n = f"{base}-{n}", n + 1
         used_slugs.add(slug)
-        cat = res.get("category") if res.get("category") in CATEGORIES else "News"
+        cat = res.get("category") if res.get("category") in CATEGORIES else "Tools"
         articles.append({
-            "id": iid, "slug": slug, "title": title,
+            "id": iid, "slug": slug, "title": title, "product": product,
             "meta": strip_tags(res.get("meta_description", ""))[:170],
             "category": cat,
             "tags": [strip_tags(t)[:30] for t in (res.get("tags") or [])][:5],
@@ -533,9 +573,8 @@ def image_rel(a):
 
 
 # ---------------------------------------------------------------- rendering
-COLORS = {"News": ("#2563eb", "#7c3aed"), "Tools": ("#059669", "#0ea5e9"),
-          "Tutorials": ("#ea580c", "#db2777"), "Research": ("#7c3aed", "#2563eb"),
-          "Business": ("#0f766e", "#1e3a8a")}
+COLORS = {"Tools": ("#059669", "#0ea5e9"), "Features": ("#7c3aed", "#2563eb"),
+          "Guides": ("#ea580c", "#db2777"), "Apps": ("#0f766e", "#1e3a8a")}
 E = html.escape
 
 LOGO_SVG = ('<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><defs>'
@@ -546,7 +585,7 @@ LOGO_SVG = ('<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
 
 
 def hero_svg(a, with_text=True):
-    c1, c2 = COLORS.get(a["category"], COLORS["News"])
+    c1, c2 = COLORS.get(a["category"], COLORS["Tools"])
     rnd = random.Random(hashlib.md5(a["slug"].encode()).hexdigest())
     pts = [(rnd.randint(60, 1140), rnd.randint(50, 580)) for _ in range(20)]
     edges = set()
@@ -816,11 +855,10 @@ def render_home(articles):
                              share_meta(lead_png)))
 
 
-CAT_DESC = {"News": "The biggest AI announcements, explained in plain English.",
-            "Tools": "New AI apps and features, and exactly how to put them to work.",
-            "Tutorials": "Step-by-step guides to get real results with AI.",
-            "Research": "New AI research and what it could mean for you.",
-            "Business": "How companies are using AI, and the lessons you can take from them."}
+CAT_DESC = {"Tools": "Brand-new AI tools and websites, and exactly how to use them.",
+            "Features": "New features in the AI apps you already use, and how to switch them on.",
+            "Guides": "Step-by-step guides to get real results with AI.",
+            "Apps": "New AI apps for your phone and computer, tried and explained."}
 
 
 def render_categories(articles):
@@ -837,14 +875,14 @@ def render_categories(articles):
 
 STATIC = {
     "about": ("About", f"""<h1>About {E(SITE_NAME)}</h1>
-<p>{E(SITE_NAME)} follows new developments in artificial intelligence and turns them into practical,
-plain-English guides. Every article answers two questions: <strong>what is new</strong>, and
-<strong>how can you actually use it</strong>.</p>
+<p>{E(SITE_NAME)} finds new AI tools, apps and features as they launch, and shows you exactly how to use
+them. Every article answers the same questions: <strong>what does it do</strong>, <strong>how do you use it,
+step by step</strong>, <strong>what can you use it for</strong>, and <strong>what does it cost</strong>.</p>
 <h2>How we work</h2>
-<p>We monitor announcements from AI companies, research labs and established technology publications.
-Each story is summarised and explained with the help of AI writing tools, then published with a clear link
-to the original source so you can check the facts yourself. We do not copy other publications' text or images;
-our illustrations are generated for this site.</p>
+<p>We follow launch pages, product announcements and established technology publications. Each article is
+written with the help of AI writing tools from the official information about the tool, then published with a
+clear link to the original source so you can check the facts yourself. We do not copy other publications' text
+or images; the illustrations on this site are made for it.</p>
 <h2>Corrections</h2>
 <p>If you spot a mistake, please tell us through the <a href="contact.html">contact page</a> and we will fix it.</p>"""),
     "contact": ("Contact", None),

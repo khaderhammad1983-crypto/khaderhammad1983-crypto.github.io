@@ -1,58 +1,10 @@
 [
  {
-  "id": "9536f9f14d7960b7",
-  "slug": "what-artists-taught-us-about-creative-ai-tools-in-2026",
-  "title": "What Artists Taught Us About Creative AI Tools in 2026",
-  "meta": "Discover four key lessons from artists and cultural institutions in 2026 on how generative AI tools can support human craft, style, and collaboration.",
-  "category": "News",
-  "tags": [
-   "ai tools",
-   "creativity",
-   "filmmaking",
-   "design",
-   "music"
-  ],
-  "takeaways": [
-   "AI tools can help reconstruct unrecorded history and lost moments when guided by strict historical accuracy.",
-   "Artists successfully customized models using their own hand-painted art to avoid generic AI aesthetics.",
-   "Creative professionals tested new workflows using shared digital spaces and pre-visualization tools."
-  ],
-  "body": "<p>Over the past year, technology teams collaborated directly with filmmakers, musicians, designers, and museum curators to understand how generative AI fits into real professional workflows. By working on live productions, studio recordings, and fashion ateliers, these groups discovered how technology can help translate human vision into craft while protecting artist rights, authorship, and control.</p>\n\n<h2>What's new</h2>\n<p>Insights from 2026 highlight four primary ways artists and cultural institutions are using generative tools:</p>\n<ul>\n  <li><strong>Reconstructing lost stories:</strong> Engineers and filmmakers used image restoration, pose control, and video-to-video tools to rebuild unrecorded historical moments, such as the day a couple first met 70 years ago, under the strict guidance of historical details.</li>\n  <li><strong>Preserving distinct artistic style:</strong> Rather than settling for a homogenized default look, directors and visual artists fine-tuned custom models on hand-painted concept art and tactile physical sculptures, turning AI into a directable medium that honors individual artistic voices.</li>\n  <li><strong>Matching creative rhythms:</strong> On hybrid film sets and in fashion pre-visualization, creators used tools to light environments, test fabrics, and preview runway staging without material waste, while leaving human vulnerability, comedic timing, and acting untouched.</li>\n  <li><strong>Collaborative environments:</strong> Creators showed that production thrives on shared digital studio timelines rather than solitary chat boxes, supporting ensemble workflows across film, design, and music.</li>\n</ul>\n\n<h2>How to use it</h2>\n<p>While the source material details custom collaborations rather than a public self-service software release, you can prepare your own creative workflows by adopting these practical lessons:</p>\n<ol>\n  <li><strong>Define your style first:</strong> Do not rely on default prompts. Gather your own hand-drawn sketches, reference materials, or physical art to train or guide visual models toward your unique aesthetic.</li>\n  <li><strong>Use AI for pre-visualization:</strong> Test ideas digitally before committing physical resources. Experiment with virtual staging, fabric options, or scene layouts to save time and reduce waste during production planning.</li>\n  <li><strong>Maintain human direction:</strong> Treat AI as an assistive instrument for augmentation rather than a crutch. Keep human intent, pacing, and emotional subtext firmly in control of the artist.</li>\n</ol>\n\n<h2>Who it's for</h2>\n<p>These developments benefit professional creators, filmmakers, musicians, fashion designers, and cultural institutions looking to scale their craft without losing their personal style. The source material does not mention specific public pricing, subscription tiers, or technical hardware requirements for general users, noting only that generative AI remains experimental and requires sustained technical support and human guidance.</p>\n\n<h2>The bottom line</h2>\n<p>Generative tools are most powerful when they follow human imagination and intent, helping artists bring unrecorded memories, distinct styles, and collaborative projects to life.</p>",
-  "source_title": "What artists taught us about creative tools in 2026",
-  "source_url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
-  "source_name": "Google AI Blog",
-  "published": "2026-12-17T16:37:12+00:00"
- },
- {
-  "id": "db43181a3d671b1e",
-  "slug": "google-to-let-schools-and-parents-turn-off-ai-in-search",
-  "title": "Google to Let Schools and Parents Turn Off AI in Search",
-  "meta": "Google will allow K-12 schools and parents to disable AI in Search following a $1 billion FTC settlement over children's online privacy and COPPA violations.",
-  "category": "News",
-  "tags": [
-   "google",
-   "ai",
-   "education",
-   "privacy",
-   "ftc"
-  ],
-  "takeaways": [
-   "Google will let K-12 school administrators disable AI features in Search.",
-   "Parents will also receive controls to manage child access to AI tools.",
-   "The policy shift follows a $1 billion FTC settlement involving COPPA."
-  ],
-  "body": "<p>Google has announced a major policy shift that will allow K-12 schools to disable artificial intelligence features within Google Search. This change comes after the tech giant previously argued that its search engine and AI were too tightly integrated to separate, marking a notable about-face for the company following regulatory pressure.</p>\n<h2>What's new</h2>\n<p>K-12 school administrators will soon be able to choose a version of Google Search that completely removes AI elements such as AI Overviews, AI Mode, and Google Lens. Instead, the search interface will revert to standard tabs for the web, images, videos, news, and books. Google is also extending similar management tools to parents so they can control child access to these AI capabilities.</p>\n<p>These updates are rolling out in the coming months following an agreement with the U.S. Federal Trade Commission (FTC). As part of the settlement, Google agreed to pay $1 billion to resolve agency claims that it violated the Children’s Online Privacy Protection Act (COPPA) by rolling out Gemini AI to users under 13 without getting parental consent. This agreement represents the largest settlement to date under COPPA, surpassing a previous $400 million settlement involving TikTok.</p>\n<h2>How to use it</h2>\n<ol>\n<li><strong>Wait for the rollout:</strong> The new administrative controls are scheduled to arrive in the months ahead.</li>\n<li><strong>Review current settings:</strong> School administrators and parents should watch for official updates from Google regarding education and family accounts.</li>\n<li><strong>Prepare to adjust controls:</strong> Once the features become available, administrators and parents will be able to opt for the AI-free version of Search to manage student and child exposure.</li>\n</ol>\n<h2>Who it's for</h2>\n<p>This update is designed specifically for K-12 school administrators, educators, and parents who want greater oversight over the technology children use. While the source notes the $1 billion penalty for Google, it does not mention any direct costs for schools or families to utilize the new management controls.</p>\n<h2>The bottom line</h2>\n<p>Google's decision to offer an AI-free Search option gives educators and families the practical control they requested, backed by a historic regulatory settlement regarding children's privacy.</p>",
-  "source_title": "Google will let schools switch off AI in Search after $1B FTC settlement",
-  "source_url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/",
-  "source_name": "TechCrunch",
-  "published": "2026-12-17T13:48:12+00:00"
- },
- {
   "id": "abd11cb3bd40f8e3",
   "slug": "adobe-adds-toggle-to-turn-off-generative-ai-in-creative-cloud",
   "title": "Adobe Adds Toggle to Turn Off Generative AI in Creative Cloud",
   "meta": "Learn how Adobe's new setting lets you disable generative AI features in Photoshop and Lightroom for better workflow control and transparency.",
-  "category": "Tools",
+  "category": "Features",
   "tags": [
    "adobe",
    "photoshop",
@@ -69,38 +21,15 @@
   "source_title": "Photoshop and Lightroom will let you disable generative AI",
   "source_url": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
   "source_name": "The Verge",
-  "published": "2026-12-17T13:48:12+00:00"
- },
- {
-  "id": "389fc7a5346d3435",
-  "slug": "meta-introduces-new-teen-safety-and-ai-features",
-  "title": "Meta Introduces New Teen Safety and AI Features",
-  "meta": "Explore Meta's new teen safety features on Instagram and Facebook, including break reminders, age-detection technology, and parental controls.",
-  "category": "News",
-  "tags": [
-   "meta",
-   "safety",
-   "instagram",
-   "facebook",
-   "parents"
-  ],
-  "takeaways": [
-   "Meta is rolling out 15-minute continuous usage break reminders for teens.",
-   "New age-detection technology and default time limits are being implemented.",
-   "Parents gain more control over feeds, notifications, and app access times."
-  ],
-  "body": "<p>Meta is introducing a fresh suite of safety features for teenage users across Instagram and Facebook following an August legal settlement of up to $18 billion with 29 U.S. state attorneys general. For creators, parents, and everyday users interested in digital wellness, these updates introduce automated limits and platform safeguards designed to manage screen time and content exposure for users aged 13 to 17.</p>\n\n<h2>What's new</h2>\n<p>The initial rollout brings several immediate changes for teen accounts, with additional updates scheduled for February. The platform changes include:</p>\n<ul>\n  <li><strong>Break reminders:</strong> Teens will see a reminder after 15 minutes of continuous usage, followed by extra prompts at 60 minutes and 90 minutes of total daily usage.</li>\n  <li><strong>Alternative nudges:</strong> If teens keep scrolling past their time limits, Meta will direct them toward features like Instagram's Projects to explore age-appropriate interests.</li>\n  <li><strong>Chronological feeds:</strong> Parents can set feeds to display posts from friends and followed accounts in chronological order by default, and Meta will prompt teens to choose this option if it is not enabled.</li>\n  <li><strong>Time restrictions:</strong> Apps will be blocked by default from midnight to 6 a.m., notifications will be muted between 10 p.m. and 7 a.m., and school-hour notifications (8 a.m. to 3 p.m.) will be muted except for direct messages and security alerts.</li>\n  <li><strong>Visual safeguards:</strong> Reaction counts will be hidden by default, and filters that mimic cosmetic surgery or extreme makeup effects will be restricted.</li>\n  <li><strong>Age detection and multiple accounts:</strong> Meta globally expanded age-detection technology to stop teens from posing as adults and will notify parents if a teen attempts to create multiple accounts.</li>\n</ul>\n\n<h2>How to use it</h2>\n<ol>\n  <li>Watch for the initial safety features arriving in participating U.S. states by the end of the month.</li>\n  <li>Prepare for upcoming changes next year, when parents will be able to set a default two-hour daily usage limit across both Instagram and Facebook.</li>\n  <li>Review parent dashboard controls to adjust default time limits, manage direct messaging restrictions, and configure chronological feed preferences.</li>\n  <li>Monitor notifications and automated breaks as they integrate into daily app routines.</li>\n</ol>\n\n<h2>Who it's for</h2>\n<p>These updates are specifically designed for teenagers aged 13 to 17 and their parents or guardians using Facebook and Instagram in participating U.S. states. Parents benefit from enhanced oversight tools, while teens experience automated boundaries. The source does not mention direct costs for users, though the rollout is tied to a massive legal settlement and includes provisions where parts of the settlement money are contingent on competitors like TikTok and YouTube adopting similar rules.</p>\n\n<h2>The bottom line</h2>\n<p>Meta's latest safety update brings structured screen-time limits, stricter night-time lockouts, and improved parental controls to Facebook and Instagram, aiming to create a more secure digital environment for young users.</p>",
-  "source_title": "Meta adds teen safety features, including 15-minute break reminders, after $18B settlement",
-  "source_url": "https://techcrunch.com/2026/12/16/meta-adds-teen-safety-features-including-15-minute-break-reminders-after-18b-settlement/",
-  "source_name": "TechCrunch",
-  "published": "2026-12-17T13:48:12+00:00"
+  "published": "2026-12-17T13:48:12+00:00",
+  "product": "Adobe Photoshop Lightroom generative AI toggle"
  },
  {
   "id": "3e457bc6400d79a1",
   "slug": "exploring-chatgpt-s-skydive-desktop-voice-control",
   "title": "Exploring ChatGPT's Skydive Desktop Voice Control",
   "meta": "Discover ChatGPT's Skydive desktop voice control feature for macOS. Learn how it works, what it costs, and how it helps you complete tasks.",
-  "category": "Tools",
+  "category": "Features",
   "tags": [
    "chatgpt",
    "ai assistant",
@@ -117,131 +46,15 @@
   "source_title": "ChatGPT’s Skydive is a wild vision of the AI computer future",
   "source_url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
   "source_name": "The Verge",
-  "published": "2026-12-17T13:48:12+00:00"
- },
- {
-  "id": "d475ccd61a368a39",
-  "slug": "google-launches-titanium-its-first-dedicated-cyber-model",
-  "title": "Google Launches Titanium, Its First Dedicated Cyber Model",
-  "meta": "Google introduces Titanium, its first dedicated frontier cybersecurity model designed for vulnerability discovery, patching, and malware reverse engineering.",
-  "category": "News",
-  "tags": [
-   "google",
-   "cybersecurity",
-   "ai",
-   "titanium",
-   "vulnerabilities"
-  ],
-  "takeaways": [
-   "Google has launched Titanium, its first dedicated cybersecurity frontier model.",
-   "The model handles seven security areas, including vulnerability discovery and malware reverse engineering.",
-   "Titanium is currently available only to a small group of partner organizations through a limited release."
-  ],
-  "body": "<p>Google has officially introduced Titanium, its very first dedicated cybersecurity frontier model. Built to handle complex security workflows, the model aims to help defenders keep pace as malicious actors increasingly turn to automated, AI-driven attacks.</p>\n\n<h2>What's new</h2>\n<p>Google describes Titanium as a state-of-the-art system designed specifically to tackle seven major security tasks:</p>\n<ul>\n  <li>Vulnerability discovery</li>\n  <li>Exploitation</li>\n  <li>Penetration testing</li>\n  <li>Bug patching</li>\n  <li>Malware reverse engineering</li>\n  <li>Security operations assistance</li>\n  <li>AI red teaming</li>\n</ul>\n<p>According to Google, the model outperforms rival cyber tools like OpenAI's GPT Astra and Anthropic's Claude Fable on prominent industry benchmarks such as WebExploitBench, SRE Bench, and SEC-bench Pro. In an early test involving five cybersecurity research groups, users leveraged Titanium to uncover over 100 zero-day vulnerabilities across critical internet systems in just 48 hours.</p>\n\n<h2>How to use it</h2>\n<p>Because Titanium is not currently available to the general public, everyday users and creators cannot simply log in and try it out today. Instead, Google has released the model to a small, selective group of partner organizations.</p>\n<ol>\n  <li><strong>Watch for expanded access:</strong> Monitor Google's security updates to see when or if the tool becomes available to a wider professional audience.</li>\n  <li><strong>Explore the Fairwind program:</strong> Google has expanded its trusted partner initiative, adding a new tier called Fairwind Beacon specifically for critical infrastructure defense and specialized security testing.</li>\n  <li><strong>Prepare your team:</strong> Focus on understanding how AI-driven security workflows and automated defense tools fit into your current organizational security posture.</li>\n</ol>\n\n<h2>Who it's for</h2>\n<p>Titanium is built for advanced cybersecurity professionals, select government entities, red team parties, and critical infrastructure operators. Participation in the newly formed Fairwind Beacon tier is strictly limited to these specialized groups. Pricing details were not disclosed in the source material.</p>\n\n<h2>The bottom line</h2>\n<p>Google's Titanium marks a significant step into dedicated cybersecurity frontier models, offering powerful capabilities for defense as automated cyber threats continue to grow.</p>",
-  "source_title": "Google launches Titanium, its first dedicated frontier cyber model",
-  "source_url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
-  "source_name": "TechCrunch",
-  "published": "2026-12-17T13:40:48+00:00"
- },
- {
-  "id": "b58f395e0bf10354",
-  "slug": "openai-focuses-on-simpler-ai-agents-for-2027",
-  "title": "OpenAI Focuses on Simpler AI Agents for 2027",
-  "meta": "Discover OpenAI's strategy for 2027, focusing on streamlined AI agents, enterprise tools, and safety as the industry shifts toward practical simplicity.",
-  "category": "News",
-  "tags": [
-   "openai",
-   "ai agents",
-   "chatgpt",
-   "enterprise ai"
-  ],
-  "takeaways": [
-   "OpenAI plans to make agentic AI simpler and more streamlined in 2027.",
-   "The focus shifts toward integrating features into a single interface like ChatGPT and expanding enterprise tools.",
-   "Growing safety challenges and vulnerabilities will remain a major priority to address."
-  ],
-  "body": "<p>The tech industry has spent recent years moving through phases of AI development—from ideation and experimentation to deployment and handling real-world tasks. Now, OpenAI is shifting its focus toward a new objective: making AI agents as simple as possible for everyday users. By streamlining the experience, the company hopes to expand its customer base and bring agentic tools into daily routines, even as public safety concerns and security challenges continue to loom.</p>\n\n<h2>What's new</h2>\n<p>According to Thibault Sottiaux, OpenAI's head of core products and platforms, the primary goal for the upcoming period is to streamline agentic AI. Rather than keeping features separate—much like how AI search was eventually brought directly into ChatGPT—the company aims to integrate multiple capabilities into a single interface, such as merging ChatGPT and ChatGPT Work.</p>\n<p>OpenAI is directing its resources toward key revenue drivers like enterprise solutions, coding tools, and personal work agents like Dots. Recent introductions include a computer use interface called Skydive. Company leadership notes that while advanced models are increasingly capable of scientific breakthroughs and solving complex problems, these same capabilities can also uncover long-standing software vulnerabilities, bringing cybersecurity and safety to the forefront.</p>\n\n<h2>How to use it</h2>\n<p>Because these streamlined agentic tools and interfaces are still rolling out or being prepared for future release, readers can take specific steps to prepare today:</p>\n<ol>\n  <li><strong>Consolidate your workflows:</strong> Look at the various standalone applications you use for writing code, searching, or organizing work, and practice managing them within unified platforms like ChatGPT.</li>\n  <li><strong>Watch for enterprise updates:</strong> If you manage a team, keep an eye out for OpenAI's upcoming enterprise-focused releases aimed at addressing specific business problem areas.</li>\n  <li><strong>Monitor security practices:</strong> Stay informed about software vulnerabilities and upcoming security tools designed to help maintain safer codebases.</li>\n</ol>\n\n<h2>Who it's for</h2>\n<p>These developments are designed for everyday professionals, creators, enterprises, and developers looking for frictionless ways to handle daily tasks like managing emails, ordering meals, booking travel, and writing code. However, the source mentions that building and deploying these advanced agents comes amid serious challenges, including ongoing safety incidents, cybersecurity risks, and complex regulatory landscapes that labs must navigate.</p>\n\n<h2>The bottom line</h2>\n<p>OpenAI's push for simplicity in 2027 marks a practical shift toward making AI agents genuinely useful for everyday tasks and enterprise clients, balancing powerful new capabilities with the pressing need for better security.</p>",
-  "source_title": "OpenAI thinks AI agents need to get simpler",
-  "source_url": "https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview",
-  "source_name": "The Verge",
-  "published": "2026-12-17T13:40:48+00:00"
- },
- {
-  "id": "3bf7f4bcfffbb288",
-  "slug": "how-match-maker-perfectted-scales-globally-with-openai",
-  "title": "How Match Maker PerfectTed Scales Globally with OpenAI",
-  "meta": "Learn how global matcha brand PerfectTed uses ChatGPT, Codex, and the OpenAI API to automate workflows, speed up campaigns, and scale its business.",
-  "category": "Business",
-  "tags": [
-   "openai",
-   "chatgpt",
-   "automation",
-   "business",
-   "ai tools"
-  ],
-  "takeaways": [
-   "PerfectTed uses ChatGPT and the OpenAI API to scale its global matcha brand.",
-   "Automation has returned roughly 600 hours to the events team.",
-   "Staff across departments use AI for tasks like design mock-ups and market research."
-  ],
-  "body": "<p>Growing a global beverage brand requires rapid execution, creative design, and efficient logistics. Matcha brand PerfectTed has turned to OpenAI technology, including ChatGPT, Codex, and the OpenAI API, to help its team scale operations, handle complex marketing campaigns, and automate routine tasks as the company expands internationally.</p>\n\n<h2>What's new</h2>\n<p>PerfectTed, a matcha company reaching over 50,000 locations in more than 50 countries, has integrated OpenAI tools across various departments to support its growth toward a targeted $100 million ARR by the end of 2026. Co-founded by Marisa Poster, the company employs around 90 people and is preparing for a nationwide US supermarket and café launch in January 2027.</p>\n<p>Key developments and metrics from their AI adoption include:</p>\n<ul>\n  <li><strong>High Engagement:</strong> The team recorded more than 84,000 ChatGPT interactions in 2026, with usage more than doubling between January and November.</li>\n  <li><strong>Time Savings:</strong> By using an automated agent built with the OpenAI API and Codex to handle sampling requests and connect with logistics tools, the events team recovered about 600 hours of work.</li>\n  <li><strong>Creative Workflows:</strong> Staff use ChatGPT for generating visual mock-ups for photo shoots, turning hand-drawn product sketches into technical drawings, and conducting market research across international regions.</li>\n  <li><strong>Internal Culture:</strong> An internal network of automation champions now represents 10% of the organization, supported by daily tech office hours and weekly sharing sessions.</li>\n</ul>\n\n<h2>How to use it</h2>\n<p>If you want to apply similar practical AI methods in your own organization, you can follow these concrete steps inspired by PerfectTed's approach:</p>\n<ol>\n  <li><strong>Act as a thought partner:</strong> Use ChatGPT to articulate thoughts, challenge your own assumptions, and pressure-test business decisions before starting a new project.</li>\n  <li><strong>Brainstorm visual concepts:</strong> Describe ideas via voice notes or text prompts to generate creative inspiration, design references, or detailed shot plans for marketing campaigns.</li>\n  <li><strong>Bridge technical gaps:</strong> Take hand-drawn sketches of product ideas or packaging and use AI to translate them into structured concepts or technical drawings for suppliers.</li>\n  <li><strong>Automate repetitive workflows:</strong> Connect forms to agents or use coding assistants to link incoming requests with your existing tracking, warehousing, and logistics tools to eliminate manual copy-pasting.</li>\n  <li><strong>Build internal support:</strong> Encourage colleagues to view their roles as lists of problems to solve, creating regular spaces to share successful AI experiments and failures.</li>\n</ol>\n\n<h2>Who it's for</h2>\n<p>This approach benefits growing companies, creators, marketers, and operations teams looking to remove traditional barriers to entry for large campaigns and streamline administrative tasks. While the source text highlights the use of ChatGPT, Codex, and the OpenAI API, it does not mention specific software subscription prices or exact tool fees beyond noting the company's significant business scale and internal staffing investments.</p>\n\n<h2>The bottom line</h2>\n<p>By treating AI as a practical thought partner and automation engine, PerfectTed has empowered its staff to think bigger, execute campaigns faster, and free up hundreds of hours for more meaningful work.</p>",
-  "source_title": "PerfectTed is making AI everyone’s advantage",
-  "source_url": "https://openai.com/business/customer-stories/perfectted",
-  "source_name": "OpenAI",
-  "published": "2026-12-17T13:34:26+00:00"
- },
- {
-  "id": "24e793dbe03aa6fc",
-  "slug": "meta-s-muse-ai-agent-arrives-on-smart-glasses-in-the-us",
-  "title": "Meta's Muse AI Agent Arrives on Smart Glasses in the US",
-  "meta": "Meta's AI agent Muse is rolling out to smart glasses in the US, bringing personalized voice interactions, third-party services, and cross-device continuity.",
-  "category": "News",
-  "tags": [
-   "meta",
-   "ai agent",
-   "smart glasses",
-   "wearable tech"
-  ],
-  "takeaways": [
-   "Meta's AI agent Muse is rolling out in beta for smart glasses users in the US.",
-   "Muse allows for natural voice conversations, custom wake words, and third-party app connections.",
-   "The agent can utilize the glasses' camera and microphone to handle tasks in the background."
-  ],
-  "body": "<p>Meta's AI agent, Muse, is officially rolling out to Meta smart glasses in the United States. This update brings a higher level of personalization and connectivity to wearable technology, allowing users to interact with an AI agent seamlessly through natural voice conversations without needing to constantly pull out their phones.</p><h2>What's new</h2><p>Previously, Meta's smart glasses offered multimodal and conversational AI assistance, but the addition of Muse introduces significant upgrades. Muse is initially available in beta for users in the U.S. and brings several key features:</p><ul><li><strong>Custom Wake Words:</strong> Users can activate the agent using whatever name they choose to call their Muse.</li><li><strong>Cross-Device Continuity:</strong> The agent has access to your conversation histories on other devices, keeping your workflow connected.</li><li><strong>Third-Party Connectors:</strong> Muse can connect to third-party services and apps.</li><li><p><strong>Background Task Handling:</strong> Using the glasses' built-in camera and microphone, Muse can work on tasks in the background and check back in when finished.</p></li></ul><h2>How to use it</h2><p>Since the feature is currently rolling out in beta for U.S. users, you will want to check your Meta smart glasses and associated applications for updates. While specific instructions vary as the feature deploys, you can prepare by keeping these practical integration ideas in mind:</p><ol><li>Ensure your device software is up to date to receive the beta rollout.</li><li>Choose a custom wake word to activate your Muse agent naturally by voice.</li><li>Explore setting up third-party app connectors for tasks like logging meals, planning workouts, booking appointments, or identifying products you are looking at.</li><li>Remember that for sensitive information, Meta requires you to unlock your phone so the agent can access it safely.</li></ol><h2>Who it's for</h2><p>This update benefits everyday creators, professionals, and tech enthusiasts who already use Meta smart glasses and want a more integrated, hands-free assistant. However, users should keep limitations and privacy contexts in mind. Critics have raised concerns about the discreet nature of smart glasses cameras, which have historically faced backlash for being used to record strangers without consent. Meta addresses hardware tampering by disabling the camera if a user tries to block the LED recording light that signals the camera is active. Additionally, users must unlock their phones to let Muse access sensitive information.</p><h2>The bottom line</h2><p>The arrival of Muse on Meta smart glasses bridges the gap between wearable tech and advanced AI agents, offering a hands-free way to manage daily tasks through natural conversation.</p>",
-  "source_title": "Muse arrives on Meta AI glasses in the US",
-  "source_url": "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/",
-  "source_name": "TechCrunch",
-  "published": "2026-12-17T13:34:26+00:00"
- },
- {
-  "id": "82b4cc9627bfeb53",
-  "slug": "why-businesses-are-turning-to-open-models-to-cut-ai-costs",
-  "title": "Why Businesses Are Turning to Open Models to Cut AI Costs",
-  "meta": "Skyrocketing token bills are pushing companies toward open-weights models. Learn how organizations balance open and frontier AI to rein in costs.",
-  "category": "Business",
-  "tags": [
-   "open source ai",
-   "llm",
-   "ai costs",
-   "cloud computing"
-  ],
-  "takeaways": [
-   "High token costs from running agentic workflows on proprietary models are squeezing company budgets.",
-   "Capable open-weights alternatives, such as GLM-5.3, are delivering strong results at a fraction of the cost.",
-   "Organizations are shifting to a hybrid model, reserving expensive frontier systems for tasks that truly require them."
-  ],
-  "body": "<p>Running autonomous AI agents and automated workflows can quickly become expensive. As businesses rely heavily on advanced proprietary models for software development and data analysis, token expenses have skyrocketed. In response, organizations are increasingly turning to capable open-weights models to slash daily operating expenses while keeping powerful proprietary systems reserved only for the most challenging tasks.</p><h2>What's new</h2><p>Throughout recent months, the adoption of long-running, agentic AI workflows has highlighted a serious economic challenge: relying exclusively on cutting-edge proprietary services from providers like Anthropic and OpenAI is rapidly draining enterprise budgets. For example, Uber spent its entire yearly cloud allocation on Anthropic services by April, while Salesforce projected spending $300 million on Anthropic models alone before reining in employee AI expenses.</p><p>At the same time, open-weights alternatives—including models from frontier labs such as GLM-5.3—have advanced significantly. While slightly trailing the absolute bleeding edge, these models have crossed the threshold into practical everyday usefulness at a fraction of the inference cost.</p><p>Companies are demonstrating that this transition works in practice. At software firm Red Hat, engineers deployed GLM-5.3 locally using a Kubernetes-based inference stack called <code>llm-d</code> paired with Nvidia H100 GPUs. By establishing an individual inference quota of $300 per month, the company saw more than 70 percent of its internal AI traffic move to the open-weights alternative within two weeks as team members realized they did not require top-tier frontier models for every task.</p><h2>How to use it</h2><p>You do not need to replace your entire technology stack overnight to manage costs. Instead, follow a structured approach to evaluate where open-weights models fit into your current workflow:</p><ol><li><strong>Audit your current token expenses:</strong> Review team invoices to identify which projects and recurring background agents consume the largest volume of tokens each month.</li><li><strong>Set usage budgets and quotas:</strong> Follow the example set by enterprises and institute per-seat or per-department monthly spending limits to prevent runaway automated spending.</li><li><strong>Categorize tasks by complexity:</strong> Reserve frontier models like Anthropic's Opus 4.5 for high-stakes, multi-step code generation or deep analysis, while routing standard queries, summaries, and routine automated steps to lighter alternatives.</li><li><strong>Evaluate open-weights alternatives:</strong> Pilot capable open-weights options like GLM-5.3 on secondary workflows to see if the output satisfies your quality standards.</li><li><strong>Choose your hosting model:</strong> Determine whether your team has the internal expertise and hardware (such as dedicated Nvidia GPUs) to run an open stack like <code>llm-d</code>, or if using a cheaper third-party cloud hosting provider fits your operational capabilities better.</li></ol><h2>Who it's for</h2><p>This approach is built for teams, business operators, and creators who are already using agentic AI workflows or automated assistants but are struggling with unsustainable monthly token bills. It provides immediate relief for organizations looking to scale their automated output without expanding their operational expenditure linearly.</p><p>However, running open-weights systems independently does come with practical constraints. Hosting these models internally requires technical knowledge of deployment tools and direct access to high-performance hardware, such as Nvidia H100 GPUs. Organizations that lack specialized infrastructure teams may need to rely on third-party cloud hosts to deploy open-weights models rather than managing the hardware directly.</p><h2>The bottom line</h2><p>The future of practical AI is not an all-or-nothing choice between proprietary giants and open systems. By adopting a pragmatic hybrid approach that pairs open-weights models for routine tasks with top-tier commercial models for complex challenges, organizations can keep their AI workflows sustainable and affordable.</p>",
-  "source_title": "Open models had a moment this year: Here's what you need to know about them.",
-  "source_url": "https://arstechnica.com/ai/2026/12/open-models-had-a-moment-this-year-heres-what-you-need-to-know-about-them/",
-  "source_name": "Ars Technica",
-  "published": "2026-12-17T12:26:36+00:00"
+  "published": "2026-12-17T13:48:12+00:00",
+  "product": "ChatGPT Skydive"
  },
  {
   "id": "624cc6e8f0812054",
   "slug": "meta-adds-image-and-video-creation-to-muse-ai-agent",
   "title": "Meta Adds Image and Video Creation to Muse AI Agent",
   "meta": "Meta has upgraded its Muse agent with new video and image generation models, allowing creators to generate, edit, and chain clips together.",
-  "category": "Tools",
+  "category": "Features",
   "tags": [
    "meta",
    "muse",
@@ -257,6 +70,7 @@
   "source_title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
   "source_url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
   "source_name": "TechCrunch",
-  "published": "2026-12-17T12:26:36+00:00"
+  "published": "2026-12-17T12:26:36+00:00",
+  "product": "Meta Muse image and video generation"
  }
 ]

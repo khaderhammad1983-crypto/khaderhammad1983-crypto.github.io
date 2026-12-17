@@ -52,6 +52,7 @@ main.wrap{padding-top:28px;padding-bottom:64px}
 /* category colours */
 .b-news{--c:var(--c-news)}.b-tools{--c:var(--c-tools)}.b-tutorials{--c:var(--c-tutorials)}
 .b-research{--c:var(--c-research)}.b-business{--c:var(--c-business)}
+.b-features{--c:var(--c-research)}.b-guides{--c:var(--c-tutorials)}.b-apps{--c:var(--c-business)}
 .badge{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--c,var(--accent))}
 .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,var(--accent))}
 .badge.glass{color:#fff;background:rgba(15,23,42,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
