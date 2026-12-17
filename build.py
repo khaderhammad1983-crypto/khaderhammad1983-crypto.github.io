@@ -401,7 +401,7 @@ def hero_svg(a):
                    f'fill-opacity="{rnd.choice([0.45, 0.65, 0.9])}"/>' for x, y in pts)
     gx1, gy1 = rnd.randint(150, 500), rnd.randint(100, 300)
     gx2, gy2 = rnd.randint(700, 1100), rnd.randint(300, 560)
-    sx, sy, ss = rnd.randint(860, 1060), rnd.randint(130, 230), rnd.choice([1.4, 1.7, 2.0])
+    sx, sy, ss = rnd.randint(700, 860), rnd.randint(130, 230), rnd.choice([1.4, 1.7, 2.0])
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">'
             '<defs>'
             f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/>'
