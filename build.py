@@ -204,6 +204,9 @@ Return JSON only with these keys:
   and stories mainly about controversy, misuse, privacy scares or what an AI "could be used for" against
   people. Never explain how to spy on people, guess passwords, get around safety limits or similar misuse,
 "product": the tool/app name plus the feature, short and canonical (e.g. "ChatGPT Skydive", "Adobe Photoshop generative AI toggle"),
+"tagline": what the tool does for the reader in at most 60 characters, plain words (e.g. "Build phone apps by describing them"),
+"price": short price line only as stated, e.g. "Free", "Free + paid plans", "From $20/mo", "Price not stated",
+"platforms": list of where it works, only as stated, from: "Web", "Windows", "Mac", "Linux", "iPhone", "Android", "Chrome",
 "official_url": the tool's own official website address if it appears in the source (e.g. https://lovable.dev), else "",
 "title": headline under 70 characters naming the tool and what it does for the reader, not clickbait,
 "meta_description": 140-160 characters,
@@ -421,6 +424,9 @@ def add_one(it, iid, key, articles, used_slugs, now):
         articles.append({
             "id": iid, "slug": slug, "title": title, "product": product,
             "tool_url": clean_url(res.get("official_url")),
+            "tagline": strip_tags(res.get("tagline") or "")[:70],
+            "price": strip_tags(res.get("price") or "Price not stated")[:40],
+            "platforms": [strip_tags(x)[:12] for x in (res.get("platforms") or [])][:7],
             "meta": strip_tags(res.get("meta_description", ""))[:170],
             "category": cat,
             "tags": [strip_tags(t)[:30] for t in (res.get("tags") or [])][:5],
@@ -693,8 +699,8 @@ def page(title, desc, body, root, path, extra_head="", active=""):
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:site_name" content="{E(SITE_NAME)}">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#4f46e5">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f1c">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{root}style.css">
 <link rel="alternate" type="application/rss+xml" title="{E(SITE_NAME)}" href="{root}feed.xml">
@@ -751,9 +757,39 @@ def card(a, root, big=False):
         return (f'<article class="lead-card">{eager}<div class="lead-text">'
                 f'{badge(a["category"], "glass")}<h1><a href="{url}">{E(a["title"])}</a></h1>'
                 f'<p>{E(a["meta"])}</p>{meta}</div></article>')
-    return (f'<article class="card"><div class="card-media">{img}{badge(a["category"], "glass")}</div>'
-            f'<div class="card-body"><h3><a href="{url}">{E(a["title"])}</a></h3>'
-            f'<p>{E(a["meta"])}</p>{meta}</div></article>')
+    return tool_card(a, root)
+
+
+CAT_EMOJI = {"Tools": "🧰", "Features": "✨", "Guides": "📘", "Apps": "📱"}
+
+
+def tool_icon(a, root, size=44):
+    dom = urllib.parse.urlparse(a.get("tool_url") or "").netloc
+    if dom:
+        return (f'<img class="t-icon" src="https://www.google.com/s2/favicons?domain={E(dom)}&amp;sz=128" '
+                f'alt="" width="{size}" height="{size}" loading="lazy">')
+    return f'<span class="t-icon t-icon-logo" aria-hidden="true">{LOGO_SVG}</span>'
+
+
+def tool_card(a, root):
+    """A compact tool card: icon, name, one-line pitch, picture, section, price, links."""
+    url = f'{root}articles/{a["slug"]}.html'
+    name = a.get("product") or a["title"]
+    pitch = a.get("tagline") or a["meta"]
+    site = (f'<a class="t-open" href="{E(a["tool_url"])}" target="_blank" rel="nofollow noopener" '
+            f'title="Open website" aria-label="Open {E(name)} website">&#8599;</a>') if a.get("tool_url") else ""
+    tags = "".join(f'<span class="pill">#{E(t)}</span>' for t in a.get("tags", [])[:2])
+    search = E(" ".join([name, a["title"], pitch, a["category"]] + a.get("tags", [])).lower())
+    return (f'<article class="tcard b-{a["category"].lower()}" data-search="{search}">'
+            f'<div class="t-head">{tool_icon(a, root)}<div class="t-name"><h3><a href="{url}">{E(name)}</a></h3>'
+            f'<p>{E(pitch)}</p></div>{site}</div>'
+            f'<a class="t-shot" href="{url}" tabindex="-1" aria-hidden="true">'
+            f'<img src="{root}{image_rel(a)}" alt="" loading="lazy" width="1200" height="630"></a>'
+            f'<div class="t-pills"><a class="pill cat" href="{root}category/{a["category"].lower()}.html">'
+            f'{CAT_EMOJI.get(a["category"], "")} {E(a["category"])}</a>{tags}</div>'
+            f'<div class="t-foot"><span><time datetime="{E(a["published"])}">{fmt_date(a["published"])}</time></span>'
+            f'<span class="t-price">{E(a.get("price") or "Price not stated")}</span></div>'
+            f'<a class="t-read" href="{url}">How to use it &rarr;</a></article>')
 
 
 def rank_item(a, root):
@@ -800,6 +836,19 @@ def share_meta(img_rel, kind="website"):
     return "\n".join(tags) + "\n"
 
 
+def tool_box(a, root):
+    name = a.get("product") or ""
+    if not name:
+        return ""
+    plats = "".join(f'<span class="pill">{E(x)}</span>' for x in a.get("platforms", []))
+    btn = (f'<a class="btn" href="{E(a["tool_url"])}" target="_blank" rel="nofollow noopener">Open {E(name)} &#8599;</a>'
+           if a.get("tool_url") else "")
+    return (f'<aside class="toolbox">{tool_icon(a, root, 56)}<div class="tb-main"><div class="tb-name">{E(name)}</div>'
+            f'<div class="tb-pitch">{E(a.get("tagline") or "")}</div>'
+            f'<div class="tb-facts"><span><b>Price</b> {E(a.get("price") or "Price not stated")}</span>'
+            f'{"<span><b>Works on</b> " + plats + "</span>" if plats else ""}</div></div>{btn}</aside>')
+
+
 def render_article(a, articles):
     root = "../"
     related = [x for x in articles if x["category"] == a["category"] and x["slug"] != a["slug"]][:3]
@@ -824,6 +873,7 @@ def render_article(a, articles):
 <p class="dek">{E(a['meta'])}</p>
 <div class="byline"><span class="avatar" aria-hidden="true">{LOGO_SVG}</span><span><strong>{E(SITE_NAME)} Editorial</strong><br><time datetime="{E(a['published'])}">{fmt_date(a['published'])}</time> &middot; {read_time(a)}</span></div>
 </header>
+{tool_box(a, root)}
 <img class="hero" src="{root}{image_rel(a)}" alt="{E(a['title'])}" width="1200" height="630">
 {photo_credit(a)}
 {f'<aside class="takeaways"><h2>Key takeaways</h2><ul>{take}</ul></aside>' if take else ''}
@@ -833,7 +883,7 @@ def render_article(a, articles):
 <div class="source"><span class="src-icon" aria-hidden="true">&#8599;</span><div><strong>Original source</strong><br><a href="{E(a['source_url'])}" rel="nofollow noopener" target="_blank">{E(a['source_title'])}</a> <span class="muted">({E(a['source_name'])})</span></div></div>
 {f'<div class="chips">{tags}</div>' if tags else ''}
 </article>
-{'<section class="block"><div class="block-head"><h2>Keep reading</h2></div><div class="grid">' + ''.join(card(r, root) for r in related) + '</div></section>' if related else ''}"""
+{'<section class="block"><div class="block-head"><h2>Keep reading</h2></div><div class="tgrid">' + ''.join(card(r, root) for r in related) + '</div></section>' if related else ''}"""
     write(f"articles/{a['slug']}.html",
           page(f"{a['title']} | {SITE_NAME}", a["meta"], body, root, f"articles/{a['slug']}.html",
                share_meta(png, "article") + f'<script type="application/ld+json">{ld}</script>\n',
@@ -842,32 +892,30 @@ def render_article(a, articles):
 
 def render_home(articles):
     root = ""
-    if not articles:
-        body = (f'<section class="intro"><h1>{E(SITE_NAME)}</h1><p>{E(SITE_TAGLINE)}</p>'
-                f'<p>Our first practical AI guides are on the way. Check back soon.</p></section>')
-    else:
-        lead, rest = articles[0], articles[1:]
-        # while the site is small, show every story as a picture card instead of a text-only list
-        top = rest[:4] if len(rest) >= 8 else []
-        rail = (f'<aside class="rail"><h2>Top stories</h2><ol class="rank">'
-                f'{"".join(rank_item(a, root) for a in top)}</ol></aside>') if top else ""
-        few = len(rest) <= 8
-        latest = rest[4:13] if top else rest[:9]
-        shown = {lead["slug"]} | {a["slug"] for a in top} | {a["slug"] for a in latest}
-        sections = ""
-        for c in ([] if few else CATEGORIES):
-            # category blocks only show stories not already on the page, so nothing appears twice
-            items = [a for a in rest if a["category"] == c and a["slug"] not in shown][:3]
-            shown |= {a["slug"] for a in items}
-            if items:
-                sections += (f'<section class="block b-{c.lower()}"><div class="block-head"><h2>{c}</h2>'
-                             f'<a class="more" href="category/{c.lower()}.html">See all &rarr;</a></div>'
-                             f'<div class="grid">{"".join(card(a, root) for a in items)}</div></section>')
-        body = (f'<section class="top-grid{" solo" if not rail else ""}">{card(lead, root, big=True)}{rail}</section>'
-                f'{ad_slot("home-top")}'
-                + (f'<section class="block"><div class="block-head"><h2>Latest</h2></div>'
-                   f'<div class="grid">{"".join(card(a, root) for a in latest)}</div></section>' if latest else "")
-                + sections)
+    counts = {c: sum(1 for a in articles if a["category"] == c) for c in CATEGORIES}
+    quick = "".join(f'<a class="qpill" href="category/{c.lower()}.html">{CAT_EMOJI.get(c, "")} {c} '
+                    f'<span>{counts[c]}</span></a>' for c in CATEGORIES)
+    hero = (f'<section class="hero-x"><p class="kick">{E(SITE_URL.replace("https://", "")) if SITE_URL else ""}</p>'
+            f'<h1>Practical AI Today</h1>'
+            f'<p class="sub">New AI tools and features, and exactly how to use them.</p>'
+            f'<div class="search"><input id="q" type="search" placeholder="Search tools, e.g. video, voice, apps..." '
+            f'aria-label="Search tools" autocomplete="off"><span aria-hidden="true">&#9906;</span></div>'
+            f'<div class="quick">{quick}</div></section>')
+    today = dt.date.today().isoformat()
+    n_today = sum(1 for a in articles if a["published"][:10] == today)
+    tabs = (f'<div class="tabs"><span class="tab on"><i class="dot"></i>Latest <b>{len(articles)}</b></span>'
+            f'<span class="tab">Today <b>{n_today}</b></span>'
+            + "".join(f'<a class="tab" href="category/{c.lower()}.html">{c} <b>{counts[c]}</b></a>' for c in CATEGORIES)
+            + '</div>')
+    grid = (f'<div class="tgrid" id="tools">{"".join(tool_card(a, root) for a in articles[:60])}</div>'
+            f'<p class="empty" id="noresults" hidden>No tools match your search yet.</p>') if articles else \
+        '<p class="empty">Our first AI tool guides are on the way. Check back soon.</p>'
+    script = ("<script>(function(){var q=document.getElementById('q');if(!q)return;"
+              "var cards=[].slice.call(document.querySelectorAll('.tcard'));var none=document.getElementById('noresults');"
+              "q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();var shown=0;"
+              "cards.forEach(function(c){var ok=!v||c.getAttribute('data-search').indexOf(v)>-1;c.hidden=!ok;if(ok)shown++;});"
+              "if(none)none.hidden=shown>0;});})();</script>")
+    body = hero + ad_slot("home-top") + tabs + grid + script
     lead_png = None
     if articles:
         for ext in ("jpg", "png"):
@@ -888,9 +936,9 @@ def render_categories(articles):
     root = "../"
     for c in CATEGORIES:
         items = [a for a in articles if a["category"] == c]
-        grid = "".join(card(a, root) for a in items) or '<p class="empty">No articles in this section yet. New guides arrive every few hours.</p>'
+        grid = "".join(card(a, root) for a in items) or '<p class="empty">No tools in this section yet. New guides arrive twice a day.</p>'
         body = (f'<header class="page-head b-{c.lower()}"><span class="kicker">Section</span><h1>{c}</h1>'
-                f'<p>{CAT_DESC.get(c, "")}</p></header>{ad_slot("category-top")}<div class="grid">{grid}</div>')
+                f'<p>{CAT_DESC.get(c, "")}</p></header>{ad_slot("category-top")}<div class="tgrid">{grid}</div>')
         write(f"category/{c.lower()}.html",
               page(f"{c} | {SITE_NAME}", f"The latest {c.lower()} from {SITE_NAME}.", body, root,
                    f"category/{c.lower()}.html", active=c))
