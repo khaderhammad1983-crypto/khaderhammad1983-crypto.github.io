@@ -1,5 +1,79 @@
 [
  {
+  "id": "314173d4f39dbf75",
+  "slug": "gpt-6-3-astra-what-it-can-do-and-viral-privacy-claims",
+  "title": "GPT-6.3 Astra: What It Can Do and Viral Privacy Claims",
+  "product": "OpenAI GPT-6.3 Astra",
+  "meta": "Explore OpenAI GPT-6.3 Astra's capabilities, viral privacy claims like lip-reading and document reassembly, testing results, price, and availability.",
+  "category": "Tools",
+  "tags": [
+   "gpt-6.3 astra",
+   "openai",
+   "ai privacy",
+   "ai tools"
+  ],
+  "takeaways": [
+   "Viral clips claim GPT-6.3 Astra can read lips, guess passwords, and reconstruct shredded documents.",
+   "Independent testing yielded mixed results, though some features like decoding handwriting via pen movement worked on high effort.",
+   "The model required high effort settings to decipher handwriting and involved significant manual effort for tasks like document reassembly."
+  ],
+  "body": "<p>OpenAI's flagship model, GPT-6.3 Astra, has sparked an explosion of viral clips across social media showcasing capabilities that raise significant privacy concerns. From interpreting hidden conversations through video footage to reconstructing shredded documents, the tool handles advanced visual reasoning tasks that ordinary users can test, leading to questions about data security and how easily models can bypass certain safeguards.</p>\n\n<h2>What it does</h2>\n<p>GPT-6.3 Astra possesses advanced visual reasoning capabilities that allow users to upload video or visual inputs for analysis. According to viral social media demonstrations and testing, the model has been used or tested for several complex tasks:</p>\n<ul>\n  <li><strong>Reading lips:</strong> Generating transcripts from video footage without audible dialogue by tracking speakers' lip movements.</li>\n  <li><strong>Guessing passwords:</strong> Attempting to estimate access codes or passwords from obscured video footage of screens.</li>\n  <li><strong>Deciphering handwriting:</strong> Ascertaining short written sentences verbatim based solely on the movement of a pen without viewing the notepad directly.</li>\n  <li><strong>Reassembling shredded documents:</strong> Reconstructing documents from visual scans of shredded pieces, though this requires substantial manual arrangement of the fragments.</li>\n</ul>\n\n<h2>How to use it</h2>\n<p>While specific interface elements can vary and some viral demonstrations do not automatically display standard layouts, users generally interact with the model by providing visual or video media alongside prompts.</p>\n<ol>\n  <li>Access OpenAI's GPT-6.3 Astra through available mainstream AI chatbot channels.</li>\n  <li>Upload video footage, scanned images, or visual inputs into the chat interface.</li>\n  <li>Adjust model settings to \"high\" effort or above if performing tasks like deciphering handwriting from pen movements, as lower settings may fail to generate accurate results.</li>\n  <li>Input prompts asking the model to analyze the footage, such as requesting what is written or spoken, keeping in mind that safety guardrails may trigger refusals or require rephrasing for certain requests.</li>\n  <li>Review the generated output, transcript, or analysis provided by the model.</li>\n</ol>\n\n<h2>3 ways to use it</h2>\n<p>Although safety and privacy concerns loom large over its viral features, users explore the model's visual reasoning for various experimental tasks:</p>\n<ul>\n  <li><strong>Content creators and researchers:</strong> Analyzing silent historical video clips or archival footage to experiment with visual speech and lip-movement tracking.</li>\n  <li><strong>Students and puzzle enthusiasts:</strong> Testing the model's spatial and visual reasoning limits by uploading complex visual data, such as jumbled fragments or puzzle pieces, to see if the AI can reconstruct them.</li>\n  <li><strong>Security and privacy testers:</strong> Evaluating how easily modern mainstream AI models can extract sensitive details—such as handwritten notes or obscured actions—from video inputs to better understand personal data vulnerabilities.</li>\n</ul>\n\n<h2>Price and availability</h2>\n<p>The exact pricing structure, subscription tiers, platform availability, and launch regions for GPT-6.3 Astra are not stated in the source material.</p>\n\n<h2>Good to know</h2>\n<p>Testing shows that GPT-6.3 Astra's performance varies widely compared to viral claims. For instance, password guessing attempts yielded near-random estimates or very low confidence levels during independent checks, and safety filters may initially refuse certain requests unless rephrased. Additionally, complex tasks like document reassembly require extensive manual labor—such as hours spent laying out shredded pieces for scanning—rather than instantaneous automation. Well-known alternatives in the broader AI space include mainstream multimodal chatbots from providers like Anthropic (Claude) and Google (Gemini).</p>",
+  "source_title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
+  "source_url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+  "source_name": "The Verge",
+  "published": "2026-12-17T19:46:10+00:00"
+ },
+ {
+  "id": "bd3f7bc849b7ce60",
+  "slug": "use-claude-s-quick-write-to-dictate-text-anywhere",
+  "title": "Use Claude's Quick Write to Dictate Text Anywhere",
+  "product": "Claude Desktop App Quick Write",
+  "meta": "Discover Claude's new quick write feature for the desktop app. Dictate text or generate drafts using speech directly in other apps and websites.",
+  "category": "Features",
+  "tags": [
+   "claude",
+   "dictation",
+   "ai tools",
+   "productivity",
+   "desktop app"
+  ],
+  "takeaways": [
+   "Quick write lets Claude type text as you speak directly into almost any desktop app or website.",
+   "Features include direct dictation via keyboard shortcut and a second shortcut to generate drafts automatically.",
+   "Audio is not stored or used to train AI models, and pricing details are not stated in the source."
+  ],
+  "body": "<p>Typing out long emails, documents, and messages across different applications can slow down your daily workflow. The new quick write beta feature in the Claude desktop app solves this friction by bringing speech-to-text capabilities directly into other programs and websites, letting you have the AI type text as you speak without manually copying dictations over.</p>\n\n<h2>What it does</h2>\n<p>Quick write allows you to use Claude's speech capabilities inside almost any other desktop app or website on Windows, Mac, and Linux. Instead of typing every word yourself, you can use a keyboard shortcut to dictate text as you speak. Alternatively, you can use a second shortcut to command Claude to generate a draft for you. Anthropic notes that the feature works nearly everywhere, except for terminal windows and password fields.</p>\n\n<h2>How to use it</h2>\n<ol>\n  <li>Open the Claude desktop app and navigate to settings.</li>\n  <li>Turn on the quick write feature.</li>\n  <li>Click into a text field in another app or website, such as an email draft box.</li>\n  <li>Hold the designated keyboard shortcut to start speaking, and let Claude type the text for you.</li>\n  <li>Use the second shortcut if you prefer to have Claude generate a draft for you instead of dictating word by word.</li>\n</ol>\n\n<h2>3 ways to use it</h2>\n<ul>\n  <li><strong>Small business owners:</strong> Dictate quick customer service replies or social media responses directly into your browser-based management tools without switching windows.</li>\n  <li><strong>Content creators:</strong> Draft video scripts and outline blog posts by speaking naturally straight into your preferred writing software.</li>\n  <li><strong>Students:</strong> Speak your thoughts directly into an online document or email assignment submission box to speed up the drafting process.</li>\n</ul>\n\n<h2>Price and availability</h2>\n<p>Quick write is available now in the Claude desktop app for Windows, Mac, and Linux. The source states it is available for Free, Pro, Max, and Ultra users. Specific pricing details are not stated.</p>\n\n<h2>Good to know</h2>\n<p>Anthropic states that quick write only listens while you hold down the shortcut and does not take screenshots. Your audio is never stored, and what you dictate or ask is not used to train AI models unless it gets flagged for a safety review. However, your requests and cleaned-up dictations are saved as text. If Claude needs to read unselected text in your window, it will ask first, unless you set it to always allow for that specific app or site. Well-known alternatives with speech-to-text integration include built-in operating system dictation tools and ChatGPT's desktop capabilities.</p>",
+  "source_title": "You can use Claude to dictate text in other apps and websites now",
+  "source_url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+  "source_name": "The Verge",
+  "published": "2026-12-17T19:46:10+00:00"
+ },
+ {
+  "id": "c202a2d7eca8cf87",
+  "slug": "lovable-lets-you-build-native-ios-and-android-apps-with-ai",
+  "title": "Lovable lets you build native iOS and Android apps with AI",
+  "product": "Lovable Native Mobile App Builder",
+  "meta": "Learn how to use Lovable's new feature to create, test, and submit native iOS and Android apps to app stores using simple text and voice prompts.",
+  "category": "Features",
+  "tags": [
+   "lovable",
+   "ai app builder",
+   "ios apps",
+   "android apps",
+   "vibe coding"
+  ],
+  "takeaways": [
+   "Lovable now supports building native iOS and Android apps alongside web apps.",
+   "Users can prompt the AI to handle creation, backend setup, testing, and store submission.",
+   "The feature uses regular credits, with a free promotion available for your first mobile app through the end of the year."
+  ],
+  "body": "<p>Building a mobile app for your business or creative project often requires expensive design and coding skills, plus a complicated app store submission process. Lovable has introduced a new feature that lets users vibe-code native iOS and Android apps using the same prompt-based experience previously reserved for web applications. Whether you want to turn an existing web app into a native app or start completely from scratch, this tool aims to handle everything from backend setup to store compliance.</p>\n\n<h2>What it does</h2>\n<p>The native app building feature integrates multiple steps of development into a single experience. Here is what it allows you to do:</p>\n<ul>\n  <li>Create a brand-new native iOS or Android app or convert an existing web app using voice or text prompts.</li>\n  <li>Build both the frontend interface—using Expo and React Native for a native look and feel—and the backend infrastructure.</li>\n  <li>Test apps directly on your own mobile phone.</li>\n  <li>Receive flags for store requirements as you work so you can address issues early.</li>\n  <li>Handle app store submission steps, including store listings, promotional text, privacy practices, and reviewer test accounts.</li>\n  <li>Paste feedback from app reviewers directly into Lovable so the AI can fix flagged issues.</li>\n</ul>\n\n<h2>How to use it</h2>\n<ol>\n  <li>Access Lovable through any of its subscription plans where the feature is now available.</li>\n  <li>Enter a text or voice prompt to describe the native iOS or Android app you want to build, or choose to convert an existing web app.</li>\n  <li>Develop the app and its backend by prompting the AI tool as you build out features.</li>\n  <li>Test the app directly on your own phone to check how it runs on native interface components.</li>\n  <li>Follow the platform's guidance to meet store requirements, address flagged items, and prepare your app store listing, screenshots, and reviewer test accounts.</li>\n  <li>Submit your app for distribution, and paste any reviewer feedback back into the platform if fixes are needed.</li>\n</ol>\n\n<h2>3 ways to use it</h2>\n<ul>\n  <li><strong>For small business owners:</strong> Turn an existing web-based customer portal or booking page into a native mobile app so clients can access your services directly from their phone screens.</li>\n  <li><strong>For creators:</strong> Build a custom portfolio or community hub app from scratch without writing code or learning complex mobile design software.</li>\n  <li><strong>For side-project builders:</strong> Rapidly prototype app ideas, test them on your device, and navigate the app store submission process with AI assistance.</li>\n</ul>\n\n<h2>Price and availability</h2>\n<p>The native app building feature is available across all of Lovable’s subscription plans. Building a native mobile app uses regular credits, just like building web apps. However, from now through the end of the year, adding your first mobile app is free (up to 20 credits, once per account). Specific prices for subscription plans are not stated.</p>\n\n<h2>Good to know</h2>\n<p>Preparing an app for the Apple App Store and Google Play Store traditionally involves tricky details like signing certificates, privacy declarations, and reviewer accounts. Lovable helps flag these requirements as you work. If an app reviewer rejects your submission or sends notes, you can paste those exact notes back into the tool to help it fix the flagged issues. Similar vibe-coding alternatives in this space include Replit and Anything.</p>",
+  "source_title": "Lovable now lets you vibe-code native iOS and Android apps",
+  "source_url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+  "source_name": "TechCrunch",
+  "published": "2026-12-17T19:46:10+00:00"
+ },
+ {
   "id": "abd11cb3bd40f8e3",
   "slug": "adobe-adds-toggle-to-turn-off-generative-ai-in-creative-cloud",
   "title": "Adobe Adds Toggle to Turn Off Generative AI in Creative Cloud",
