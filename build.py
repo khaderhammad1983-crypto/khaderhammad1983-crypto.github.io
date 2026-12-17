@@ -393,7 +393,7 @@ def hero_svg(a):
                    f'fill-opacity="{rnd.choice([0.45, 0.65, 0.9])}"/>' for x, y in pts)
     gx1, gy1 = rnd.randint(150, 500), rnd.randint(100, 300)
     gx2, gy2 = rnd.randint(700, 1100), rnd.randint(300, 560)
-    sx, sy, ss = rnd.randint(780, 1020), rnd.randint(170, 380), rnd.choice([1.6, 2.0, 2.4])
+    sx, sy, ss = rnd.randint(860, 1060), rnd.randint(130, 230), rnd.choice([1.4, 1.7, 2.0])
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">'
             '<defs>'
             f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/>'
@@ -413,8 +413,7 @@ def hero_svg(a):
             f'<g fill="#fff">{dots}</g>'
             f'<path transform="translate({sx} {sy}) scale({ss})" '
             'd="M0-60l15 39 39 15-39 15L0 48l-15-39-39-15 39-15z" fill="#fff" fill-opacity=".9"/>'
-            f'<text x="1140" y="590" text-anchor="end" font-size="22" fill="#fff" fill-opacity=".7" '
-            f'letter-spacing="2" font-family="Segoe UI,Arial,sans-serif">{E(SITE_NAME.upper())}</text></svg>')
+            '</svg>')
 
 
 def ad_slot(name):
@@ -570,9 +569,10 @@ def render_home(articles):
         top = rest[:4]
         rail = (f'<aside class="rail"><h2>Top stories</h2><ol class="rank">'
                 f'{"".join(rank_item(a, root) for a in top)}</ol></aside>') if top else ""
-        latest = rest[4:13]
+        few = len(rest) <= 8
+        latest = rest[:9] if few else rest[4:13]
         sections = ""
-        for c in CATEGORIES:
+        for c in ([] if few else CATEGORIES):
             items = [a for a in rest if a["category"] == c][:3]
             if items:
                 sections += (f'<section class="block b-{c.lower()}"><div class="block-head"><h2>{c}</h2>'
