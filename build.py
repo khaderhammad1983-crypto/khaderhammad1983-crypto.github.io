@@ -409,10 +409,35 @@ def load_credits():
     return {}
 
 
+# Company and product names bring up photos of buildings or founders, so search by topic instead.
+BRAND_WORDS = {"openai", "chatgpt", "google", "gemini", "meta", "facebook", "instagram", "adobe", "microsoft",
+               "copilot", "nvidia", "anthropic", "claude", "apple", "amazon", "aws", "x", "xai", "grok",
+               "tesla", "samsung", "ibm", "intel", "amd", "brex", "cognition", "deepmind", "mistral", "perplexity"}
+PEOPLE_WORDS = ("portrait", "ceo", "founder", "president", "minister", "senator", "headshot", "selfie",
+                "speaker", "keynote", "interview", "wikimania", "conference")
+
+
 def photo_queries(a):
-    qs = [t for t in a.get("tags", []) if len(t) > 2][:2]
+    qs = []
+    for t in a.get("tags", []):
+        words = [w for w in re.split(r"[^a-z0-9]+", t.lower()) if w and w not in BRAND_WORDS]
+        if words and len(" ".join(words)) > 2:
+            qs.append(" ".join(words))
+    qs = qs[:2]
     qs.append(GENERIC_QUERIES.get(a.get("category"), "artificial intelligence"))
     return qs
+
+
+def shrink(path):
+    """Keep photos light: at most 1600 px wide, good JPEG quality."""
+    try:
+        from PIL import Image
+        im = Image.open(path).convert("RGB")
+        if im.width > 1600:
+            im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
+        im.save(path, "JPEG", quality=82, optimize=True, progressive=True)
+    except Exception as e:
+        log("shrink skipped:", path, e)
 
 
 def add_photos(articles):
@@ -443,6 +468,9 @@ def add_photos(articles):
             for r in res:
                 if r.get("id") in used or not r.get("url"):
                     continue
+                about = " ".join([r.get("title") or ""] + [t.get("name", "") for t in (r.get("tags") or [])]).lower()
+                if any(w in about for w in PEOPLE_WORDS):
+                    continue
                 try:
                     data = fetch(r["url"], timeout=40)
                 except Exception:
@@ -451,6 +479,7 @@ def add_photos(articles):
                     continue
                 with open(photo_path(a), "wb") as f:
                     f.write(data)
+                shrink(photo_path(a))
                 credits[a["slug"]] = {k: r.get(k) for k in (
                     "id", "title", "creator", "creator_url", "license", "license_version",
                     "license_url", "foreign_landing_url", "attribution")}
