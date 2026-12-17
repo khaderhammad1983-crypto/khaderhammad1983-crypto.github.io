@@ -439,7 +439,7 @@ def page(title, desc, body, root, path, extra_head=""):
 <p><a href="{root}about.html">About</a> &middot; <a href="{root}contact.html">Contact</a> &middot;
 <a href="{root}privacy.html">Privacy Policy</a> &middot; <a href="{root}terms.html">Terms of Use</a> &middot;
 <a href="{root}feed.xml">RSS</a></p>
-<p class="muted">&copy; {year} {E(SITE_NAME)}. Articles are written with AI assistance and link to their original sources.</p>
+<p class="muted">&copy; 2026 Khader Hammad. All rights reserved. Articles are written with AI assistance and link to their original sources.</p>
 </div></footer>
 </body>
 </html>
@@ -580,8 +580,10 @@ content as professional, legal or financial advice.</p>
 <h2>Third-party products</h2>
 <p>We describe products and services made by other companies. Names and trademarks belong to their owners.
 Availability, prices and features can change at any time.</p>
-<h2>Content</h2>
-<p>You may share links to our articles. Please do not republish full articles without permission.</p>
+<h2>Copyright</h2>
+<p>&copy; 2026 Khader Hammad. All rights reserved. The articles, design and code of this website are protected by copyright.
+You may share links to our articles. You may not copy, republish, modify or reuse our articles, design or code, in whole or in part,
+without prior written permission.</p>
 <h2>Liability</h2>
 <p>The website is provided "as is" without warranties of any kind. We are not liable for any loss arising from
 the use of this website.</p>
