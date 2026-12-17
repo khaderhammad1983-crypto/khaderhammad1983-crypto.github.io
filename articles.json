@@ -1,5 +1,100 @@
 [
  {
+  "id": "3bf7f4bcfffbb288",
+  "slug": "how-match-maker-perfectted-scales-globally-with-openai",
+  "title": "How Match Maker PerfectTed Scales Globally with OpenAI",
+  "meta": "Learn how global matcha brand PerfectTed uses ChatGPT, Codex, and the OpenAI API to automate workflows, speed up campaigns, and scale its business.",
+  "category": "Business",
+  "tags": [
+   "openai",
+   "chatgpt",
+   "automation",
+   "business",
+   "ai tools"
+  ],
+  "takeaways": [
+   "PerfectTed uses ChatGPT and the OpenAI API to scale its global matcha brand.",
+   "Automation has returned roughly 600 hours to the events team.",
+   "Staff across departments use AI for tasks like design mock-ups and market research."
+  ],
+  "body": "<p>Growing a global beverage brand requires rapid execution, creative design, and efficient logistics. Matcha brand PerfectTed has turned to OpenAI technology, including ChatGPT, Codex, and the OpenAI API, to help its team scale operations, handle complex marketing campaigns, and automate routine tasks as the company expands internationally.</p>\n\n<h2>What's new</h2>\n<p>PerfectTed, a matcha company reaching over 50,000 locations in more than 50 countries, has integrated OpenAI tools across various departments to support its growth toward a targeted $100 million ARR by the end of 2026. Co-founded by Marisa Poster, the company employs around 90 people and is preparing for a nationwide US supermarket and café launch in January 2027.</p>\n<p>Key developments and metrics from their AI adoption include:</p>\n<ul>\n  <li><strong>High Engagement:</strong> The team recorded more than 84,000 ChatGPT interactions in 2026, with usage more than doubling between January and November.</li>\n  <li><strong>Time Savings:</strong> By using an automated agent built with the OpenAI API and Codex to handle sampling requests and connect with logistics tools, the events team recovered about 600 hours of work.</li>\n  <li><strong>Creative Workflows:</strong> Staff use ChatGPT for generating visual mock-ups for photo shoots, turning hand-drawn product sketches into technical drawings, and conducting market research across international regions.</li>\n  <li><strong>Internal Culture:</strong> An internal network of automation champions now represents 10% of the organization, supported by daily tech office hours and weekly sharing sessions.</li>\n</ul>\n\n<h2>How to use it</h2>\n<p>If you want to apply similar practical AI methods in your own organization, you can follow these concrete steps inspired by PerfectTed's approach:</p>\n<ol>\n  <li><strong>Act as a thought partner:</strong> Use ChatGPT to articulate thoughts, challenge your own assumptions, and pressure-test business decisions before starting a new project.</li>\n  <li><strong>Brainstorm visual concepts:</strong> Describe ideas via voice notes or text prompts to generate creative inspiration, design references, or detailed shot plans for marketing campaigns.</li>\n  <li><strong>Bridge technical gaps:</strong> Take hand-drawn sketches of product ideas or packaging and use AI to translate them into structured concepts or technical drawings for suppliers.</li>\n  <li><strong>Automate repetitive workflows:</strong> Connect forms to agents or use coding assistants to link incoming requests with your existing tracking, warehousing, and logistics tools to eliminate manual copy-pasting.</li>\n  <li><strong>Build internal support:</strong> Encourage colleagues to view their roles as lists of problems to solve, creating regular spaces to share successful AI experiments and failures.</li>\n</ol>\n\n<h2>Who it's for</h2>\n<p>This approach benefits growing companies, creators, marketers, and operations teams looking to remove traditional barriers to entry for large campaigns and streamline administrative tasks. While the source text highlights the use of ChatGPT, Codex, and the OpenAI API, it does not mention specific software subscription prices or exact tool fees beyond noting the company's significant business scale and internal staffing investments.</p>\n\n<h2>The bottom line</h2>\n<p>By treating AI as a practical thought partner and automation engine, PerfectTed has empowered its staff to think bigger, execute campaigns faster, and free up hundreds of hours for more meaningful work.</p>",
+  "source_title": "PerfectTed is making AI everyone’s advantage",
+  "source_url": "https://openai.com/business/customer-stories/perfectted",
+  "source_name": "OpenAI",
+  "published": "2026-12-17T13:34:26+00:00"
+ },
+ {
+  "id": "c958c4d0f87efd4c",
+  "slug": "state-ags-target-frontier-ai-using-decades-old-laws",
+  "title": "State AGs Target Frontier AI Using Decades-Old Laws",
+  "meta": "Four state attorneys general are using century-old legal doctrines to halt high-risk frontier AI development without waiting for new laws.",
+  "category": "News",
+  "tags": [
+   "artificial intelligence",
+   "legal",
+   "regulation",
+   "safety",
+   "policy"
+  ],
+  "takeaways": [
+   "Four state attorneys general filed a lawsuit against major AI companies using existing legal doctrines.",
+   "The legal action asks a federal judge to halt high-risk AI development until safety is independently verified.",
+   "Proposed requirements include court-approved safety evaluators and dedicating 10% of computing power to safety."
+  ],
+  "body": "<p>A bipartisan group of state attorneys general has filed a lawsuit against prominent artificial intelligence developers, choosing to rely on long-standing legal principles rather than waiting for Congress to pass new safety legislation. This development matters because it signals a shift toward using existing negligence and public nuisance laws to challenge how rapidly advanced AI models are built and released.</p>\n<h2>What's new</h2>\n<p>Attorneys general from Rhode Island, Kentucky, New Mexico, and New Hampshire filed a complaint in federal court targeting major technology companies, including Alphabet, Anthropic, Google, OpenAI, Meta, SpaceX, and several Chinese firms like Alibaba, DeepSeek, Moonshot AI, and Z.ai.</p>\n<p>The lawsuit asks a federal judge to halt the development and release of new high-risk AI systems until independent verification of their safety can be established. Instead of creating new rules, the officials are invoking centuries-old legal doctrines covering:</p>\n<ul>\n  <li><strong>Abnormally dangerous activities:</strong> Arguing that frontier AI presents catastrophic risks that outweigh potential benefits under current practices.</li>\n  <li><strong>Negligence:</strong> Claiming companies breached their duty of care by automating research without sufficient human oversight and rushing safety testing.</li>\n  <li><strong>Public nuisance:</strong> Asserting that AI-enabled hacks threaten collective public rights, such as access to essential services like water, electricity, healthcare, and finance.</li>\n</ul>\n<p>The complaint also accuses certain companies of employing very few staff members dedicated primarily to safety and alignment throughout 2025. In response, an Anthropic spokesperson stated that the company agrees advanced models need strong government oversight and independent evaluation, but disagrees with the lawsuit's specific claims, noting that safety is central to their building process.</p>\n<h2>How to use it</h2>\n<p>Because this development involves ongoing legal action rather than a consumer software release, readers cannot download or interact with the tools directly. However, creators, professionals, and business operators who rely on frontier AI can prepare for potential shifts in the industry by taking the following steps:</p>\n<ol>\n  <li>Monitor how major AI providers adjust their release schedules, testing protocols, and transparency reports in response to judicial pressure.</li>\n  <li>Diversify technology dependencies so that a disruption or restriction in one specific frontier model provider does not halt your workflow or project.</li>\n  <li>Review internal risk management strategies to ensure your organization has clear protocols for deploying third-party AI safely and responsibly.</li>\n</ol>\n<h2>Who it's for</h2>\n<p>This legal challenge directly impacts technology companies developing frontier models, as well as the broader ecosystem of professionals and creators who depend on these tools. While the lawsuit seeks to enforce stricter safeguards, it also highlights the tensions between rapid commercial competition and public safety. The source material does not mention any consumer costs or specific pricing details associated with the lawsuit.</p>\n<h2>The bottom line</h2>\n<p>State attorneys general are leveraging historic legal doctrines to demand strict oversight of frontier AI development, bypassing federal legislative delays to hold major tech companies accountable for safety and public protection.</p>",
+  "source_title": "State AGs say they don’t need new laws to rein in frontier AI",
+  "source_url": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/",
+  "source_name": "TechCrunch",
+  "published": "2026-12-17T13:34:26+00:00"
+ },
+ {
+  "id": "9762098f81f115f5",
+  "slug": "nvidia-ceo-scandal-what-ai-professionals-need-to-know",
+  "title": "Nvidia CEO Scandal: What AI Professionals Need to Know",
+  "meta": "Explore the timeline and details behind the Nvidia CEO Jensen Huang controversy, national security concerns, and new compliance plans.",
+  "category": "News",
+  "tags": [
+   "nvidia",
+   "jensen huang",
+   "ai chips",
+   "compliance",
+   "regulation"
+  ],
+  "takeaways": [
+   "Nvidia CEO Jensen Huang faced intense congressional scrutiny over personal relationships and national security.",
+   "Federal investigations and indictments highlight ongoing concerns regarding chip diversion to China.",
+   "Nvidia is shifting to end-to-end compliance models and mandatory monitoring software for non-U.S. cloud customers."
+  ],
+  "body": "<p>A major controversy surrounding Nvidia co-founder and CEO Jensen Huang has unfolded, drawing intense scrutiny from U.S. lawmakers and federal investigators. Because Nvidia's hardware is foundational to the global AI race, these developments carry significant implications for technology supply chains, national security regulations, and how artificial intelligence infrastructure is monitored and deployed.</p>\n<h2>What's new</h2>\n<p>The situation began when U.S. officials raised concerns regarding Huang's personal relationships, including an affair with Alice Huang, an executive at Singapore-based AI infrastructure firm Megaspeed. U.S. officials believe Alice Huang fed information to Beijing. Megaspeed has previously been investigated for allegedly sharing restricted chips with China, a matter now handled by the Department of Justice.</p>\n<p>As the story developed through December 2026, subsequent reports alleged additional relationships involving Huang, including Nvidia's vice president of healthcare, Kimberly Powell. Huang subsequently disclosed further affairs with foreign nationals during a closed-door Capitol Hill hearing, complicating his previous testimonies.</p>\n<p>Parallel to these hearings, the U.S. government indicted three men for allegedly diverting about $2.5 billion of server equipment to Megaspeed in violation of export controls. In response, Nvidia announced major compliance overhauls, including new C-suite roles like chief compliance officer and chief security officer, along with plans to ship complete computer systems rather than individual parts to cloud providers.</p>\n<h2>How to use it</h2>\n<ol>\n<li><strong>Prepare for stricter supply chains:</strong> If your organization relies on cloud infrastructure powered by Nvidia hardware, expect tighter verification and physical safety checks from suppliers.</li>\n<li><strong>Adopt compliance monitoring:</strong> Non-U.S. neocloud customers will be required to use Fleet intelligence software, an open-source monitoring program designed to track GPU activity post-deployment.</li>\n<li><strong>Review export controls:</strong> Creators and professionals working with international cloud providers should closely monitor evolving U.S. regulations regarding AI hardware distribution.</li>\n</ol>\n<h2>Who it's for</h2>\n<p>This news directly impacts enterprise leaders, AI developers, and cloud infrastructure providers who depend on Nvidia hardware. While specific financial costs were not detailed beyond the billions in diverted server equipment, the regulatory burdens and compliance requirements will affect international buyers, cloud providers, and organizations operating outside the United States.</p>\n<h2>The bottom line</h2>\n<p>The unfolding events surrounding Nvidia's leadership highlight the intersection of geopolitics, national security, and artificial intelligence infrastructure, prompting immediate shifts in how the world's leading chipmaker tracks and secures its technology.</p>",
+  "source_title": "The unfolding Jensen Huang scandal: a timeline",
+  "source_url": "https://techcrunch.com/2026/12/16/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/",
+  "source_name": "TechCrunch",
+  "published": "2026-12-17T13:34:26+00:00"
+ },
+ {
+  "id": "24e793dbe03aa6fc",
+  "slug": "meta-s-muse-ai-agent-arrives-on-smart-glasses-in-the-us",
+  "title": "Meta's Muse AI Agent Arrives on Smart Glasses in the US",
+  "meta": "Meta's AI agent Muse is rolling out to smart glasses in the US, bringing personalized voice interactions, third-party services, and cross-device continuity.",
+  "category": "News",
+  "tags": [
+   "meta",
+   "ai agent",
+   "smart glasses",
+   "wearable tech"
+  ],
+  "takeaways": [
+   "Meta's AI agent Muse is rolling out in beta for smart glasses users in the US.",
+   "Muse allows for natural voice conversations, custom wake words, and third-party app connections.",
+   "The agent can utilize the glasses' camera and microphone to handle tasks in the background."
+  ],
+  "body": "<p>Meta's AI agent, Muse, is officially rolling out to Meta smart glasses in the United States. This update brings a higher level of personalization and connectivity to wearable technology, allowing users to interact with an AI agent seamlessly through natural voice conversations without needing to constantly pull out their phones.</p><h2>What's new</h2><p>Previously, Meta's smart glasses offered multimodal and conversational AI assistance, but the addition of Muse introduces significant upgrades. Muse is initially available in beta for users in the U.S. and brings several key features:</p><ul><li><strong>Custom Wake Words:</strong> Users can activate the agent using whatever name they choose to call their Muse.</li><li><strong>Cross-Device Continuity:</strong> The agent has access to your conversation histories on other devices, keeping your workflow connected.</li><li><strong>Third-Party Connectors:</strong> Muse can connect to third-party services and apps.</li><li><p><strong>Background Task Handling:</strong> Using the glasses' built-in camera and microphone, Muse can work on tasks in the background and check back in when finished.</p></li></ul><h2>How to use it</h2><p>Since the feature is currently rolling out in beta for U.S. users, you will want to check your Meta smart glasses and associated applications for updates. While specific instructions vary as the feature deploys, you can prepare by keeping these practical integration ideas in mind:</p><ol><li>Ensure your device software is up to date to receive the beta rollout.</li><li>Choose a custom wake word to activate your Muse agent naturally by voice.</li><li>Explore setting up third-party app connectors for tasks like logging meals, planning workouts, booking appointments, or identifying products you are looking at.</li><li>Remember that for sensitive information, Meta requires you to unlock your phone so the agent can access it safely.</li></ol><h2>Who it's for</h2><p>This update benefits everyday creators, professionals, and tech enthusiasts who already use Meta smart glasses and want a more integrated, hands-free assistant. However, users should keep limitations and privacy contexts in mind. Critics have raised concerns about the discreet nature of smart glasses cameras, which have historically faced backlash for being used to record strangers without consent. Meta addresses hardware tampering by disabling the camera if a user tries to block the LED recording light that signals the camera is active. Additionally, users must unlock their phones to let Muse access sensitive information.</p><h2>The bottom line</h2><p>The arrival of Muse on Meta smart glasses bridges the gap between wearable tech and advanced AI agents, offering a hands-free way to manage daily tasks through natural conversation.</p>",
+  "source_title": "Muse arrives on Meta AI glasses in the US",
+  "source_url": "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/",
+  "source_name": "TechCrunch",
+  "published": "2026-12-17T13:34:26+00:00"
+ },
+ {
   "id": "c819d0ec677506c6",
   "slug": "cyera-raises-1b-to-keep-autonomous-ai-agents-in-check",
   "title": "Cyera Raises $1B to Keep Autonomous AI Agents in Check",
