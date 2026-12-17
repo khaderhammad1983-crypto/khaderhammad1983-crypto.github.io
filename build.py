@@ -465,6 +465,7 @@ def add_photos(articles):
                 if "429" in str(e):
                     searches = MAX_PHOTOS_PER_RUN
                 continue
+            log(f"photo search '{q}': {len(res)} results")
             for r in res:
                 if r.get("id") in used or not r.get("url"):
                     continue
@@ -473,9 +474,11 @@ def add_photos(articles):
                     continue
                 try:
                     data = fetch(r["url"], timeout=40)
-                except Exception:
+                except Exception as e:
+                    log("  download failed:", r["url"][:80], e)
                     continue
-                if not (40000 < len(data) < 6000000 and data[:3] == b"\xff\xd8\xff"):
+                if not (40000 < len(data) < 15000000 and data[:3] == b"\xff\xd8\xff"):
+                    log("  not usable:", r["url"][:80], len(data))
                     continue
                 with open(photo_path(a), "wb") as f:
                     f.write(data)
