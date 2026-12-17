@@ -35,7 +35,7 @@ SITE_TAGLINE = "What's new in AI, and how to actually use it."
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
 CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "")
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", "")  # e.g. ca-pub-123..., empty until approved
-MAX_NEW_PER_RUN = int(os.environ.get("MAX_NEW_PER_RUN", "4"))
+MAX_NEW_PER_RUN = int(os.environ.get("MAX_NEW_PER_RUN", "3") or "3")
 MAX_AGE_DAYS = 4
 TIME_BUDGET = int(os.environ.get("TIME_BUDGET", "540"))  # seconds of news work per run
 START = time.time()
@@ -192,7 +192,10 @@ Structure of article_html (use only <p>, <h2>, <h3>, <ul>, <ol>, <li>, <strong>,
 Length: 450 to 750 words. Do not include links, images, the title, or a sources section.
 
 Return JSON only with these keys:
-"relevant": true if the story is really about AI or an AI tool, else false,
+"relevant": true ONLY if the story is about a specific AI tool, model, feature, update or technique
+  that readers can try today, sign up for, or clearly prepare to use. Set false for stories that are
+  mainly about politics, government, lawsuits, regulation, funding rounds, acquisitions, stock prices,
+  company drama, hiring or opinion pieces with nothing a reader can actually use,
 "title": SEO-friendly headline under 70 characters, not clickbait,
 "meta_description": 140-160 characters,
 "category": one of {cats},

@@ -2,7 +2,7 @@ name: Build and publish site
 
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 5,17 * * *"  # twice a day (08:17 and 20:17 Amman)
   workflow_dispatch:
   push:
     branches: [main]
@@ -43,6 +43,8 @@ jobs:
       - name: Fetch news and build site
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # New articles only on the schedule or a manual run; a code push just rebuilds the site.
+          MAX_NEW_PER_RUN: ${{ github.event_name == 'push' && '0' || '3' }}
           CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL || 'practicalaitodaycontact@gmail.com' }}
           ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
         run: python build.py
