@@ -24,6 +24,11 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
+try:  # optional: PNG copies of the article images for social sharing (Pinterest, Facebook, X)
+    import cairosvg
+except Exception:
+    cairosvg = None
+
 # ---------------------------------------------------------------- settings
 SITE_NAME = "Practical AI Today"
 SITE_TAGLINE = "What's new in AI, and how to actually use it."
@@ -529,17 +534,46 @@ def write(rel, content):
         f.write(content)
 
 
+def write_images(a):
+    """Write the SVG illustration and, when cairosvg is installed, a PNG copy for social sharing."""
+    svg = hero_svg(a)
+    write(f"images/{a['slug']}.svg", svg)
+    if cairosvg:
+        try:
+            out = os.path.join(OUT, "images", f"{a['slug']}.png")
+            cairosvg.svg2png(bytestring=svg.encode("utf-8"), write_to=out, output_width=1200, output_height=630)
+            return f"images/{a['slug']}.png"
+        except Exception as e:
+            log("png skipped:", a["slug"], e)
+    return None
+
+
+def share_meta(img_rel, kind="website"):
+    tags = [f'<meta property="og:type" content="{kind}">']
+    if SITE_URL and img_rel:
+        url = E(f"{SITE_URL}/{img_rel}")
+        tags += [f'<meta property="og:image" content="{url}">',
+                 '<meta property="og:image:width" content="1200">',
+                 '<meta property="og:image:height" content="630">',
+                 '<meta name="twitter:card" content="summary_large_image">',
+                 f'<meta name="twitter:image" content="{url}">']
+    else:
+        tags.append('<meta name="twitter:card" content="summary">')
+    return "\n".join(tags) + "\n"
+
+
 def render_article(a, articles):
     root = "../"
     related = [x for x in articles if x["category"] == a["category"] and x["slug"] != a["slug"]][:3]
     if len(related) < 3:
         related += [x for x in articles if x["slug"] != a["slug"] and x not in related][:3 - len(related)]
+    png = write_images(a)
     take = "".join(f"<li>{E(t)}</li>" for t in a.get("takeaways", []))
     tags = "".join(f'<span class="chip">#{E(t)}</span>' for t in a.get("tags", []))
     ld = json.dumps({
         "@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"],
         "description": a["meta"], "datePublished": a["published"], "dateModified": a["published"],
-        "image": [f"{SITE_URL}/images/{a['slug']}.svg"] if SITE_URL else [],
+        "image": [f"{SITE_URL}/{png or 'images/' + a['slug'] + '.svg'}"] if SITE_URL else [],
         "publisher": {"@type": "Organization", "name": SITE_NAME},
         "author": {"@type": "Organization", "name": f"{SITE_NAME} Editorial"},
         "mainEntityOfPage": f"{SITE_URL}/articles/{a['slug']}.html" if SITE_URL else "",
@@ -563,8 +597,8 @@ def render_article(a, articles):
 {'<section class="block"><div class="block-head"><h2>Keep reading</h2></div><div class="grid">' + ''.join(card(r, root) for r in related) + '</div></section>' if related else ''}"""
     write(f"articles/{a['slug']}.html",
           page(f"{a['title']} | {SITE_NAME}", a["meta"], body, root, f"articles/{a['slug']}.html",
-               f'<script type="application/ld+json">{ld}</script>\n', active=a["category"]))
-    write(f"images/{a['slug']}.svg", hero_svg(a))
+               share_meta(png, "article") + f'<script type="application/ld+json">{ld}</script>\n',
+               active=a["category"]))
 
 
 def render_home(articles):
@@ -591,7 +625,11 @@ def render_home(articles):
                 + (f'<section class="block"><div class="block-head"><h2>Latest</h2></div>'
                    f'<div class="grid">{"".join(card(a, root) for a in latest)}</div></section>' if latest else "")
                 + sections)
-    write("index.html", page(f"{SITE_NAME} - {SITE_TAGLINE}", SITE_TAGLINE, body, root, ""))
+    lead_png = f"images/{articles[0]['slug']}.png" if articles else None
+    if lead_png and not os.path.exists(os.path.join(OUT, lead_png)):
+        lead_png = None
+    write("index.html", page(f"{SITE_NAME} - {SITE_TAGLINE}", SITE_TAGLINE, body, root, "",
+                             share_meta(lead_png)))
 
 
 CAT_DESC = {"News": "The biggest AI announcements, explained in plain English.",

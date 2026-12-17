@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install image tool (PNG share images)
+        run: pip install cairosvg || echo "cairosvg not installed; site builds with SVG images only"
       - name: Work out the site address
         # A repository named <owner>.github.io is served at the root of that address
         # (needed so ads.txt sits at the root for AdSense); any other name is served in a sub-folder.
