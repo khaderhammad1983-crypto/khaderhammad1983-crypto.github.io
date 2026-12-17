@@ -673,7 +673,7 @@ def badge(cat, cls=""):
 
 def card(a, root, big=False):
     url = f'{root}articles/{a["slug"]}.html'
-    img = f'<img src="{root}{image_rel(a)}" alt="" loading="lazy" width="1200" height="630">'
+    img = f'<img src="{root}{image_rel(a)}" alt="{E(a['title'])}" loading="lazy" width="1200" height="630">'
     meta = f'<div class="meta"><time datetime="{E(a["published"])}">{fmt_date(a["published"])}</time><span>{read_time(a)}</span></div>'
     if big:
         eager = img.replace(' loading="lazy"', ' fetchpriority="high"')
