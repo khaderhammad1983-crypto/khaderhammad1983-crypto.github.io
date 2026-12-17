@@ -827,11 +827,12 @@ def render_home(articles):
                 f'<p>Our first practical AI guides are on the way. Check back soon.</p></section>')
     else:
         lead, rest = articles[0], articles[1:]
-        top = rest[:4]
+        # while the site is small, show every story as a picture card instead of a text-only list
+        top = rest[:4] if len(rest) >= 8 else []
         rail = (f'<aside class="rail"><h2>Top stories</h2><ol class="rank">'
                 f'{"".join(rank_item(a, root) for a in top)}</ol></aside>') if top else ""
         few = len(rest) <= 8
-        latest = rest[4:13] if len(rest) > 4 else []
+        latest = rest[4:13] if top else rest[:9]
         shown = {lead["slug"]} | {a["slug"] for a in top} | {a["slug"] for a in latest}
         sections = ""
         for c in ([] if few else CATEGORIES):
