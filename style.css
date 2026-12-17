@@ -225,7 +225,7 @@ html,body{overflow-x:hidden;max-width:100%}
 .t-open{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;
   color:var(--muted);font-size:1.05rem}
 .t-open:hover{color:var(--text);border-color:var(--accent)}
-.t-shot img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line)}
+.t-shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line)}
 .t-pills{display:flex;flex-wrap:wrap;gap:6px}
 .pill{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);
   color:var(--muted);font-size:.8rem}
@@ -245,4 +245,4 @@ html,body{overflow-x:hidden;max-width:100%}
 .tb-facts b{color:var(--muted);font-weight:600;margin-right:6px}
 .btn{display:inline-block;padding:12px 18px;border-radius:12px;background:#22c55e;color:#04120a;font-weight:800;white-space:nowrap}
 .btn:hover{filter:brightness(1.08)}
-.hero{object-fit:cover;object-position:top}
+.hero{height:auto;aspect-ratio:1200/630;object-fit:cover;object-position:top}
