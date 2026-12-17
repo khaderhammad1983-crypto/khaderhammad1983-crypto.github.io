@@ -57,7 +57,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_FILE = os.path.join(ROOT, "articles.json")
 REMOVED_FILE = os.path.join(ROOT, "removed.json")  # stories taken off the site: never re-added
 PHOTO_DIR = os.path.join(ROOT, "photos")  # one generated picture per article, kept in the repo
-MAX_PHOTOS_PER_RUN = int(os.environ.get("MAX_PHOTOS_PER_RUN", "30") or "30")
+MAX_PHOTOS_PER_RUN = int(os.environ.get("MAX_PHOTOS_PER_RUN", "4") or "4")
 OUT = os.path.join(ROOT, "_site")
 UA = "Mozilla/5.0 (compatible; PracticalAITodayBot/1.0)"
 
@@ -390,40 +390,96 @@ def add_one(it, iid, key, articles, used_slugs, now):
 
 
 # ---------------------------------------------------------------- photos
-PHOTO_PROMPT = ("Editorial header photo for a technology article titled: {title}. "
-                "Realistic, modern, cinematic lighting, people or devices using the technology, "
-                "clean composition. No text, no letters, no words, no logos, no brand names, no watermark.")
+# Real, openly licensed photos from Openverse (free, no key). Each photo is downloaded once into
+# photos/ and its credit kept in photos/credits.json, shown under the picture as the licence requires.
+OPENVERSE = "https://api.openverse.org/v1/images/"
+CREDITS_FILE = os.path.join(PHOTO_DIR, "credits.json")
+GENERIC_QUERIES = {"Tools": "laptop software", "Tutorials": "computer screen", "Research": "computer science",
+                   "Business": "technology office", "News": "artificial intelligence"}
 
 
 def photo_path(a):
     return os.path.join(PHOTO_DIR, f"{a['slug']}.jpg")
 
 
+def load_credits():
+    if os.path.exists(CREDITS_FILE):
+        with open(CREDITS_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+
+def photo_queries(a):
+    qs = [t for t in a.get("tags", []) if len(t) > 2][:2]
+    qs.append(GENERIC_QUERIES.get(a.get("category"), "artificial intelligence"))
+    return qs
+
+
 def add_photos(articles):
-    """Give every article its own picture (free Pollinations image API, no key). Saved in photos/ once."""
+    """Give articles without a picture a real openly licensed photo. Openverse allows only a few
+    anonymous searches an hour, so a run does at most MAX_PHOTOS_PER_RUN searches; the rest wait."""
     os.makedirs(PHOTO_DIR, exist_ok=True)
-    todo = [a for a in articles if not os.path.exists(photo_path(a))][:MAX_PHOTOS_PER_RUN]
-    made, fails = 0, 0
-    for a in todo:
-        if time.time() - START > TIME_BUDGET + 300 or fails >= 3:
+    credits = load_credits()
+    used = {c.get("id") for c in credits.values()}
+    searches, made = 0, 0
+    for a in articles:
+        if os.path.exists(photo_path(a)):
+            continue
+        for q in photo_queries(a):
+            if searches >= MAX_PHOTOS_PER_RUN:
+                break
+            searches += 1
+            params = urllib.parse.urlencode({
+                "q": q, "license_type": "commercial", "license": "cc0,pdm,by,by-sa",
+                "aspect_ratio": "wide", "size": "large", "extension": "jpg", "mature": "false",
+                "page_size": 12})
+            try:
+                res = json.loads(fetch(f"{OPENVERSE}?{params}", timeout=30)).get("results", [])
+            except Exception as e:
+                log("photo search failed:", q, e)
+                if "429" in str(e):
+                    searches = MAX_PHOTOS_PER_RUN
+                continue
+            for r in res:
+                if r.get("id") in used or not r.get("url"):
+                    continue
+                try:
+                    data = fetch(r["url"], timeout=40)
+                except Exception:
+                    continue
+                if not (40000 < len(data) < 6000000 and data[:3] == b"\xff\xd8\xff"):
+                    continue
+                with open(photo_path(a), "wb") as f:
+                    f.write(data)
+                credits[a["slug"]] = {k: r.get(k) for k in (
+                    "id", "title", "creator", "creator_url", "license", "license_version",
+                    "license_url", "foreign_landing_url", "attribution")}
+                used.add(r.get("id"))
+                made += 1
+                log("photo:", a["slug"], "<-", q)
+                break
+            if os.path.exists(photo_path(a)):
+                break
+        if searches >= MAX_PHOTOS_PER_RUN:
             break
-        seed = int(hashlib.md5(a["slug"].encode()).hexdigest()[:6], 16)
-        prompt = urllib.parse.quote(PHOTO_PROMPT.format(title=a["title"]))
-        url = (f"https://image.pollinations.ai/prompt/{prompt}"
-               f"?width=1200&height=630&nologo=true&model=flux&seed={seed}")
-        try:
-            data = fetch(url, timeout=120)
-            if len(data) < 15000 or not data[:3] == b"\xff\xd8\xff":
-                raise ValueError(f"not a usable JPEG ({len(data)} bytes)")
-            with open(photo_path(a), "wb") as f:
-                f.write(data)
-            made += 1
-            log("photo:", a["slug"])
-        except Exception as e:
-            fails += 1
-            log("photo skipped:", a["slug"], e)
-        time.sleep(16)  # anonymous limit: one picture every 15 seconds
+    if made:
+        with open(CREDITS_FILE, "w", encoding="utf-8") as f:
+            json.dump(credits, f, ensure_ascii=False, indent=1)
     return made
+
+
+def photo_credit(a):
+    c = load_credits().get(a["slug"])
+    if not c or not os.path.exists(photo_path(a)):
+        return ""
+    lic = f"{(c.get('license') or '').upper()} {c.get('license_version') or ''}".strip()
+    lic = "Public domain" if lic.startswith(("CC0", "PDM")) else f"CC {lic}"
+    who = E(c.get("creator") or "Unknown")
+    src = E(c.get("foreign_landing_url") or "")
+    lurl = E(c.get("license_url") or "")
+    title = E(c.get("title") or "Photo")
+    return (f'<p class="photo-credit">Photo: <a href="{src}" rel="nofollow noopener" target="_blank">{title}</a> '
+            f'by {who}, <a href="{lurl}" rel="nofollow noopener license" target="_blank">{E(lic)}</a></p>')
 
 
 def image_rel(a):
@@ -609,10 +665,10 @@ def share_meta(img_rel, kind="website"):
     if SITE_URL and img_rel:
         url = E(f"{SITE_URL}/{img_rel}")
         tags += [f'<meta property="og:image" content="{url}">',
-                 '<meta property="og:image:width" content="1200">',
-                 '<meta property="og:image:height" content="630">',
                  '<meta name="twitter:card" content="summary_large_image">',
                  f'<meta name="twitter:image" content="{url}">']
+        if img_rel.endswith(".png"):
+            tags += ['<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">']
     else:
         tags.append('<meta name="twitter:card" content="summary">')
     return "\n".join(tags) + "\n"
@@ -643,6 +699,7 @@ def render_article(a, articles):
 <div class="byline"><span class="avatar" aria-hidden="true">{LOGO_SVG}</span><span><strong>{E(SITE_NAME)} Editorial</strong><br><time datetime="{E(a['published'])}">{fmt_date(a['published'])}</time> &middot; {read_time(a)}</span></div>
 </header>
 <img class="hero" src="{root}{image_rel(a)}" alt="{E(a['title'])}" width="1200" height="630">
+{photo_credit(a)}
 {f'<aside class="takeaways"><h2>Key takeaways</h2><ul>{take}</ul></aside>' if take else ''}
 {ad_slot('article-top')}
 <div class="content">{a['body']}</div>

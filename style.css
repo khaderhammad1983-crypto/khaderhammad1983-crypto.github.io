@@ -192,3 +192,5 @@ code{background:var(--soft);padding:2px 7px;border-radius:6px;font-size:.9em}
   .static{padding:4px 20px 20px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.hero+.photo-credit{margin:-18px 0 24px;font-size:.78rem;color:var(--muted,#6b7280);text-align:right}
+.photo-credit a{color:inherit;text-decoration:underline}
