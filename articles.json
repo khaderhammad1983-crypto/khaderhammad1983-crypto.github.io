@@ -1,29 +1,5 @@
 [
  {
-  "id": "314173d4f39dbf75",
-  "slug": "gpt-6-3-astra-what-it-can-do-and-viral-privacy-claims",
-  "title": "GPT-6.3 Astra: What It Can Do and Viral Privacy Claims",
-  "product": "OpenAI GPT-6.3 Astra",
-  "meta": "Explore OpenAI GPT-6.3 Astra's capabilities, viral privacy claims like lip-reading and document reassembly, testing results, price, and availability.",
-  "category": "Tools",
-  "tags": [
-   "gpt-6.3 astra",
-   "openai",
-   "ai privacy",
-   "ai tools"
-  ],
-  "takeaways": [
-   "Viral clips claim GPT-6.3 Astra can read lips, guess passwords, and reconstruct shredded documents.",
-   "Independent testing yielded mixed results, though some features like decoding handwriting via pen movement worked on high effort.",
-   "The model required high effort settings to decipher handwriting and involved significant manual effort for tasks like document reassembly."
-  ],
-  "body": "<p>OpenAI's flagship model, GPT-6.3 Astra, has sparked an explosion of viral clips across social media showcasing capabilities that raise significant privacy concerns. From interpreting hidden conversations through video footage to reconstructing shredded documents, the tool handles advanced visual reasoning tasks that ordinary users can test, leading to questions about data security and how easily models can bypass certain safeguards.</p>\n\n<h2>What it does</h2>\n<p>GPT-6.3 Astra possesses advanced visual reasoning capabilities that allow users to upload video or visual inputs for analysis. According to viral social media demonstrations and testing, the model has been used or tested for several complex tasks:</p>\n<ul>\n  <li><strong>Reading lips:</strong> Generating transcripts from video footage without audible dialogue by tracking speakers' lip movements.</li>\n  <li><strong>Guessing passwords:</strong> Attempting to estimate access codes or passwords from obscured video footage of screens.</li>\n  <li><strong>Deciphering handwriting:</strong> Ascertaining short written sentences verbatim based solely on the movement of a pen without viewing the notepad directly.</li>\n  <li><strong>Reassembling shredded documents:</strong> Reconstructing documents from visual scans of shredded pieces, though this requires substantial manual arrangement of the fragments.</li>\n</ul>\n\n<h2>How to use it</h2>\n<p>While specific interface elements can vary and some viral demonstrations do not automatically display standard layouts, users generally interact with the model by providing visual or video media alongside prompts.</p>\n<ol>\n  <li>Access OpenAI's GPT-6.3 Astra through available mainstream AI chatbot channels.</li>\n  <li>Upload video footage, scanned images, or visual inputs into the chat interface.</li>\n  <li>Adjust model settings to \"high\" effort or above if performing tasks like deciphering handwriting from pen movements, as lower settings may fail to generate accurate results.</li>\n  <li>Input prompts asking the model to analyze the footage, such as requesting what is written or spoken, keeping in mind that safety guardrails may trigger refusals or require rephrasing for certain requests.</li>\n  <li>Review the generated output, transcript, or analysis provided by the model.</li>\n</ol>\n\n<h2>3 ways to use it</h2>\n<p>Although safety and privacy concerns loom large over its viral features, users explore the model's visual reasoning for various experimental tasks:</p>\n<ul>\n  <li><strong>Content creators and researchers:</strong> Analyzing silent historical video clips or archival footage to experiment with visual speech and lip-movement tracking.</li>\n  <li><strong>Students and puzzle enthusiasts:</strong> Testing the model's spatial and visual reasoning limits by uploading complex visual data, such as jumbled fragments or puzzle pieces, to see if the AI can reconstruct them.</li>\n  <li><strong>Security and privacy testers:</strong> Evaluating how easily modern mainstream AI models can extract sensitive details—such as handwritten notes or obscured actions—from video inputs to better understand personal data vulnerabilities.</li>\n</ul>\n\n<h2>Price and availability</h2>\n<p>The exact pricing structure, subscription tiers, platform availability, and launch regions for GPT-6.3 Astra are not stated in the source material.</p>\n\n<h2>Good to know</h2>\n<p>Testing shows that GPT-6.3 Astra's performance varies widely compared to viral claims. For instance, password guessing attempts yielded near-random estimates or very low confidence levels during independent checks, and safety filters may initially refuse certain requests unless rephrased. Additionally, complex tasks like document reassembly require extensive manual labor—such as hours spent laying out shredded pieces for scanning—rather than instantaneous automation. Well-known alternatives in the broader AI space include mainstream multimodal chatbots from providers like Anthropic (Claude) and Google (Gemini).</p>",
-  "source_title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
-  "source_url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
-  "source_name": "The Verge",
-  "published": "2026-12-17T19:46:10+00:00"
- },
- {
   "id": "bd3f7bc849b7ce60",
   "slug": "use-claude-s-quick-write-to-dictate-text-anywhere",
   "title": "Use Claude's Quick Write to Dictate Text Anywhere",

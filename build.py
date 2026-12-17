@@ -200,7 +200,9 @@ set "relevant" to false. Do not include links, images, the title, or a sources s
 Return JSON only with these keys:
 "relevant": true ONLY if the source launches or updates a specific AI tool, app or feature that an
   ordinary reader can use now or sign up for now. false for company news, strategy, funding, lawsuits,
-  politics, regulation, research papers, enterprise-only or partner-only programs, and opinion pieces,
+  politics, regulation, research papers, enterprise-only or partner-only programs, opinion pieces,
+  and stories mainly about controversy, misuse, privacy scares or what an AI "could be used for" against
+  people. Never explain how to spy on people, guess passwords, get around safety limits or similar misuse,
 "product": the tool/app name plus the feature, short and canonical (e.g. "ChatGPT Skydive", "Adobe Photoshop generative AI toggle"),
 "title": headline under 70 characters naming the tool and what it does for the reader, not clickbait,
 "meta_description": 140-160 characters,
