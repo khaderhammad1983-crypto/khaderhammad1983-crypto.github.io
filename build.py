@@ -545,7 +545,7 @@ LOGO_SVG = ('<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
             '<path d="M16 6.5l2.5 6.5 6.5 2.5-6.5 2.5L16 24.5l-2.5-6.5L7 15.5l6.5-2.5z" fill="#fff"/></svg>')
 
 
-def hero_svg(a):
+def hero_svg(a, with_text=True):
     c1, c2 = COLORS.get(a["category"], COLORS["News"])
     rnd = random.Random(hashlib.md5(a["slug"].encode()).hexdigest())
     pts = [(rnd.randint(60, 1140), rnd.randint(50, 580)) for _ in range(20)]
@@ -580,7 +580,7 @@ def hero_svg(a):
             f'<g fill="#fff">{dots}</g>'
             f'<path transform="translate({sx} {sy}) scale({ss})" '
             'd="M0-60l15 39 39 15-39 15L0 48l-15-39-39-15 39-15z" fill="#fff" fill-opacity=".9"/>'
-            + title_text(a) + '</svg>')
+            + (title_text(a) if with_text else '') + '</svg>')
 
 
 def title_text(a):
@@ -684,7 +684,9 @@ def card(a, root, big=False):
     img = f'<img src="{root}{image_rel(a)}" alt="{E(a['title'])}" loading="lazy" width="1200" height="630">'
     meta = f'<div class="meta"><time datetime="{E(a["published"])}">{fmt_date(a["published"])}</time><span>{read_time(a)}</span></div>'
     if big:
-        eager = img.replace(' loading="lazy"', ' fetchpriority="high"')
+        # the lead card writes its headline over the picture, so use the picture without text
+        eager = img.replace(' loading="lazy"', ' fetchpriority="high"').replace(
+            f'images/{a["slug"]}.svg"', f'images/{a["slug"]}-plain.svg"')
         return (f'<article class="lead-card">{eager}<div class="lead-text">'
                 f'{badge(a["category"], "glass")}<h1><a href="{url}">{E(a["title"])}</a></h1>'
                 f'<p>{E(a["meta"])}</p>{meta}</div></article>')
@@ -709,6 +711,7 @@ def write_images(a):
     """Write the SVG illustration and, when cairosvg is installed, a PNG copy for social sharing."""
     svg = hero_svg(a)
     write(f"images/{a['slug']}.svg", svg)
+    write(f"images/{a['slug']}-plain.svg", hero_svg(a, with_text=False))  # for the big lead card
     if os.path.exists(photo_path(a)):
         shutil.copy(photo_path(a), os.path.join(OUT, "images", f"{a['slug']}.jpg"))
         return f"images/{a['slug']}.jpg"
