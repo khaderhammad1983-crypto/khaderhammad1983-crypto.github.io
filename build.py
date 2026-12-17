@@ -527,7 +527,7 @@ def add_photos(articles):
             page = ctx.new_page()
             try:
                 page.goto(a["tool_url"], wait_until="domcontentloaded", timeout=45000)
-                page.wait_for_timeout(5000)
+                page.wait_for_timeout(9000)
                 for label in ("Accept all", "Accept", "I agree", "Allow all", "Got it", "OK"):
                     btn = page.get_by_role("button", name=label, exact=True)
                     if btn.count():
@@ -557,7 +557,7 @@ def looks_useful(path):
     try:
         from PIL import Image, ImageStat
         im = Image.open(path).convert("L").resize((160, 90))
-        return ImageStat.Stat(im).stddev[0] > 18 and os.path.getsize(path) > 30000
+        return ImageStat.Stat(im).stddev[0] > 10 and os.path.getsize(path) > 20000
     except Exception:
         return True
 
