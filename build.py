@@ -428,6 +428,18 @@ def photo_queries(a):
     return qs
 
 
+PHOTO_HEADERS = {"User-Agent": "PracticalAITodayBot/1.0 (https://github.com/khaderhammad1983-crypto; "
+                                "practicalaitodaycontact@gmail.com)"}
+
+
+def photo_download_url(url):
+    """Wikimedia asks bots to fetch a standard thumbnail size instead of the full original."""
+    m = re.match(r"(https://upload\.wikimedia\.org/wikipedia/commons)/(\w/\w\w)/([^/?#]+)$", url)
+    if m:
+        return f"{m.group(1)}/thumb/{m.group(2)}/{m.group(3)}/1280px-{m.group(3)}"
+    return url
+
+
 def shrink(path):
     """Keep photos light: at most 1600 px wide, good JPEG quality."""
     try:
@@ -447,6 +459,7 @@ def add_photos(articles):
     credits = load_credits()
     used = {c.get("id") for c in credits.values()}
     searches, made = 0, 0
+    blocked_hosts = set()
     for a in articles:
         if os.path.exists(photo_path(a)):
             continue
@@ -472,10 +485,14 @@ def add_photos(articles):
                 about = " ".join([r.get("title") or ""] + [t.get("name", "") for t in (r.get("tags") or [])]).lower()
                 if any(w in about for w in PEOPLE_WORDS):
                     continue
+                if blocked_hosts & {urllib.parse.urlparse(r["url"]).netloc}:
+                    continue
                 try:
-                    data = fetch(r["url"], timeout=40)
+                    data = fetch(photo_download_url(r["url"]), timeout=40, headers=PHOTO_HEADERS)
                 except Exception as e:
                     log("  download failed:", r["url"][:80], e)
+                    if "429" in str(e):
+                        blocked_hosts.add(urllib.parse.urlparse(r["url"]).netloc)
                     continue
                 if not (40000 < len(data) < 15000000 and data[:3] == b"\xff\xd8\xff"):
                     log("  not usable:", r["url"][:80], len(data))
