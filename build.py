@@ -193,7 +193,7 @@ Structure of article_html (use only <p>, <h2>, <h3>, <ul>, <ol>, <li>, <strong>,
    If it cannot be used yet, explain how to prepare or what to watch for.
 4. <h2>Who it's for</h2> - who benefits and any limits or costs mentioned in the source.
 5. <h2>The bottom line</h2> - one short paragraph.
-Length: 450 to 750 words. Do not include links, images, the title, or a sources section.
+Length: 700 to 1000 words, with real depth: concrete steps, examples and limits taken from the source. Do not include links, images, the title, or a sources section.
 
 Return JSON only with these keys:
 "relevant": true ONLY if the story is about a specific AI tool, model, feature, update or technique
@@ -365,7 +365,7 @@ def add_one(it, iid, key, articles, used_slugs, now):
                 raise RuntimeError("HTTP 429")
             return False
         body = sanitize(res.get("article_html", ""))
-        if not res.get("relevant") or len(strip_tags(body).split()) < 250:
+        if not res.get("relevant") or len(strip_tags(body).split()) < 500:
             log("skip (not relevant / too short):", it["title"])
             return False
         title = strip_tags(res.get("title") or it["title"])[:110]
@@ -779,10 +779,13 @@ def render_home(articles):
         rail = (f'<aside class="rail"><h2>Top stories</h2><ol class="rank">'
                 f'{"".join(rank_item(a, root) for a in top)}</ol></aside>') if top else ""
         few = len(rest) <= 8
-        latest = rest[:9] if few else rest[4:13]
+        latest = rest[4:13] if len(rest) > 4 else []
+        shown = {lead["slug"]} | {a["slug"] for a in top} | {a["slug"] for a in latest}
         sections = ""
         for c in ([] if few else CATEGORIES):
-            items = [a for a in rest if a["category"] == c][:3]
+            # category blocks only show stories not already on the page, so nothing appears twice
+            items = [a for a in rest if a["category"] == c and a["slug"] not in shown][:3]
+            shown |= {a["slug"] for a in items}
             if items:
                 sections += (f'<section class="block b-{c.lower()}"><div class="block-head"><h2>{c}</h2>'
                              f'<a class="more" href="category/{c.lower()}.html">See all &rarr;</a></div>'

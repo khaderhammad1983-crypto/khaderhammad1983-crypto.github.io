@@ -24,30 +24,6 @@
   "published": "2026-12-17T16:37:12+00:00"
  },
  {
-  "id": "4c652b4198480763",
-  "slug": "how-brex-tests-openai-s-daybreak-for-security",
-  "title": "How Brex Tests OpenAI's Daybreak for Security",
-  "meta": "Discover how financial tech company Brex is testing OpenAI's Daybreak cybersecurity tool to speed up application security reviews and cut false alarms.",
-  "category": "Tools",
-  "tags": [
-   "cybersecurity",
-   "openai",
-   "brex",
-   "daybreak",
-   "application security"
-  ],
-  "takeaways": [
-   "Brex is testing OpenAI's Daybreak suite to speed up application security reviews.",
-   "The tool helps experienced engineers filter out false alarms and focus on complex investigations.",
-   "Brex chose Daybreak because it meets enterprise data controls regarding retention and zero data training out of the box."
-  ],
-  "body": "<p>Financial technology company Brex is currently testing OpenAI's Daybreak cybersecurity tool within its application security operations. As developers ship code rapidly, security teams often struggle to keep pace, making this trial an important look at how artificial intelligence can assist with code reviews and alert prioritization.</p>\n<h2>What's new</h2>\n<p>Brex, which helps businesses move money and manage spending, uses Daybreak to help bridge the gap between writing code and reviewing it. Eileen Filmus, Brex’s Head of Trust, noted that the company selected application security for these initial tests because it represents the widest gap in their workflow.</p>\n<p>During the early reviews, Brex observed that experienced engineers handled fewer false alarms and spent more time on complex investigations. Filmus was surprised by the accuracy of the findings, which helped engineers quickly determine which security alerts actually required human attention.</p>\n<p>Crucially, OpenAI's ability to meet Brex's enterprise data controls—specifically regarding data retention and a policy of no training on Brex’s data out of the box—played a major role in the decision to try the tool.</p>\n<h2>How to use it</h2>\n<p>Because Daybreak is currently being tested by organizations like Brex rather than being widely available to the public yet, everyday users cannot download or use it today. However, professionals can prepare for similar AI-driven security workflows by watching how enterprise tools integrate human oversight.</p>\n<ol>\n  <li><strong>Watch for enterprise controls:</strong> Monitor how AI providers handle data retention and privacy policies before adopting security tools.</li>\n  <li><strong>Adopt a human-in-the-loop model:</strong> Follow Brex's approach where the AI proposes solutions or flags findings, but a human engineer ultimately decides whether a fix is needed and verifies that it works.</li>\n  <li><strong>Focus on alert fatigue:</strong> Identify repetitive false alarms in your current workflows so you are ready to use AI filtering to prioritize complex investigations.</li>\n</ol>\n<h2>Who it's for</h2>\n<p>This development is most relevant for enterprise security teams, software developers, and organizations handling high-stakes transactions that need to match the fast shipping speeds of modern developers. While specific pricing details and public availability were not mentioned in the source material, the tool is designed for corporate environments requiring strict enterprise data controls.</p>\n<h2>The bottom line</h2>\n<p>By letting AI propose security findings while humans make the final decisions, Brex is finding a practical way to reduce false alarms and catch security flaws before they impact customers.</p>",
-  "source_title": "How Brex is testing Daybreak to speed up security reviews",
-  "source_url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
-  "source_name": "OpenAI",
-  "published": "2026-12-17T13:53:24+00:00"
- },
- {
   "id": "db43181a3d671b1e",
   "slug": "google-to-let-schools-and-parents-turn-off-ai-in-search",
   "title": "Google to Let Schools and Parents Turn Off AI in Search",
