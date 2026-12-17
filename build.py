@@ -16,6 +16,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import sys
 import time
 import urllib.request
@@ -30,6 +31,8 @@ CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "")
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", "")  # e.g. ca-pub-123..., empty until approved
 MAX_NEW_PER_RUN = int(os.environ.get("MAX_NEW_PER_RUN", "4"))
 MAX_AGE_DAYS = 4
+TIME_BUDGET = int(os.environ.get("TIME_BUDGET", "540"))  # seconds of news work per run
+START = time.time()
 GEMINI_MODELS = [m for m in os.environ.get("GEMINI_MODEL", "gemini-flash-latest,gemini-2.5-flash").split(",") if m]
 CATEGORIES = ["News", "Tools", "Tutorials", "Research", "Business"]
 
@@ -37,7 +40,7 @@ FEEDS = [
     ("OpenAI", "https://openai.com/news/rss.xml"),
     ("Google AI Blog", "https://blog.google/technology/ai/rss/"),
     ("Hugging Face", "https://huggingface.co/blog/feed.xml"),
-    ("Microsoft AI", "https://blogs.microsoft.com/ai/feed/"),
+    ("Ars Technica", "https://arstechnica.com/ai/feed/"),
     ("TechCrunch", "https://techcrunch.com/category/artificial-intelligence/feed/"),
     ("The Verge", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
     ("VentureBeat", "https://venturebeat.com/category/ai/feed/"),
@@ -47,6 +50,19 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_FILE = os.path.join(ROOT, "articles.json")
 OUT = os.path.join(ROOT, "_site")
 UA = "Mozilla/5.0 (compatible; PracticalAITodayBot/1.0)"
+
+
+class ItemTimeout(BaseException):
+    pass
+
+
+def _alarm(signum, frame):
+    raise ItemTimeout()
+
+
+def save_articles(articles):
+    with open(DATA_FILE, "w", encoding="utf-8") as f:
+        json.dump(sorted(articles, key=lambda a: a["published"], reverse=True), f, ensure_ascii=False, indent=1)
 
 
 def log(*a):
@@ -195,7 +211,7 @@ def gemini(prompt, key):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         for attempt in range(2):
             try:
-                raw = fetch(url, timeout=120, data=body, headers={
+                raw = fetch(url, timeout=90, data=body, headers={
                     "Content-Type": "application/json", "x-goog-api-key": key})
                 data = json.loads(raw)
                 text = data["candidates"][0]["content"]["parts"][0]["text"]
@@ -204,9 +220,10 @@ def gemini(prompt, key):
             except urllib.error.HTTPError as e:
                 last = f"{model}: HTTP {e.code}"
                 log("gemini error", last)
-                if e.code in (404, 400):
-                    break
-                time.sleep(20)
+                if e.code in (400, 404, 500, 503):
+                    time.sleep(5)
+                    break  # try the next model
+                time.sleep(15)
             except Exception as e:
                 last = f"{model}: {e}"
                 log("gemini error", last)
@@ -283,7 +300,7 @@ def add_new_articles(articles):
     items.sort(key=lambda i: i["date"], reverse=True)
     added = 0
     for it in items:
-        if added >= MAX_NEW_PER_RUN:
+        if added >= MAX_NEW_PER_RUN or time.time() - START > TIME_BUDGET:
             break
         iid = hashlib.sha1(it["link"].encode()).hexdigest()[:16]
         nt = norm_title(it["title"])
@@ -291,10 +308,28 @@ def add_new_articles(articles):
             continue
         seen_ids.add(iid)
         seen_titles.append(nt)
+        signal.signal(signal.SIGALRM, _alarm)
+        signal.alarm(170)  # hard limit per story, so one slow site or API call can't stall the run
+        try:
+            if add_one(it, iid, key, articles, used_slugs, now):
+                added += 1
+                save_articles(articles)
+                time.sleep(8)  # stay well inside the free-tier rate limit
+        except ItemTimeout:
+            log("skip (timed out):", it["title"])
+        except RuntimeError as e:
+            if "HTTP 429" in str(e):
+                break
+        finally:
+            signal.alarm(0)
+    return added
+
+
+def add_one(it, iid, key, articles, used_slugs, now):
         page = source_text(it["link"])
         if len(page) < 400 and len(it["summary"]) < 200:
             log("skip (too little source text):", it["title"])
-            continue
+            return False
         prompt = PROMPT.format(site=SITE_NAME, cats=", ".join(CATEGORIES), source=it["source"],
                                title=it["title"], summary=it["summary"], page=page)
         try:
@@ -302,12 +337,12 @@ def add_new_articles(articles):
         except Exception as e:
             log("skip (gemini):", it["title"], e)
             if "HTTP 429" in str(e):
-                break
-            continue
+                raise RuntimeError("HTTP 429")
+            return False
         body = sanitize(res.get("article_html", ""))
         if not res.get("relevant") or len(strip_tags(body).split()) < 250:
             log("skip (not relevant / too short):", it["title"])
-            continue
+            return False
         title = strip_tags(res.get("title") or it["title"])[:110]
         slug = slugify(title)
         base, n = slug, 2
@@ -325,10 +360,8 @@ def add_new_articles(articles):
             "source_title": it["title"], "source_url": it["link"], "source_name": it["source"],
             "published": now.replace(microsecond=0).isoformat(),
         })
-        added += 1
         log("added:", title)
-        time.sleep(8)  # stay well inside the free-tier rate limit
-    return added
+        return True
 
 
 # ---------------------------------------------------------------- rendering
@@ -597,9 +630,6 @@ def build():
     articles = load_articles()
     added = add_new_articles(articles)
     articles.sort(key=lambda a: a["published"], reverse=True)
-    if added:
-        with open(DATA_FILE, "w", encoding="utf-8") as f:
-            json.dump(articles, f, ensure_ascii=False, indent=1)
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
