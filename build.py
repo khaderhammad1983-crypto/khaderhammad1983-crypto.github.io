@@ -417,6 +417,11 @@ PEOPLE_WORDS = ("portrait", "ceo", "founder", "president", "minister", "senator"
                 "speaker", "keynote", "interview", "wikimania", "conference")
 
 
+TECH_WORDS = ("computer", "laptop", "screen", "monitor", "software", "technology", "artificial", " ai",
+              "digital", "data", "code", "coding", "phone", "smartphone", "tablet", "internet", "cyber",
+              "robot", "network", "server", "device", "keyboard", "app", "electronic", "chip", "online")
+
+
 def photo_queries(a):
     qs = []
     for t in a.get("tags", []):
@@ -483,8 +488,8 @@ def add_photos(articles):
                 if r.get("id") in used or not r.get("url"):
                     continue
                 about = " ".join([r.get("title") or ""] + [t.get("name", "") for t in (r.get("tags") or [])]).lower()
-                if any(w in about for w in PEOPLE_WORDS):
-                    continue
+                if any(w in about for w in PEOPLE_WORDS) or not any(w in about for w in TECH_WORDS):
+                    continue  # skip photos of people and anything that is not clearly about technology
                 if blocked_hosts & {urllib.parse.urlparse(r["url"]).netloc}:
                     continue
                 try:
