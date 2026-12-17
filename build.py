@@ -34,7 +34,7 @@ MAX_NEW_PER_RUN = int(os.environ.get("MAX_NEW_PER_RUN", "4"))
 MAX_AGE_DAYS = 4
 TIME_BUDGET = int(os.environ.get("TIME_BUDGET", "540"))  # seconds of news work per run
 START = time.time()
-GEMINI_MODELS = [m for m in os.environ.get("GEMINI_MODEL", "gemini-flash-latest,gemini-2.5-flash").split(",") if m]
+GEMINI_MODELS = [m for m in os.environ.get("GEMINI_MODEL", "gemini-flash-latest,gemini-flash-lite-latest").split(",") if m]
 CATEGORIES = ["News", "Tools", "Tutorials", "Research", "Business"]
 
 FEEDS = [
@@ -207,7 +207,7 @@ def gemini(prompt, key):
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.6, "responseMimeType": "application/json"},
     }).encode()
-    last = None
+    last, limited = None, False
     for model in GEMINI_MODELS:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         for attempt in range(2):
@@ -221,6 +221,9 @@ def gemini(prompt, key):
             except urllib.error.HTTPError as e:
                 last = f"{model}: HTTP {e.code}"
                 log("gemini error", last)
+                if e.code == 429:  # this model's free quota is used up: try the next model
+                    limited = True
+                    break
                 if e.code in (400, 404, 500, 503):
                     time.sleep(5)
                     break  # try the next model
@@ -229,6 +232,8 @@ def gemini(prompt, key):
                 last = f"{model}: {e}"
                 log("gemini error", last)
                 time.sleep(5)
+    if limited:  # every model is out of free quota: stop this run, the next run tries again
+        raise RuntimeError(f"HTTP 429 (free quota used up) {last}")
     raise RuntimeError(last or "gemini failed")
 
 
