@@ -537,6 +537,10 @@ def add_photos(articles):
                             break
                         except Exception:
                             pass
+                text = (page.inner_text("body", timeout=5000) or "")[:3000].lower()
+                if any(w in text for w in BLOCK_WORDS) or len(text.strip()) < 40:
+                    log("blocked or empty page, no screenshot:", a["tool_url"])
+                    continue
                 page.screenshot(path=photo_path(a), type="jpeg", quality=85)
                 if not looks_useful(photo_path(a)):
                     os.remove(photo_path(a))
@@ -552,12 +556,17 @@ def add_photos(articles):
     return made
 
 
+BLOCK_WORDS = ("access denied", "verify you are human", "security verification", "just a moment",
+               "captcha", "are you a robot", "not a robot", "unusual traffic", "403 forbidden",
+               "enable javascript and cookies", "checking your browser", "page not found", "404")
+
+
 def looks_useful(path):
     """Reject blank, single-colour or tiny pages (blocked sites, error pages, loading screens)."""
     try:
         from PIL import Image, ImageStat
         im = Image.open(path).convert("L").resize((160, 90))
-        return ImageStat.Stat(im).stddev[0] > 10 and os.path.getsize(path) > 20000
+        return ImageStat.Stat(im).stddev[0] > 14 and os.path.getsize(path) > 25000
     except Exception:
         return True
 
