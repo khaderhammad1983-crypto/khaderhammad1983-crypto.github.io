@@ -1,5 +1,28 @@
 [
  {
+  "id": "c819d0ec677506c6",
+  "slug": "cyera-raises-1b-to-keep-autonomous-ai-agents-in-check",
+  "title": "Cyera Raises $1B to Keep Autonomous AI Agents in Check",
+  "meta": "Cybersecurity startup Cyera secures $1 billion at a $20 billion valuation to expand Omni, its platform for monitoring and governing AI agent behavior.",
+  "category": "Business",
+  "tags": [
+   "ai agents",
+   "cybersecurity",
+   "cyera",
+   "enterprise ai"
+  ],
+  "takeaways": [
+   "Cyera raised $1 billion at a $20 billion valuation to expand its enterprise agent-safety software.",
+   "Its flagship platform, Omni, monitors autonomous agents and regulates their access to data in real time.",
+   "A dedicated feature called Agent Guardian gives organizations visibility and runtime control over automated systems."
+  ],
+  "body": "<p>As autonomous AI agents handle more routine actions across corporate systems, organizations face a critical challenge: ensuring these automated tools behave safely and stay within designated boundaries. Cybersecurity startup Cyera has raised $1 billion in fresh funding to address this problem directly. The company provides a dedicated platform that monitors and controls what AI agents are allowed to do with data, marking a significant milestone for runtime AI governance.</p><h2>What's new</h2><p>Cyera, which is headquartered in New York and was founded by former members of Israel's Unit 8200 signals intelligence agency, announced a $1 billion funding round that values the company at $20 billion. The financing was led by cyber-focused venture capital firm Cyberstarts, alongside participation from prominent investment firms including Goldman Sachs, Accel, Sequoia, and Blackstone.</p><p>At the center of Cyera's offering is an enterprise software platform known as <strong>Omni</strong>. The platform is designed to observe and approve the behavior of AI automatons in real time. Rather than treating AI actions as unmonitored scripts, Omni evaluates and determines whether an agent should be permitted to act on a specific piece of data.</p><p>Cyera also recently added a feature called <strong>Agent Guardian</strong> to the Omni platform. This addition provides companies with visibility into what their AI agents are doing, paired with runtime controls to govern those operations on the fly. Cyera plans to allocate the newly acquired capital toward expanding its international footprint and strengthening its global go-to-market operations.</p><h2>How to use it</h2><p>Because Cyera provides an enterprise-tier security platform rather than a self-serve consumer tool, individual creators cannot simply download an app to begin. However, teams and businesses actively deploying AI agents can take several concrete steps to prepare for and implement agent safety controls:</p><ol><li><strong>Audit your agent data permissions:</strong> Review what repositories, databases, and sensitive business data your current autonomous bots or automation scripts can touch. Understanding where agents have read or write access is the foundation of agent governance.</li><li><strong>Establish real-time approval rules:</strong> Determine which automated actions require instant verification. Identify specific types of data where an automated agent must be blocked or formally approved before taking an action.</li><li><strong>Evaluate runtime oversight tools:</strong> Explore dedicated platforms like Cyera's Omni and its Agent Guardian component to monitor autonomous agent behavior continuously, rather than relying solely on post-incident activity logs.</li><li><strong>Track international availability:</strong> Keep an eye on Cyera's global expansion efforts as the company scales its go-to-market strategy to see when localized deployment and sales support reach your region.</li></ol><h2>Who it's for</h2><p>Cyera's platform is built specifically for enterprises and organizations that are actively utilizing or integrating autonomous AI agents within their operations. Companies that manage sensitive corporate or customer records and need to restrict automated access benefit most from real-time oversight. The source material does not disclose specific pricing tiers, software packages, or onboarding costs for Omni or Agent Guardian, so prospective customers will need to engage with the company's enterprise sales team directly.</p><h2>The bottom line</h2><p>With a $1 billion investment and a $20 billion valuation, Cyera demonstrates that monitoring and controlling autonomous AI agents is becoming just as vital as building them. As AI systems take on more tasks across modern workflows, platforms that regulate agent access to sensitive data in real time will play an essential role in keeping automation reliable and safe.</p>",
+  "source_title": "Cyera, a cybersecurity startup focused on agent safety, raises $1B",
+  "source_url": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/",
+  "source_name": "TechCrunch",
+  "published": "2026-12-17T13:21:41+00:00"
+ },
+ {
   "id": "82b4cc9627bfeb53",
   "slug": "why-businesses-are-turning-to-open-models-to-cut-ai-costs",
   "title": "Why Businesses Are Turning to Open Models to Cut AI Costs",
