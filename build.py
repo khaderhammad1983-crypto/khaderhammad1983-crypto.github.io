@@ -627,10 +627,10 @@ def hero_svg(a, with_text=True):
 def title_text(a):
     """Write the category and headline on the drawn card, so every article's picture is different."""
     import textwrap
-    lines = textwrap.wrap(a["title"], 30)[:3]
-    if len(textwrap.wrap(a["title"], 30)) > 3:
+    lines = textwrap.wrap(a["title"], 34)[:2]
+    if len(textwrap.wrap(a["title"], 34)) > 2:
         lines[-1] = lines[-1].rstrip(" ,.:;") + "…"
-    y0 = 630 - 70 - 66 * (len(lines) - 1)
+    y0 = 630 - 150 - 66 * (len(lines) - 1)  # keep clear of the bottom, which small cards crop
     font = "font-family=\"Inter,Segoe UI,DejaVu Sans,Arial,sans-serif\""
     out = (f'<rect x="0" y="{y0 - 150}" width="1200" height="{630 - y0 + 150}" fill="#020617" fill-opacity=".35"/>'
            f'<text x="70" y="{y0 - 75}" {font} font-size="26" font-weight="700" letter-spacing="4" '
