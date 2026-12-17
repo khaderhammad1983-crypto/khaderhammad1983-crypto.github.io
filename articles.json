@@ -1,5 +1,76 @@
 [
  {
+  "id": "c08d0e268cda34e0",
+  "slug": "four-states-sue-ai-giants-over-public-safety-concerns",
+  "title": "Four States Sue AI Giants Over Public Safety Concerns",
+  "meta": "Four US states are suing major AI companies like OpenAI and Google, attempting to halt the development of advanced models they call ultrahazardous.",
+  "category": "News",
+  "tags": [
+   "artificial intelligence",
+   "lawsuit",
+   "regulation",
+   "safety"
+  ],
+  "takeaways": [
+   "Attorneys general from New Mexico, Rhode Island, Kentucky, and New Hampshire filed a joint lawsuit against major AI firms.",
+   "The legal action compares advanced AI development to ultrahazardous activities like handling biohazardous waste.",
+   "The states want a nationwide injunction to stop testing and development of dangerous AI models without independent oversight."
+  ],
+  "body": "<p>Four US states have taken legal action against some of the world's largest technology firms in an effort to halt the creation of increasingly powerful artificial intelligence models. The lawsuit highlights growing fears that companies are rushing to build systems they cannot reliably control, while official government regulations move too slowly to manage potential risks to the public.</p>\n<h2>What's new</h2>\n<p>The attorneys general of New Mexico, Rhode Island, Kentucky, and New Hampshire filed a lawsuit in the US District Court for the District of Rhode Island. The legal complaint targets major US technology companies including OpenAI, Anthropic, Google, Meta, and SpaceX, alongside several Chinese AI firms such as DeepSeek, Moonshot AI, and Alibaba.</p>\n<p>The states argue that these companies are knowingly creating dangerous products without adequate safeguards. In a novel legal approach, the lawsuit compares advanced AI to nuclear weapons and biohazardous waste, labeling the creation of the most sophisticated models as an “ultrahazardous activity.” Additional accusations include negligence, public nuisance, and violations of federal child privacy laws.</p>\n<p>The plaintiffs are asking a judge to issue a nationwide preliminary injunction to pause the development and testing of advanced AI models capable of causing large-scale harm. They also want companies forced to follow independently enforceable standards before releasing or testing new technology.</p>\n<h2>How to use it</h2>\n<p>Because this development is a legal battle rather than a consumer software release, readers cannot directly download or use a new tool from it. However, professionals and creators can prepare by monitoring how this litigation might reshape the AI landscape:</p>\n<ol>\n  <li>Watch for potential delays or policy changes in how major labs release advanced models.</li>\n  <li>Keep an eye on whether independent oversight standards become a requirement for upcoming AI tools.</li>\n  <li>Stay informed about shifting legal definitions regarding AI liability and public safety.</li>\n</ol>\n<h2>Who it's for</h2>\n<p>This news directly impacts anyone building, deploying, or relying on frontier AI systems. While the lawsuit aims to protect the general public from risks like autonomous actions, malfunctions, or intentional misuse, it also highlights the lack of binding constraints and public visibility into closed-door research. The source does not mention any financial costs for consumers or specific limitations beyond pointing out that many rogue AI incidents were discovered by outside actors rather than company disclosures.</p>\n<h2>The bottom line</h2>\n<p>As national and international regulations stall, state-level legal challenges are emerging as a new front in the effort to rein in the risks of fast-developing frontier artificial intelligence.</p>",
+  "source_title": "States sue AI giants to halt ‘ultrahazardous’ AI development",
+  "source_url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity",
+  "source_name": "The Verge",
+  "published": "2026-12-17T13:53:24+00:00"
+ },
+ {
+  "id": "cae0bbd1e356afa8",
+  "slug": "ai-in-court-the-risks-of-using-llms-with-protected-files",
+  "title": "AI in Court: The Risks of Using LLMs with Protected Files",
+  "meta": "Learn how a pro se litigant's use of AI tools on confidential documents led to judicial sanctions, and what professionals should know about court orders.",
+  "category": "News",
+  "tags": [
+   "ai",
+   "legal",
+   "chatgpt",
+   "privacy",
+   "court"
+  ],
+  "takeaways": [
+   "A self-represented litigant faced sanctions for using AI with confidential legal files.",
+   "The court ruled that local desktop access to AI still violated protective orders.",
+   "Clear certifications and secure environments are required when using AI in legal disputes."
+  ],
+  "body": "<p>A federal judge is reviewing what it means to share legal documents with an artificial intelligence system, following a case where a self-represented small-business owner used ChatGPT to handle his legal arguments. While generative AI allows everyday people to engage with the legal system in new ways, this case highlights how technical definitions and misunderstandings around data sharing can lead to unexpected legal penalties.</p><h2>What's new</h2><p>Alan Tillman, a 44-year-old business owner from Overland Park, Kansas, has been representing himself in a yearslong trademark dispute with Airbnb over his company name, Complete BnB. To build his case, Tillman used ChatGPT and OpenAI's Codex to draft his arguments.</p><p>However, the dispute ran into trouble regarding confidential materials. A magistrate judge found that Tillman violated a protective order by allowing Codex to access Airbnb's confidential files. Tillman argued that he never actually \"uploaded\" anything to the cloud, explaining that the files stayed on his hard drive locally and that he merely gave his desktop AI project access to the local folder.</p><p>Despite his arguments, the court ruled that local access still breached the protective order. The judge permanently barred Tillman from using AI on Airbnb's confidential materials, set removal deadlines, and ordered him to pay Airbnb's reasonable expenses for briefing the sanctions motion. Tillman has formally asked a US District Judge to reconsider, noting he cannot afford the legal fees and has spent over 1,000 hours on his case.</p><h2>How to use it</h2><p>If you find yourself handling sensitive or confidential documents while using AI tools, keep these practical steps and precautions in mind:</p><ol><li><strong>Read protective orders carefully:</strong> Always review court orders or confidentiality agreements word-for-word before introducing any external software or AI tools to the workflow.</li><li><strong>Understand data processing:</strong> Running an application locally does not automatically mean data stays off external servers. Understand where processing and storage actually occur.</li><li><strong>File proper certifications:</strong> If an agreement permits AI usage under strict conditions—such as guaranteeing data removal or secure environments—ensure written certifications are officially filed beforehand.</li><li><strong>Avoid assumptions:</strong> Do not assume that terms like \"uploaded\" exempt local folder sharing or desktop integrations. When in doubt, consult legal counsel rather than interpreting rules independently.</li></ol><h2>Who it's for</h2><p>This situation primarily impacts individuals, creators, and small-business owners acting without legal representation (known as pro se parties) who wish to leverage modern AI tools to manage complex documentation. While the court noted that technological sophistication should not entirely bar someone from the benefits of AI, failing to follow formal protective orders and missing written certifications can result in severe financial and procedural penalties.</p><h2>The bottom line</h2><p>Using artificial intelligence to assist with legal work offers remarkable power to non-lawyers, but ignoring strict protective orders and data privacy rules can quickly turn a legal victory into a costly sanction.</p>",
+  "source_title": "ChatGPT helped a man fight Airbnb. But his use of AI could cost him.",
+  "source_url": "https://arstechnica.com/tech-policy/2026/12/his-lawyer-is-chatgpt-when-can-he-show-it-confidential-evidence/",
+  "source_name": "Ars Technica",
+  "published": "2026-12-17T13:53:24+00:00"
+ },
+ {
+  "id": "4c652b4198480763",
+  "slug": "how-brex-tests-openai-s-daybreak-for-security",
+  "title": "How Brex Tests OpenAI's Daybreak for Security",
+  "meta": "Discover how financial tech company Brex is testing OpenAI's Daybreak cybersecurity tool to speed up application security reviews and cut false alarms.",
+  "category": "Tools",
+  "tags": [
+   "cybersecurity",
+   "openai",
+   "brex",
+   "daybreak",
+   "application security"
+  ],
+  "takeaways": [
+   "Brex is testing OpenAI's Daybreak suite to speed up application security reviews.",
+   "The tool helps experienced engineers filter out false alarms and focus on complex investigations.",
+   "Brex chose Daybreak because it meets enterprise data controls regarding retention and zero data training out of the box."
+  ],
+  "body": "<p>Financial technology company Brex is currently testing OpenAI's Daybreak cybersecurity tool within its application security operations. As developers ship code rapidly, security teams often struggle to keep pace, making this trial an important look at how artificial intelligence can assist with code reviews and alert prioritization.</p>\n<h2>What's new</h2>\n<p>Brex, which helps businesses move money and manage spending, uses Daybreak to help bridge the gap between writing code and reviewing it. Eileen Filmus, Brex’s Head of Trust, noted that the company selected application security for these initial tests because it represents the widest gap in their workflow.</p>\n<p>During the early reviews, Brex observed that experienced engineers handled fewer false alarms and spent more time on complex investigations. Filmus was surprised by the accuracy of the findings, which helped engineers quickly determine which security alerts actually required human attention.</p>\n<p>Crucially, OpenAI's ability to meet Brex's enterprise data controls—specifically regarding data retention and a policy of no training on Brex’s data out of the box—played a major role in the decision to try the tool.</p>\n<h2>How to use it</h2>\n<p>Because Daybreak is currently being tested by organizations like Brex rather than being widely available to the public yet, everyday users cannot download or use it today. However, professionals can prepare for similar AI-driven security workflows by watching how enterprise tools integrate human oversight.</p>\n<ol>\n  <li><strong>Watch for enterprise controls:</strong> Monitor how AI providers handle data retention and privacy policies before adopting security tools.</li>\n  <li><strong>Adopt a human-in-the-loop model:</strong> Follow Brex's approach where the AI proposes solutions or flags findings, but a human engineer ultimately decides whether a fix is needed and verifies that it works.</li>\n  <li><strong>Focus on alert fatigue:</strong> Identify repetitive false alarms in your current workflows so you are ready to use AI filtering to prioritize complex investigations.</li>\n</ol>\n<h2>Who it's for</h2>\n<p>This development is most relevant for enterprise security teams, software developers, and organizations handling high-stakes transactions that need to match the fast shipping speeds of modern developers. While specific pricing details and public availability were not mentioned in the source material, the tool is designed for corporate environments requiring strict enterprise data controls.</p>\n<h2>The bottom line</h2>\n<p>By letting AI propose security findings while humans make the final decisions, Brex is finding a practical way to reduce false alarms and catch security flaws before they impact customers.</p>",
+  "source_title": "How Brex is testing Daybreak to speed up security reviews",
+  "source_url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+  "source_name": "OpenAI",
+  "published": "2026-12-17T13:53:24+00:00"
+ },
+ {
   "id": "db43181a3d671b1e",
   "slug": "google-to-let-schools-and-parents-turn-off-ai-in-search",
   "title": "Google to Let Schools and Parents Turn Off AI in Search",
