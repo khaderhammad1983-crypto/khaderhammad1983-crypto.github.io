@@ -58,6 +58,11 @@ REMOVED_FILE = os.path.join(ROOT, "removed.json")  # stories taken off the site:
 PHOTO_DIR = os.path.join(ROOT, "photos")  # one generated picture per article, kept in the repo
 MAX_PHOTOS_PER_RUN = int(os.environ.get("MAX_PHOTOS_PER_RUN", "12") or "12")
 OUT = os.path.join(ROOT, "_site")
+try:  # changes whenever style.css changes, so browsers never keep an old copy
+    with open(os.path.join(ROOT, "style.css"), "rb") as _f:
+        CSS_VER = hashlib.md5(_f.read()).hexdigest()[:8]
+except OSError:
+    CSS_VER = "1"
 UA = "Mozilla/5.0 (compatible; PracticalAITodayBot/1.0)"
 
 
@@ -702,7 +707,7 @@ def page(title, desc, body, root, path, extra_head="", active=""):
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0f1c">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{root}style.css">
+<link rel="stylesheet" href="{root}style.css?v={CSS_VER}">
 <link rel="alternate" type="application/rss+xml" title="{E(SITE_NAME)}" href="{root}feed.xml">
 {extra_head}{ads}
 </head>
