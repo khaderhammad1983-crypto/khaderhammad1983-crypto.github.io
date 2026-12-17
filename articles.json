@@ -1,5 +1,101 @@
 [
  {
+  "id": "db43181a3d671b1e",
+  "slug": "google-to-let-schools-and-parents-turn-off-ai-in-search",
+  "title": "Google to Let Schools and Parents Turn Off AI in Search",
+  "meta": "Google will allow K-12 schools and parents to disable AI in Search following a $1 billion FTC settlement over children's online privacy and COPPA violations.",
+  "category": "News",
+  "tags": [
+   "google",
+   "ai",
+   "education",
+   "privacy",
+   "ftc"
+  ],
+  "takeaways": [
+   "Google will let K-12 school administrators disable AI features in Search.",
+   "Parents will also receive controls to manage child access to AI tools.",
+   "The policy shift follows a $1 billion FTC settlement involving COPPA."
+  ],
+  "body": "<p>Google has announced a major policy shift that will allow K-12 schools to disable artificial intelligence features within Google Search. This change comes after the tech giant previously argued that its search engine and AI were too tightly integrated to separate, marking a notable about-face for the company following regulatory pressure.</p>\n<h2>What's new</h2>\n<p>K-12 school administrators will soon be able to choose a version of Google Search that completely removes AI elements such as AI Overviews, AI Mode, and Google Lens. Instead, the search interface will revert to standard tabs for the web, images, videos, news, and books. Google is also extending similar management tools to parents so they can control child access to these AI capabilities.</p>\n<p>These updates are rolling out in the coming months following an agreement with the U.S. Federal Trade Commission (FTC). As part of the settlement, Google agreed to pay $1 billion to resolve agency claims that it violated the Children’s Online Privacy Protection Act (COPPA) by rolling out Gemini AI to users under 13 without getting parental consent. This agreement represents the largest settlement to date under COPPA, surpassing a previous $400 million settlement involving TikTok.</p>\n<h2>How to use it</h2>\n<ol>\n<li><strong>Wait for the rollout:</strong> The new administrative controls are scheduled to arrive in the months ahead.</li>\n<li><strong>Review current settings:</strong> School administrators and parents should watch for official updates from Google regarding education and family accounts.</li>\n<li><strong>Prepare to adjust controls:</strong> Once the features become available, administrators and parents will be able to opt for the AI-free version of Search to manage student and child exposure.</li>\n</ol>\n<h2>Who it's for</h2>\n<p>This update is designed specifically for K-12 school administrators, educators, and parents who want greater oversight over the technology children use. While the source notes the $1 billion penalty for Google, it does not mention any direct costs for schools or families to utilize the new management controls.</p>\n<h2>The bottom line</h2>\n<p>Google's decision to offer an AI-free Search option gives educators and families the practical control they requested, backed by a historic regulatory settlement regarding children's privacy.</p>",
+  "source_title": "Google will let schools switch off AI in Search after $1B FTC settlement",
+  "source_url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/",
+  "source_name": "TechCrunch",
+  "published": "2026-12-17T13:48:12+00:00"
+ },
+ {
+  "id": "abd11cb3bd40f8e3",
+  "slug": "adobe-adds-toggle-to-turn-off-generative-ai-in-creative-cloud",
+  "title": "Adobe Adds Toggle to Turn Off Generative AI in Creative Cloud",
+  "meta": "Learn how Adobe's new setting lets you disable generative AI features in Photoshop and Lightroom for better workflow control and transparency.",
+  "category": "Tools",
+  "tags": [
+   "adobe",
+   "photoshop",
+   "lightroom",
+   "generative ai",
+   "creative cloud"
+  ],
+  "takeaways": [
+   "Adobe introduced a new setting to turn off all generative AI features across Creative Cloud.",
+   "The toggle is currently available for the latest desktop and web versions of Photoshop and Lightroom.",
+   "Non-generative AI tools like Select Subject and Masking will continue to work normally when the toggle is off."
+  ],
+  "body": "<p>Adobe is introducing a new setting that lets users turn off all generative AI features in Creative Cloud, starting with Photoshop and Lightroom. Following growing concerns about transparency, labeling issues, and how editorial photographs are flagged, the company is giving creators the ability to block these capabilities entirely if they want more control over their work.</p>\n\n<h2>What's new</h2>\n<p>Adobe has added an \"Enable generative AI features\" toggle within the Generative AI menu in Settings. This update is available now for the latest desktop and web versions of Photoshop, alongside the desktop, Classic, and web versions of Lightroom.</p>\n<p>When you switch this setting off, it disables specific generative tools such as Generative Fill and Generative Expand in Photoshop, as well as Generative Remove in Lightroom. However, turning it off does not affect other AI-powered tools that do not use generative technology, such as Select Subject or Masking.</p>\n<p>Rather than disappearing completely, disabled generative features will appear in a grayed-out state in Photoshop to help users identify which tools use generative AI. In Lightroom, these features will either be grayed out or hidden depending on their location in the software.</p>\n\n<h2>How to use it</h2>\n<ol>\n<li>Open the latest version of Photoshop (desktop or web) or Lightroom (desktop, Classic, or web).</li>\n\n<li>Navigate to your Settings or Preferences menu.</li>\n<li>Locate the Generative AI section.</li>\n<li>Find the <strong>Enable generative AI features</strong> toggle and switch it off to disable tools like Generative Fill, Generative Expand, and Generative Remove.</li>\n<li>Watch for future updates, as Adobe plans to roll out more granular controls—such as turning off specific generative features individually—and bring the setting to Illustrator and InDesign in January, followed by Premiere and After Effects in the spring.</li>\n</ol>\n\n<h2>Who it's for</h2>\n<p>This update is designed for creators, news organizations, media companies, and marketing agencies who need greater transparency and control over their digital assets to meet strict editorial standards and client requirements. The source does not mention any extra costs or subscription prices for accessing this new toggle.</p>\n\n<h2>The bottom line</h2>\n<p>Adobe's new toggle gives creative professionals a practical way to turn off generative AI tools in Photoshop and Lightroom, offering clearer oversight on how images are edited.</p>",
+  "source_title": "Photoshop and Lightroom will let you disable generative AI",
+  "source_url": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
+  "source_name": "The Verge",
+  "published": "2026-12-17T13:48:12+00:00"
+ },
+ {
+  "id": "389fc7a5346d3435",
+  "slug": "meta-introduces-new-teen-safety-and-ai-features",
+  "title": "Meta Introduces New Teen Safety and AI Features",
+  "meta": "Explore Meta's new teen safety features on Instagram and Facebook, including break reminders, age-detection technology, and parental controls.",
+  "category": "News",
+  "tags": [
+   "meta",
+   "safety",
+   "instagram",
+   "facebook",
+   "parents"
+  ],
+  "takeaways": [
+   "Meta is rolling out 15-minute continuous usage break reminders for teens.",
+   "New age-detection technology and default time limits are being implemented.",
+   "Parents gain more control over feeds, notifications, and app access times."
+  ],
+  "body": "<p>Meta is introducing a fresh suite of safety features for teenage users across Instagram and Facebook following an August legal settlement of up to $18 billion with 29 U.S. state attorneys general. For creators, parents, and everyday users interested in digital wellness, these updates introduce automated limits and platform safeguards designed to manage screen time and content exposure for users aged 13 to 17.</p>\n\n<h2>What's new</h2>\n<p>The initial rollout brings several immediate changes for teen accounts, with additional updates scheduled for February. The platform changes include:</p>\n<ul>\n  <li><strong>Break reminders:</strong> Teens will see a reminder after 15 minutes of continuous usage, followed by extra prompts at 60 minutes and 90 minutes of total daily usage.</li>\n  <li><strong>Alternative nudges:</strong> If teens keep scrolling past their time limits, Meta will direct them toward features like Instagram's Projects to explore age-appropriate interests.</li>\n  <li><strong>Chronological feeds:</strong> Parents can set feeds to display posts from friends and followed accounts in chronological order by default, and Meta will prompt teens to choose this option if it is not enabled.</li>\n  <li><strong>Time restrictions:</strong> Apps will be blocked by default from midnight to 6 a.m., notifications will be muted between 10 p.m. and 7 a.m., and school-hour notifications (8 a.m. to 3 p.m.) will be muted except for direct messages and security alerts.</li>\n  <li><strong>Visual safeguards:</strong> Reaction counts will be hidden by default, and filters that mimic cosmetic surgery or extreme makeup effects will be restricted.</li>\n  <li><strong>Age detection and multiple accounts:</strong> Meta globally expanded age-detection technology to stop teens from posing as adults and will notify parents if a teen attempts to create multiple accounts.</li>\n</ul>\n\n<h2>How to use it</h2>\n<ol>\n  <li>Watch for the initial safety features arriving in participating U.S. states by the end of the month.</li>\n  <li>Prepare for upcoming changes next year, when parents will be able to set a default two-hour daily usage limit across both Instagram and Facebook.</li>\n  <li>Review parent dashboard controls to adjust default time limits, manage direct messaging restrictions, and configure chronological feed preferences.</li>\n  <li>Monitor notifications and automated breaks as they integrate into daily app routines.</li>\n</ol>\n\n<h2>Who it's for</h2>\n<p>These updates are specifically designed for teenagers aged 13 to 17 and their parents or guardians using Facebook and Instagram in participating U.S. states. Parents benefit from enhanced oversight tools, while teens experience automated boundaries. The source does not mention direct costs for users, though the rollout is tied to a massive legal settlement and includes provisions where parts of the settlement money are contingent on competitors like TikTok and YouTube adopting similar rules.</p>\n\n<h2>The bottom line</h2>\n<p>Meta's latest safety update brings structured screen-time limits, stricter night-time lockouts, and improved parental controls to Facebook and Instagram, aiming to create a more secure digital environment for young users.</p>",
+  "source_title": "Meta adds teen safety features, including 15-minute break reminders, after $18B settlement",
+  "source_url": "https://techcrunch.com/2026/12/16/meta-adds-teen-safety-features-including-15-minute-break-reminders-after-18b-settlement/",
+  "source_name": "TechCrunch",
+  "published": "2026-12-17T13:48:12+00:00"
+ },
+ {
+  "id": "3e457bc6400d79a1",
+  "slug": "exploring-chatgpt-s-skydive-desktop-voice-control",
+  "title": "Exploring ChatGPT's Skydive Desktop Voice Control",
+  "meta": "Discover ChatGPT's Skydive desktop voice control feature for macOS. Learn how it works, what it costs, and how it helps you complete tasks.",
+  "category": "Tools",
+  "tags": [
+   "chatgpt",
+   "ai assistant",
+   "macos",
+   "voice control",
+   "productivity"
+  ],
+  "takeaways": [
+   "Skydive is a voice-controlled desktop feature for ChatGPT currently available only on macOS.",
+   "It acts as a silent partner, listening in real-time, using its own cursor, and executing tasks on your screen.",
+   "The tool requires a Pro account or higher ($100 per month) and permission to record your audio and screen."
+  ],
+  "body": "<p>Many of us are hesitant to talk out loud to technology when simpler options exist, but a new feature called Skydive is challenging that perspective. Part of ChatGPT's desktop application, Skydive functions as a quiet assistant that can view your screen, listen to your spoken thoughts in real time, and use its own cursor to handle tasks on your computer. It offers a glimpse into a practical future where artificial intelligence operates our computers efficiently without demanding constant conversation.</p>\n\n<h2>What's new</h2>\n<p>Skydive is a voice-controlled desktop mode designed to help you get things done rather than just chat. Key details of the feature include:</p>\n<ul>\n    <li><strong>Platform:</strong> It is currently available exclusively for MacOS users via the ChatGPT desktop app.</li>\n    <li><strong>Requirements:</strong> You need a Pro account costing $100 per month (or higher), and you must grant permission for the tool to record your screen content and audio.</li>\n    <li><strong>Operation:</strong> Once enabled, a persistent text bar appears at the top of your screen. A visual indicator shows when it is listening or performing an action.</li>\n    <li><strong>Behavior:</strong> Unlike traditional voice assistants that cut you off or talk back verbally, Skydive listens patiently while you think out loud, communicating back via on-screen text bubbles, highlights, or its own mouse cursor.</li>\n</ul>\n\n<h2>How to use it</h2>\n<p>If you have access to the appropriate account tier and a Mac, you can try out Skydive by following these steps:</p>\n<ol>\n    <li>Open the ChatGPT desktop app on your MacOS device.</li>\n    <li>Enable the Skydive feature and grant the necessary permissions to record your microphone and screen content.</li>\n    <li>Look for the persistent \"Control computer\" text bar that appears at the top of your display.</li>\n    <li>Tap the microphone icon to initiate voice control, then speak your thoughts or requests naturally without worrying about rushing your words.</li>\n    <li>Watch as Skydive uses its own cursor to navigate your screen, find system settings, or make adjustments in real time based on your instructions.</li>\n</ol>\n\n<h2>Who it's for</h2>\n<p>Skydive is built for professionals and creators who want a hands-on assistant to navigate complex or multi-step tasks, such as managing data entry, interacting with spreadsheets, or finding calendar openings. It is especially useful for problems that require incremental help and adjustments along the way rather than simple, linear commands.</p>\n<p>However, it comes with strict limitations. It is currently restricted to macOS users, requires an expensive Pro subscription of $100 per month or higher, and requires significant privacy allowances since it records both your audio and screen content.</p>\n\n<h2>The bottom line</h2>\n<p>ChatGPT's Skydive replaces tedious chatbot back-and-forth with a responsive, screen-navigating assistant that listens patiently and executes tasks quietly in the background.</p>",
+  "source_title": "ChatGPT’s Skydive is a wild vision of the AI computer future",
+  "source_url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
+  "source_name": "The Verge",
+  "published": "2026-12-17T13:48:12+00:00"
+ },
+ {
   "id": "d475ccd61a368a39",
   "slug": "google-launches-titanium-its-first-dedicated-cyber-model",
   "title": "Google Launches Titanium, Its First Dedicated Cyber Model",
