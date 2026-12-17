@@ -204,6 +204,7 @@ Return JSON only with these keys:
   and stories mainly about controversy, misuse, privacy scares or what an AI "could be used for" against
   people. Never explain how to spy on people, guess passwords, get around safety limits or similar misuse,
 "product": the tool/app name plus the feature, short and canonical (e.g. "ChatGPT Skydive", "Adobe Photoshop generative AI toggle"),
+"official_url": the tool's own official website address if it appears in the source (e.g. https://lovable.dev), else "",
 "title": headline under 70 characters naming the tool and what it does for the reader, not clickbait,
 "meta_description": 140-160 characters,
 "category": one of {cats} - Tools: a new standalone AI tool or website; Features: a new feature inside
@@ -419,6 +420,7 @@ def add_one(it, iid, key, articles, used_slugs, now):
         cat = res.get("category") if res.get("category") in CATEGORIES else "Tools"
         articles.append({
             "id": iid, "slug": slug, "title": title, "product": product,
+            "tool_url": clean_url(res.get("official_url")),
             "meta": strip_tags(res.get("meta_description", ""))[:170],
             "category": cat,
             "tags": [strip_tags(t)[:30] for t in (res.get("tags") or [])][:5],
@@ -499,57 +501,65 @@ def shrink(path):
         log("shrink skipped:", path, e)
 
 
-IMAGE_MODELS = [m for m in os.environ.get("GEMINI_IMAGE_MODEL",
-                 "gemini-2.5-flash-image,gemini-2.0-flash-preview-image-generation").split(",") if m]
-IMAGE_PROMPT = ("Create a clean, modern editorial header illustration (16:9) for a technology article titled "
-                "\"{title}\". Summary: {meta}. Show the idea visually with devices, interfaces or abstract shapes. "
-                "Absolutely no text, no letters, no numbers, no logos, no brand marks, no real people's faces. "
-                "Soft professional lighting, rich but calm colours.")
+def clean_url(u):
+    u = (u or "").strip()
+    return u if re.match(r'^https://[a-z0-9.-]+\.[a-z]{2,}(/[^\s"<>]*)?$', u, re.I) else ""
 
 
 def add_photos(articles):
-    """Give each article its own AI-made illustration using the free Gemini API key (same key as the
-    articles). Made once per article and kept in photos/. If the free quota is used up, the next run
-    tries again; until then the article shows its drawn title card."""
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not key:
+    """Give each article a real picture of the tool: a screenshot of the tool's official website, taken
+    with a headless browser (free, made by us, so no copyright problem). Saved once in photos/."""
+    todo = [a for a in articles if a.get("tool_url") and not os.path.exists(photo_path(a))][:MAX_PHOTOS_PER_RUN]
+    if not todo:
+        return 0
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception:
+        log("playwright not installed: no screenshots this run")
         return 0
     os.makedirs(PHOTO_DIR, exist_ok=True)
     made = 0
-    for a in articles:
-        if made >= MAX_PHOTOS_PER_RUN or time.time() - START > TIME_BUDGET + 300:
-            break
-        if os.path.exists(photo_path(a)):
-            continue
-        body = json.dumps({
-            "contents": [{"parts": [{"text": IMAGE_PROMPT.format(title=a["title"], meta=a.get("meta", ""))}]}],
-            "generationConfig": {"responseModalities": ["IMAGE", "TEXT"], "imageConfig": {"aspectRatio": "16:9"}},
-        }).encode()
-        data = None
-        for model in IMAGE_MODELS:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        ctx = browser.new_context(viewport={"width": 1280, "height": 720}, device_scale_factor=1,
+                                  locale="en-US", user_agent=UA.replace("compatible; ", ""))
+        for a in todo:
+            page = ctx.new_page()
             try:
-                raw = json.loads(fetch(url, timeout=120, data=body, headers={
-                    "Content-Type": "application/json", "x-goog-api-key": key}))
-                for part in raw["candidates"][0]["content"]["parts"]:
-                    if "inlineData" in part:
-                        import base64
-                        data = base64.b64decode(part["inlineData"]["data"])
-                        break
-                if data:
-                    break
+                page.goto(a["tool_url"], wait_until="domcontentloaded", timeout=45000)
+                page.wait_for_timeout(5000)
+                for label in ("Accept all", "Accept", "I agree", "Allow all", "Got it", "OK"):
+                    btn = page.get_by_role("button", name=label, exact=True)
+                    if btn.count():
+                        try:
+                            btn.first.click(timeout=2000)
+                            page.wait_for_timeout(1000)
+                            break
+                        except Exception:
+                            pass
+                page.screenshot(path=photo_path(a), type="jpeg", quality=85)
+                if not looks_useful(photo_path(a)):
+                    os.remove(photo_path(a))
+                    log("screenshot looked empty:", a["tool_url"])
+                else:
+                    made += 1
+                    log("screenshot:", a["slug"], "<-", a["tool_url"])
             except Exception as e:
-                log("image model failed:", model, e)
-        if not data:
-            log("no image for:", a["slug"])
-            break  # quota or model not available: stop, try again next run
-        with open(photo_path(a), "wb") as f:
-            f.write(data)
-        shrink(photo_path(a))
-        made += 1
-        log("image:", a["slug"])
-        time.sleep(6)
+                log("screenshot failed:", a["tool_url"], e)
+            finally:
+                page.close()
+        browser.close()
     return made
+
+
+def looks_useful(path):
+    """Reject blank, single-colour or tiny pages (blocked sites, error pages, loading screens)."""
+    try:
+        from PIL import Image, ImageStat
+        im = Image.open(path).convert("L").resize((160, 90))
+        return ImageStat.Stat(im).stddev[0] > 18 and os.path.getsize(path) > 30000
+    except Exception:
+        return True
 
 
 def photo_credit(a):
@@ -557,7 +567,8 @@ def photo_credit(a):
         return ""
     c = load_credits().get(a["slug"])
     if not c:
-        return '<p class="photo-credit">Illustration created with AI for this article.</p>'
+        dom = urllib.parse.urlparse(a.get("tool_url") or "").netloc.replace("www.", "")
+        return f'<p class="photo-credit">Screenshot: {E(dom)}</p>' if dom else ""
 
     lic = f"{(c.get('license') or '').upper()} {c.get('license_version') or ''}".strip()
     lic = "Public domain" if lic.startswith(("CC0", "PDM")) else f"CC {lic}"
