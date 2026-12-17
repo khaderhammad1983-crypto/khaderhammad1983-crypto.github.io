@@ -1,5 +1,98 @@
 [
  {
+  "id": "d475ccd61a368a39",
+  "slug": "google-launches-titanium-its-first-dedicated-cyber-model",
+  "title": "Google Launches Titanium, Its First Dedicated Cyber Model",
+  "meta": "Google introduces Titanium, its first dedicated frontier cybersecurity model designed for vulnerability discovery, patching, and malware reverse engineering.",
+  "category": "News",
+  "tags": [
+   "google",
+   "cybersecurity",
+   "ai",
+   "titanium",
+   "vulnerabilities"
+  ],
+  "takeaways": [
+   "Google has launched Titanium, its first dedicated cybersecurity frontier model.",
+   "The model handles seven security areas, including vulnerability discovery and malware reverse engineering.",
+   "Titanium is currently available only to a small group of partner organizations through a limited release."
+  ],
+  "body": "<p>Google has officially introduced Titanium, its very first dedicated cybersecurity frontier model. Built to handle complex security workflows, the model aims to help defenders keep pace as malicious actors increasingly turn to automated, AI-driven attacks.</p>\n\n<h2>What's new</h2>\n<p>Google describes Titanium as a state-of-the-art system designed specifically to tackle seven major security tasks:</p>\n<ul>\n  <li>Vulnerability discovery</li>\n  <li>Exploitation</li>\n  <li>Penetration testing</li>\n  <li>Bug patching</li>\n  <li>Malware reverse engineering</li>\n  <li>Security operations assistance</li>\n  <li>AI red teaming</li>\n</ul>\n<p>According to Google, the model outperforms rival cyber tools like OpenAI's GPT Astra and Anthropic's Claude Fable on prominent industry benchmarks such as WebExploitBench, SRE Bench, and SEC-bench Pro. In an early test involving five cybersecurity research groups, users leveraged Titanium to uncover over 100 zero-day vulnerabilities across critical internet systems in just 48 hours.</p>\n\n<h2>How to use it</h2>\n<p>Because Titanium is not currently available to the general public, everyday users and creators cannot simply log in and try it out today. Instead, Google has released the model to a small, selective group of partner organizations.</p>\n<ol>\n  <li><strong>Watch for expanded access:</strong> Monitor Google's security updates to see when or if the tool becomes available to a wider professional audience.</li>\n  <li><strong>Explore the Fairwind program:</strong> Google has expanded its trusted partner initiative, adding a new tier called Fairwind Beacon specifically for critical infrastructure defense and specialized security testing.</li>\n  <li><strong>Prepare your team:</strong> Focus on understanding how AI-driven security workflows and automated defense tools fit into your current organizational security posture.</li>\n</ol>\n\n<h2>Who it's for</h2>\n<p>Titanium is built for advanced cybersecurity professionals, select government entities, red team parties, and critical infrastructure operators. Participation in the newly formed Fairwind Beacon tier is strictly limited to these specialized groups. Pricing details were not disclosed in the source material.</p>\n\n<h2>The bottom line</h2>\n<p>Google's Titanium marks a significant step into dedicated cybersecurity frontier models, offering powerful capabilities for defense as automated cyber threats continue to grow.</p>",
+  "source_title": "Google launches Titanium, its first dedicated frontier cyber model",
+  "source_url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
+  "source_name": "TechCrunch",
+  "published": "2026-12-17T13:40:48+00:00"
+ },
+ {
+  "id": "2d5e1291902f1cd0",
+  "slug": "google-settles-with-ftc-and-changes-school-ai-policies",
+  "title": "Google Settles With FTC and Changes School AI Policies",
+  "meta": "Google reverses its policy requiring AI features in school-focused products following a $1 billion settlement with the Federal Trade Commission.",
+  "category": "News",
+  "tags": [
+   "google",
+   "education",
+   "ftc",
+   "ai"
+  ],
+  "takeaways": [
+   "Google agreed to a $1 billion settlement with the FTC over children's online privacy and AI rollouts.",
+   "School administrators and parents will soon be able to choose a version of Search without AI Overviews, AI Mode, or Lens.",
+   "The policy reversal follows pushback from major school districts, parents, lawmakers, and advocacy groups."
+  ],
+  "body": "<p>Google has officially reversed its policy that required schools and student accounts to use AI features within its search products. The policy shift comes as part of a major $1 billion settlement with the Federal Trade Commission, which addressed concerns about how artificial intelligence was deployed to minors without parental consent.</p>\n<h2>What's new</h2>\n<p>According to a blog post from Chris Phillips, Google's VP and General Manager of Education, the company will soon allow school administrators to select a version of Google Search that completely removes AI Overviews, AI Mode, and Lens. Instead, these customized search versions will feature standard web, image, video, news, and book tabs. Similar options will also be made available to parents managing accounts for their children.</p>\n<p>The settlement resolves claims that Google violated the Children’s Online Privacy Protection Act (COPPA). Federal officials noted that the company rolled out sensitive technology to children without obtaining proper parental consent. The decision follows widespread backlash from major school districts, parents across multiple states, and lawmakers who questioned the deep integration of AI in educational settings.</p>\n<h2>How to use it</h2>\n<p>If you are a school administrator, parent, or educator, you can prepare for these changes by keeping an eye on upcoming account controls provided by Google:</p>\n<ol>\n  <li>Watch for official updates from Google regarding the rollout of non-AI search configurations for school and minor accounts.</li>\n  <li>Review your current administrative or parental control settings to see when the option to disable AI Overviews, AI Mode, and Lens becomes available.</li>\n  <li>Decide whether you want to completely remove these AI features or retain specific educational tools, such as Guided Learning in Search, which walks students through problems instead of directly providing final answers.</li>\n</ol>\n<h2>Who it's for</h2>\n<p>This update directly benefits K-12 school districts, administrators, teachers, and parents who want more control over the digital tools children use in the classroom. While Google maintains that AI can still offer value in education, the settlement establishes firm boundaries regarding parental choice. No specific subscription costs or pricing details for these administrative controls were mentioned in the source material.</p>\n<h2>The bottom line</h2>\n<p>Google's historic settlement with the FTC gives schools and parents the long-awaited ability to opt out of mandatory AI features in student search tools, marking a significant shift in how educational tech products manage minors' privacy.</p>",
+  "source_title": "Google scraps plan to force schools to allow AI summaries to use search",
+  "source_url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
+  "source_name": "The Verge",
+  "published": "2026-12-17T13:40:48+00:00"
+ },
+ {
+  "id": "b58f395e0bf10354",
+  "slug": "openai-focuses-on-simpler-ai-agents-for-2027",
+  "title": "OpenAI Focuses on Simpler AI Agents for 2027",
+  "meta": "Discover OpenAI's strategy for 2027, focusing on streamlined AI agents, enterprise tools, and safety as the industry shifts toward practical simplicity.",
+  "category": "News",
+  "tags": [
+   "openai",
+   "ai agents",
+   "chatgpt",
+   "enterprise ai"
+  ],
+  "takeaways": [
+   "OpenAI plans to make agentic AI simpler and more streamlined in 2027.",
+   "The focus shifts toward integrating features into a single interface like ChatGPT and expanding enterprise tools.",
+   "Growing safety challenges and vulnerabilities will remain a major priority to address."
+  ],
+  "body": "<p>The tech industry has spent recent years moving through phases of AI development—from ideation and experimentation to deployment and handling real-world tasks. Now, OpenAI is shifting its focus toward a new objective: making AI agents as simple as possible for everyday users. By streamlining the experience, the company hopes to expand its customer base and bring agentic tools into daily routines, even as public safety concerns and security challenges continue to loom.</p>\n\n<h2>What's new</h2>\n<p>According to Thibault Sottiaux, OpenAI's head of core products and platforms, the primary goal for the upcoming period is to streamline agentic AI. Rather than keeping features separate—much like how AI search was eventually brought directly into ChatGPT—the company aims to integrate multiple capabilities into a single interface, such as merging ChatGPT and ChatGPT Work.</p>\n<p>OpenAI is directing its resources toward key revenue drivers like enterprise solutions, coding tools, and personal work agents like Dots. Recent introductions include a computer use interface called Skydive. Company leadership notes that while advanced models are increasingly capable of scientific breakthroughs and solving complex problems, these same capabilities can also uncover long-standing software vulnerabilities, bringing cybersecurity and safety to the forefront.</p>\n\n<h2>How to use it</h2>\n<p>Because these streamlined agentic tools and interfaces are still rolling out or being prepared for future release, readers can take specific steps to prepare today:</p>\n<ol>\n  <li><strong>Consolidate your workflows:</strong> Look at the various standalone applications you use for writing code, searching, or organizing work, and practice managing them within unified platforms like ChatGPT.</li>\n  <li><strong>Watch for enterprise updates:</strong> If you manage a team, keep an eye out for OpenAI's upcoming enterprise-focused releases aimed at addressing specific business problem areas.</li>\n  <li><strong>Monitor security practices:</strong> Stay informed about software vulnerabilities and upcoming security tools designed to help maintain safer codebases.</li>\n</ol>\n\n<h2>Who it's for</h2>\n<p>These developments are designed for everyday professionals, creators, enterprises, and developers looking for frictionless ways to handle daily tasks like managing emails, ordering meals, booking travel, and writing code. However, the source mentions that building and deploying these advanced agents comes amid serious challenges, including ongoing safety incidents, cybersecurity risks, and complex regulatory landscapes that labs must navigate.</p>\n\n<h2>The bottom line</h2>\n<p>OpenAI's push for simplicity in 2027 marks a practical shift toward making AI agents genuinely useful for everyday tasks and enterprise clients, balancing powerful new capabilities with the pressing need for better security.</p>",
+  "source_title": "OpenAI thinks AI agents need to get simpler",
+  "source_url": "https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview",
+  "source_name": "The Verge",
+  "published": "2026-12-17T13:40:48+00:00"
+ },
+ {
+  "id": "49d14c1f92e54aec",
+  "slug": "google-introduces-gemini-titanium-for-cyber-defense",
+  "title": "Google Introduces Gemini Titanium for Cyber Defense",
+  "meta": "Learn about Gemini Titanium, Google's new frontier cybersecurity model designed for advanced defense, vulnerability discovery, and threat investigation.",
+  "category": "News",
+  "tags": [
+   "cybersecurity",
+   "gemini",
+   "google",
+   "ai defense"
+  ],
+  "takeaways": [
+   "Gemini Titanium is a new frontier cybersecurity model built to handle advanced AI-assisted cyberattacks.",
+   "The model is currently being integrated into internal Google tools like Chrome and tested with select partners.",
+   "Access to Titanium is strictly governed through a dedicated, highly vetted tier called Fairwind Beacon."
+  ],
+  "body": "<p>As AI-assisted cyberattacks become more sophisticated, defenders need tools that can keep pace with automated threats. Google has introduced Gemini Titanium, a frontier cybersecurity model designed to deliver state-of-the-art performance for cyber defense. Because modern attackers are increasingly using agents to automate attacks, standard defenses are no longer sufficient. Titanium aims to go beyond general-purpose models by tackling challenging security workflows across vulnerability discovery, exploitation, penetration testing, patching, reverse engineering, security operations, and AI red teaming.</p>\n\n<h2>What's new</h2>\n<ul>\n    <li><strong>Advanced Vulnerability Discovery:</strong> In Chrome's C++ codebase testing, Titanium discovered five times more verified vulnerabilities than competing models in its class, including 140 previously unknown issues.</li>\n    <li><strong>High-Quality Patching:</strong> The model generated higher-quality patches than other leading tested models in over 97% of cases.</li>\n    <li><strong>Penetration Testing Speed:</strong> Tested with Wiz, Titanium went from an initial clue to a full cloud access bypass in just 15 minutes, outperforming prior agent hours.</li>\n    <li><strong>Reverse Engineering:</strong> In Mandiant Consulting simulations, Titanium rebuilt nearly 99.05% of a standalone program byte-for-byte to speed up security analysis.</li>\n    <li><strong>Threat Investigations:</strong> Google Security Operations evaluations showed the model achieved 85.2% accuracy on real customer alert benchmarks and ran over 2.3x faster than the previous top-scoring model.</li>\n</ul>\n\n<h2>How to use it</h2>\n<p>Gemini Titanium is not a tool that individual users or general developers can simply download and run today. Because of its powerful capabilities, access is tightly controlled:</p>\n<ol>\n    <li><strong>Understand the Access Tiers:</strong> Titanium is available through the new Fairwind Beacon tier, a dedicated program requiring additional vetting, stringent eligibility criteria, and the strongest security controls.</li>\n    <li><strong>Check Eligibility:</strong> Access is strictly reserved for approved critical infrastructure operators, allied governments, and authorized red-team and security research providers who meet high-assurance testing standards.</li>\n    <li><strong>Watch for Enterprise Integration:</strong> Vetted enterprise partners, such as CrowdStrike, Palo Alto Networks, and Snowflake, are testing Titanium to incorporate its capabilities into production-grade defense pipelines.</li>\n</ol>\n\n<h2>Who it's for</h2>\n<p>This model is built specifically for security operations teams, critical infrastructure operators, allied governments, and authorized security research providers. Due to the dual-use nature of advanced cybersecurity capabilities, Google has restricted access behind the Fairwind Beacon tier to ensure appropriate safeguards are maintained. A broader core Fairwind tier continues to serve vetted enterprises and defensive security vendors for standard workflows like threat detection and code auditing.</p>\n\n<h2>The bottom line</h2>\n<p>Gemini Titanium represents a major step forward in using AI for automated cyber defense and threat mitigation, but strict access controls ensure these powerful capabilities remain in trusted hands.</p>",
+  "source_title": "Advancing frontier cyber defense with Gemini Titanium",
+  "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+  "source_name": "Google AI Blog",
+  "published": "2026-12-17T13:40:48+00:00"
+ },
+ {
   "id": "beea060f09140f09",
   "slug": "who-is-liable-when-your-ai-agent-makes-a-financial-mistake",
   "title": "Who is liable when your AI agent makes a financial mistake?",
