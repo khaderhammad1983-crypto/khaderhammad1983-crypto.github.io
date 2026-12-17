@@ -57,7 +57,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_FILE = os.path.join(ROOT, "articles.json")
 REMOVED_FILE = os.path.join(ROOT, "removed.json")  # stories taken off the site: never re-added
 PHOTO_DIR = os.path.join(ROOT, "photos")  # one generated picture per article, kept in the repo
-MAX_PHOTOS_PER_RUN = int(os.environ.get("MAX_PHOTOS_PER_RUN", "4") or "4")
+MAX_PHOTOS_PER_RUN = int(os.environ.get("MAX_PHOTOS_PER_RUN", "12") or "12")
 OUT = os.path.join(ROOT, "_site")
 UA = "Mozilla/5.0 (compatible; PracticalAITodayBot/1.0)"
 
@@ -457,75 +457,66 @@ def shrink(path):
         log("shrink skipped:", path, e)
 
 
+IMAGE_MODELS = [m for m in os.environ.get("GEMINI_IMAGE_MODEL",
+                 "gemini-2.5-flash-image,gemini-2.0-flash-preview-image-generation").split(",") if m]
+IMAGE_PROMPT = ("Create a clean, modern editorial header illustration (16:9) for a technology article titled "
+                "\"{title}\". Summary: {meta}. Show the idea visually with devices, interfaces or abstract shapes. "
+                "Absolutely no text, no letters, no numbers, no logos, no brand marks, no real people's faces. "
+                "Soft professional lighting, rich but calm colours.")
+
+
 def add_photos(articles):
-    """Give articles without a picture a real openly licensed photo. Openverse allows only a few
-    anonymous searches an hour, so a run does at most MAX_PHOTOS_PER_RUN searches; the rest wait."""
+    """Give each article its own AI-made illustration using the free Gemini API key (same key as the
+    articles). Made once per article and kept in photos/. If the free quota is used up, the next run
+    tries again; until then the article shows its drawn title card."""
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        return 0
     os.makedirs(PHOTO_DIR, exist_ok=True)
-    credits = load_credits()
-    used = {c.get("id") for c in credits.values()}
-    searches, made = 0, 0
-    blocked_hosts = set()
+    made = 0
     for a in articles:
+        if made >= MAX_PHOTOS_PER_RUN or time.time() - START > TIME_BUDGET + 300:
+            break
         if os.path.exists(photo_path(a)):
             continue
-        for q in photo_queries(a):
-            if searches >= MAX_PHOTOS_PER_RUN:
-                break
-            searches += 1
-            params = urllib.parse.urlencode({
-                "q": q, "license_type": "commercial", "license": "cc0,pdm,by,by-sa",
-                "aspect_ratio": "wide", "size": "large", "extension": "jpg", "mature": "false",
-                "page_size": 12})
+        body = json.dumps({
+            "contents": [{"parts": [{"text": IMAGE_PROMPT.format(title=a["title"], meta=a.get("meta", ""))}]}],
+            "generationConfig": {"responseModalities": ["IMAGE", "TEXT"], "imageConfig": {"aspectRatio": "16:9"}},
+        }).encode()
+        data = None
+        for model in IMAGE_MODELS:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
             try:
-                res = json.loads(fetch(f"{OPENVERSE}?{params}", timeout=30)).get("results", [])
+                raw = json.loads(fetch(url, timeout=120, data=body, headers={
+                    "Content-Type": "application/json", "x-goog-api-key": key}))
+                for part in raw["candidates"][0]["content"]["parts"]:
+                    if "inlineData" in part:
+                        import base64
+                        data = base64.b64decode(part["inlineData"]["data"])
+                        break
+                if data:
+                    break
             except Exception as e:
-                log("photo search failed:", q, e)
-                if "429" in str(e):
-                    searches = MAX_PHOTOS_PER_RUN
-                continue
-            log(f"photo search '{q}': {len(res)} results")
-            for r in res:
-                if r.get("id") in used or not r.get("url"):
-                    continue
-                about = " ".join([r.get("title") or ""] + [t.get("name", "") for t in (r.get("tags") or [])]).lower()
-                if any(w in about for w in PEOPLE_WORDS) or not any(w in about for w in TECH_WORDS):
-                    continue  # skip photos of people and anything that is not clearly about technology
-                if blocked_hosts & {urllib.parse.urlparse(r["url"]).netloc}:
-                    continue
-                try:
-                    data = fetch(photo_download_url(r["url"]), timeout=40, headers=PHOTO_HEADERS)
-                except Exception as e:
-                    log("  download failed:", r["url"][:80], e)
-                    if "429" in str(e):
-                        blocked_hosts.add(urllib.parse.urlparse(r["url"]).netloc)
-                    continue
-                if not (40000 < len(data) < 15000000 and data[:3] == b"\xff\xd8\xff"):
-                    log("  not usable:", r["url"][:80], len(data))
-                    continue
-                with open(photo_path(a), "wb") as f:
-                    f.write(data)
-                shrink(photo_path(a))
-                credits[a["slug"]] = {k: r.get(k) for k in (
-                    "id", "title", "creator", "creator_url", "license", "license_version",
-                    "license_url", "foreign_landing_url", "attribution")}
-                used.add(r.get("id"))
-                made += 1
-                log("photo:", a["slug"], "<-", q)
-                break
-            if os.path.exists(photo_path(a)):
-                break
-        if searches >= MAX_PHOTOS_PER_RUN:
-            break
-    if made:
-        with open(CREDITS_FILE, "w", encoding="utf-8") as f:
-            json.dump(credits, f, ensure_ascii=False, indent=1)
+                log("image model failed:", model, e)
+        if not data:
+            log("no image for:", a["slug"])
+            break  # quota or model not available: stop, try again next run
+        with open(photo_path(a), "wb") as f:
+            f.write(data)
+        shrink(photo_path(a))
+        made += 1
+        log("image:", a["slug"])
+        time.sleep(6)
     return made
 
 
 def photo_credit(a):
-    c = load_credits().get(a["slug"])
-    if not c or not os.path.exists(photo_path(a)):
+    if not os.path.exists(photo_path(a)):
         return ""
+    c = load_credits().get(a["slug"])
+    if not c:
+        return '<p class="photo-credit">Illustration created with AI for this article.</p>'
+
     lic = f"{(c.get('license') or '').upper()} {c.get('license_version') or ''}".strip()
     lic = "Public domain" if lic.startswith(("CC0", "PDM")) else f"CC {lic}"
     who = E(c.get("creator") or "Unknown")
@@ -589,7 +580,24 @@ def hero_svg(a):
             f'<g fill="#fff">{dots}</g>'
             f'<path transform="translate({sx} {sy}) scale({ss})" '
             'd="M0-60l15 39 39 15-39 15L0 48l-15-39-39-15 39-15z" fill="#fff" fill-opacity=".9"/>'
-            '</svg>')
+            + title_text(a) + '</svg>')
+
+
+def title_text(a):
+    """Write the category and headline on the drawn card, so every article's picture is different."""
+    import textwrap
+    lines = textwrap.wrap(a["title"], 30)[:3]
+    if len(textwrap.wrap(a["title"], 30)) > 3:
+        lines[-1] = lines[-1].rstrip(" ,.:;") + "…"
+    y0 = 630 - 70 - 66 * (len(lines) - 1)
+    font = "font-family=\"Inter,Segoe UI,DejaVu Sans,Arial,sans-serif\""
+    out = (f'<rect x="0" y="{y0 - 150}" width="1200" height="{630 - y0 + 150}" fill="#020617" fill-opacity=".35"/>'
+           f'<text x="70" y="{y0 - 75}" {font} font-size="26" font-weight="700" letter-spacing="4" '
+           f'fill="#fff" fill-opacity=".85">{E(a["category"].upper())} · PRACTICAL AI TODAY</text>')
+    for i, line in enumerate(lines):
+        out += (f'<text x="70" y="{y0 + 66 * i}" {font} font-size="56" font-weight="800" '
+                f'fill="#fff">{E(line)}</text>')
+    return out
 
 
 def ad_slot(name):
