@@ -20,6 +20,7 @@ import shutil
 import signal
 import sys
 import time
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -54,6 +55,9 @@ FEEDS = [
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_FILE = os.path.join(ROOT, "articles.json")
+REMOVED_FILE = os.path.join(ROOT, "removed.json")  # stories taken off the site: never re-added
+PHOTO_DIR = os.path.join(ROOT, "photos")  # one generated picture per article, kept in the repo
+MAX_PHOTOS_PER_RUN = int(os.environ.get("MAX_PHOTOS_PER_RUN", "30") or "30")
 OUT = os.path.join(ROOT, "_site")
 UA = "Mozilla/5.0 (compatible; PracticalAITodayBot/1.0)"
 
@@ -309,8 +313,12 @@ def add_new_articles(articles):
     if not key:
         log("GEMINI_API_KEY not set: building site from stored articles only.")
         return 0
-    seen_ids = {a["id"] for a in articles}
-    seen_titles = [norm_title(a.get("source_title", "")) for a in articles]
+    removed = []
+    if os.path.exists(REMOVED_FILE):
+        with open(REMOVED_FILE, encoding="utf-8") as f:
+            removed = json.load(f)
+    seen_ids = {a["id"] for a in articles} | {r["id"] for r in removed}
+    seen_titles = [norm_title(a.get("source_title", "")) for a in articles + removed]
     used_slugs = {a["slug"] for a in articles}
     now = dt.datetime.now(dt.timezone.utc)
     items = [i for i in read_feeds() if i["date"] and (now - i["date"]).days <= MAX_AGE_DAYS]
@@ -379,6 +387,48 @@ def add_one(it, iid, key, articles, used_slugs, now):
         })
         log("added:", title)
         return True
+
+
+# ---------------------------------------------------------------- photos
+PHOTO_PROMPT = ("Editorial header photo for a technology article titled: {title}. "
+                "Realistic, modern, cinematic lighting, people or devices using the technology, "
+                "clean composition. No text, no letters, no words, no logos, no brand names, no watermark.")
+
+
+def photo_path(a):
+    return os.path.join(PHOTO_DIR, f"{a['slug']}.jpg")
+
+
+def add_photos(articles):
+    """Give every article its own picture (free Pollinations image API, no key). Saved in photos/ once."""
+    os.makedirs(PHOTO_DIR, exist_ok=True)
+    todo = [a for a in articles if not os.path.exists(photo_path(a))][:MAX_PHOTOS_PER_RUN]
+    made, fails = 0, 0
+    for a in todo:
+        if time.time() - START > TIME_BUDGET + 300 or fails >= 3:
+            break
+        seed = int(hashlib.md5(a["slug"].encode()).hexdigest()[:6], 16)
+        prompt = urllib.parse.quote(PHOTO_PROMPT.format(title=a["title"]))
+        url = (f"https://image.pollinations.ai/prompt/{prompt}"
+               f"?width=1200&height=630&nologo=true&model=flux&seed={seed}")
+        try:
+            data = fetch(url, timeout=120)
+            if len(data) < 15000 or not data[:3] == b"\xff\xd8\xff":
+                raise ValueError(f"not a usable JPEG ({len(data)} bytes)")
+            with open(photo_path(a), "wb") as f:
+                f.write(data)
+            made += 1
+            log("photo:", a["slug"])
+        except Exception as e:
+            fails += 1
+            log("photo skipped:", a["slug"], e)
+        time.sleep(16)  # anonymous limit: one picture every 15 seconds
+    return made
+
+
+def image_rel(a):
+    """The article's picture as served on the site: its photo if it has one, else the drawn illustration."""
+    return f"images/{a['slug']}.jpg" if os.path.exists(photo_path(a)) else f"images/{a['slug']}.svg"
 
 
 # ---------------------------------------------------------------- rendering
@@ -513,7 +563,7 @@ def badge(cat, cls=""):
 
 def card(a, root, big=False):
     url = f'{root}articles/{a["slug"]}.html'
-    img = f'<img src="{root}images/{a["slug"]}.svg" alt="" loading="lazy" width="1200" height="630">'
+    img = f'<img src="{root}{image_rel(a)}" alt="" loading="lazy" width="1200" height="630">'
     meta = f'<div class="meta"><time datetime="{E(a["published"])}">{fmt_date(a["published"])}</time><span>{read_time(a)}</span></div>'
     if big:
         eager = img.replace(' loading="lazy"', ' fetchpriority="high"')
@@ -541,6 +591,9 @@ def write_images(a):
     """Write the SVG illustration and, when cairosvg is installed, a PNG copy for social sharing."""
     svg = hero_svg(a)
     write(f"images/{a['slug']}.svg", svg)
+    if os.path.exists(photo_path(a)):
+        shutil.copy(photo_path(a), os.path.join(OUT, "images", f"{a['slug']}.jpg"))
+        return f"images/{a['slug']}.jpg"
     if cairosvg:
         try:
             out = os.path.join(OUT, "images", f"{a['slug']}.png")
@@ -589,7 +642,7 @@ def render_article(a, articles):
 <p class="dek">{E(a['meta'])}</p>
 <div class="byline"><span class="avatar" aria-hidden="true">{LOGO_SVG}</span><span><strong>{E(SITE_NAME)} Editorial</strong><br><time datetime="{E(a['published'])}">{fmt_date(a['published'])}</time> &middot; {read_time(a)}</span></div>
 </header>
-<img class="hero" src="{root}images/{a['slug']}.svg" alt="{E(a['title'])}" width="1200" height="630">
+<img class="hero" src="{root}{image_rel(a)}" alt="{E(a['title'])}" width="1200" height="630">
 {f'<aside class="takeaways"><h2>Key takeaways</h2><ul>{take}</ul></aside>' if take else ''}
 {ad_slot('article-top')}
 <div class="content">{a['body']}</div>
@@ -628,9 +681,12 @@ def render_home(articles):
                 + (f'<section class="block"><div class="block-head"><h2>Latest</h2></div>'
                    f'<div class="grid">{"".join(card(a, root) for a in latest)}</div></section>' if latest else "")
                 + sections)
-    lead_png = f"images/{articles[0]['slug']}.png" if articles else None
-    if lead_png and not os.path.exists(os.path.join(OUT, lead_png)):
-        lead_png = None
+    lead_png = None
+    if articles:
+        for ext in ("jpg", "png"):
+            if os.path.exists(os.path.join(OUT, "images", f"{articles[0]['slug']}.{ext}")):
+                lead_png = f"images/{articles[0]['slug']}.{ext}"
+                break
     write("index.html", page(f"{SITE_NAME} - {SITE_TAGLINE}", SITE_TAGLINE, body, root, "",
                              share_meta(lead_png)))
 
@@ -753,6 +809,7 @@ def render_feeds(articles):
 def build():
     articles = load_articles()
     added = add_new_articles(articles)
+    photos = add_photos(articles) if os.environ.get("MAKE_PHOTOS") == "1" else 0
     articles.sort(key=lambda a: a["published"], reverse=True)
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -766,7 +823,7 @@ def build():
     render_categories(articles)
     render_static()
     render_feeds(articles)
-    log(f"done: {len(articles)} articles ({added} new)")
+    log(f"done: {len(articles)} articles ({added} new, {photos} new photos)")
 
 
 if __name__ == "__main__":
