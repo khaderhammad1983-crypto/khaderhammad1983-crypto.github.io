@@ -18,5 +18,15 @@
   "name": "NoteGPT",
   "date": "2026-12-18",
   "result": "added"
+ },
+ "https://arena.ai": {
+  "name": "LMArena",
+  "date": "2026-12-18",
+  "result": "added"
+ },
+ "https://github.com/upstash/context7": {
+  "name": "Context7",
+  "date": "2026-12-18",
+  "result": "added"
  }
 }
