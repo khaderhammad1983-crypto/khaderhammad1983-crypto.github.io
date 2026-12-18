@@ -1,5 +1,56 @@
 [
  {
+  "id": "73dd2a7b8870ab58",
+  "slug": "turn-customer-research-into-campaigns-with-chatgpt-marketing-plugin",
+  "title": "Turn Customer Research Into Campaigns With ChatGPT Marketing Plugin",
+  "product": "ChatGPT Marketing plugin",
+  "tool_url": "",
+  "app_store_url": "",
+  "play_url": "",
+  "tagline": "Turn research into campaigns inside ChatGPT",
+  "price": "Price not stated",
+  "platforms": [
+   "Web"
+  ],
+  "meta": "Discover the new ChatGPT Marketing plugin. Learn how to connect your tools, use customer research, and build on-brand campaigns in minutes.",
+  "category": "Features",
+  "tags": [
+   "ai marketing",
+   "chatgpt",
+   "productivity",
+   "campaign planning"
+  ],
+  "takeaways": [
+   "Connects ChatGPT directly to your existing marketing tools and platforms.",
+   "Draws on customer research and brand guidelines to keep work consistent.",
+   "Streamlines campaign planning, creation, and post-launch analysis."
+  ],
+  "body": "<p>Small business owners and creators often have to scale back their ambitions because they lack the time or resources to handle heavy marketing workloads. The new ChatGPT Marketing plugin is designed to solve this problem by connecting ChatGPT directly to the tools you already use. It pulls in your past campaigns, design systems, templates, and customer research to help you plan, build, and measure your marketing initiatives without starting from scratch every time.</p>\n\n<h2>What it does</h2>\n<p>The Marketing plugin links ChatGPT to your daily workflow tools, allowing the AI to learn how your team runs its processes. By pointing ChatGPT to where your context lives—such as guides, design assets, and research notes—the tool ensures that every piece of content it helps create stays consistent and on brand.</p>\n<p>Key capabilities include:</p>\n<ul>\n  <li>Reviewing customer interview notes from Slack, survey data, and public reviews to suggest audience strategies and answer product questions.</li>\n  <li>Connecting with partner tools to pull approved product photos, check voice guides, or retrieve team notes.</li>\n  <li>Drafting emails, social media posts, launch plans, pitch decks, ad concepts, and mockups.</li>\n  <li>Assisting with video and audio by exploring opening shots, cutting shorter clips, or trying new soundtracks.</li>\n  <li>Comparing post-launch results across analytics platforms to see which channels drove traffic and conversions.</li>\n</ul>\n\n<h2>How to use it</h2>\n<ol>\n  <li>Install the Marketing plugin within ChatGPT.</li>\n  <li>Connect your existing tools to the workspace.</li>\n  <li>Build your brand identity inside a dedicated marketing Space by showing ChatGPT where to find your past campaigns, templates, and brand guidelines.</li>\n  <li>Review what the plugin finds and select the relevant information to save for future projects.</li>\n  <li>Ask ChatGPT to generate briefs, ad concepts, or copy based on your connected context.</li>\n</ol>\n\n<h2>3 ways to use it</h2>\n<ul>\n  <li><strong>For small business owners:</strong> Pull customer interview notes and survey results together to quickly draft targeted email campaigns in platforms like HubSpot or ActiveCampaign without manually cross-referencing separate files.</li>\n  <li><strong>For content creators:</strong> Refine your packaging strategy and audience research using integrated video tools like vidIQ to make informed decisions about growing your channel.</li>\n  <li><strong>For marketing teams:</strong> Turn focus-group recordings into brief summary clips using integrated audio tools like Descript, cutting hours of editing down to just a few minutes.</li>\n</ul>\n\n<h2>Price and availability</h2>\n<p>Price and availability are not explicitly stated in the source, though the text notes that app access depends on your setup, plan, region, and workspace settings.</p>\n\n<h2>Good to know</h2>\n<p>App access and feature availability will vary depending on your specific workspace settings and plan setup. Make sure to check your account permissions to see which partner plugins you can connect to your ChatGPT workspace.</p>",
+  "source_title": "Market beyond your means",
+  "source_url": "https://openai.com/index/market-beyond-your-means",
+  "source_name": "OpenAI",
+  "published": "2026-12-18T21:14:32+00:00",
+  "ar": {
+   "title": "تحويل أبحاث العملاء إلى حملات باستخدام إضافة التسويق في ChatGPT",
+   "meta": "اكتشف إضافة التسويق الجديدة في ChatGPT. وتعرف على كيفية ربط أدواتك، واستخدام أبحاث العملاء، وبناء حملات متسقة مع علامتك التجارية في دقائق.",
+   "tagline": "حول الأبحاث إلى حملات داخل ChatGPT",
+   "price": "السعر غير مذكور",
+   "takeaways": [
+    "يربط ChatGPT مباشرة بأدوات ومنصات التسويق الحالية لديك.",
+    "يستند إلى أبحاث العملاء وإرشادات العلامة التجارية للحفاظ على اتساق العمل.",
+    "يبسط تخطيط الحملات، وإنشائها، وتحليلها بعد الإطلاق."
+   ],
+   "body": "<p>غالباً ما يضطر أصحاب الشركات الصغيرة وصناع المحتوى إلى تقليص طموحاتهم لعدم توفر الوقت أو الموارد للتعامل مع أحمال العمل التسويقية الثقيلة. صُممت إضافة التسويق الجديدة في ChatGPT لحل هذه المشكلة عن طريق ربط ChatGPT مباشرة بالأدوات التي تستخدمها بالفعل. فهي تسحب حملاتك السابقة، وأنظمة التصميم، والقوالب، وأبحاث العملاء لمساعدتك في تخطيط وبناء وقياس مبادراتك التسويقية دون الحاجة للبدء من الصفر في كل مرة.</p>\n\n<h2>ما الذي تفعله</h2>\n<p>تربط إضافة التسويق تطبيق ChatGPT بأدوات سير عملك اليومي، مما يسمح للذكاء الاصطناعي بتعلم كيفية إدارة فريقك لعملياته. ومن خلال توجيه ChatGPT إلى مكان تواجد سياقك - مثل الأدلة، وأصول التصميم، وملاحظات البحث - تضمن الأداة أن كل محتوى تساعد في إنشائه يظل متسقاً ومعبراً عن علامتك التجارية.</p>\n<p>تشمل القدرات الرئيسية ما يلي:</p>\n<ul>\n  <li>مراجعة ملاحظات مقابلات العملاء من Slack، وبيانات الاستطلاعات، والتقييمات العامة لاقتراح استراتيجيات للجمهور والإجابة على أسئلة المنتجات.</li>\n  <li>الاتصال بأدوات الشركاء لسحب صور المنتجات المعتمدة، أو التحقق من أدلة الصوت، أو استرجاع ملاحظات الفريق.</li>\n  <li>صياغة رسائل البريد الإلكتروني، ومنشورات وسائل التواصل الاجتماعي، وخطط الإطلاق، وعروض التقديم، ومفاهيم الإعلانات، والنماذج الأولية.</li>\n  <li>المساعدة في الفيديو والصوت من خلال استكشاف اللقطات الافتتاحية، أو تقطيع مقاطع أقصر، أو تجربة مقطوعات صوتية جديدة.</li>\n  <li>مقارنة نتائج ما بعد الإطلاق عبر منصات التحليلات لمعرفة القنوات التي جلبت الزيارات والتحويلات.</li>\n</ul>\n\n<h2>كيفية استخدامها</h2>\n<ol>\n  <li>تثبيت إضافة التسويق داخل ChatGPT.</li>\n  <li>ربط أدواتك الحالية بمساحة العمل.</li>\n  <li>بناء هوية علامتك التجارية داخل مساحة تسويقية مخصصة من خلال توجيه ChatGPT إلى مكان العثور على حملاتك السابقة، والقوالب، وإرشادات العلامة التجارية.</li>\n  <li>مراجعة ما تعثر عليه الإضافة وتحديد المعلومات ذات الصلة لحفظها للمشاريع المستقبلية.</li>\n  <li>الطلب من ChatGPT إنشاء موجزات، أو مفاهيم إعلانية، أو نصوص بناءً على سياقك المتصل.</li>\n</ol>\n\n<h2>3 طرق لاستخدامها</h2>\n<ul>\n  <li><strong>لأصحاب الشركات الصغيرة:</strong> اجمع ملاحظات مقابلات العملاء ونتائج الاستطلاعات معاً لصياغة حملات بريد إلكتروني مستهدفة بسرعة في منصات مثل HubSpot أو ActiveCampaign دون الحاجة للمرجعية المتبادلة اليدوية للملفات المنفصلة.</li>\n  <li><strong>صناع المحتوى:</strong> قم بتحسين استراتيجية التعبئة والتغليف وأبحاث الجمهور باستخدام أدوات الفيديو المتكاملة مثل vidIQ لاتخاذ قرارات مستنيرة حول نمو قناتك.</li>\n  <li><strong>فرق التسويق:</strong> حول تسجيلات مجموعات التركيز إلى مقاطع ملخصة وجيزة باستخدام أدوات الصوت المتكاملة مثل Descript، مما يختصر ساعات التحرير إلى دقائق معدودة.</li>\n</ul>\n\n<h2>السعر والتوافر</h2>\n<p>لم يتم ذكر السعر والتوافر صراحة في المصدر، رغم أن النص يوضح أن الوصول إلى التطبيق يعتمد على إعداداتك، وخطتك، ومنطقتك، وإعدادات مساحة العمل الخاصة بك.</p>\n\n<h2>من الجيد معرفته</h2>\n<p>سيختلف الوصول إلى التطبيق وتوافر الميزات اعتماداً على إعدادات مساحة العمل المحددة وإعداد الخطة الخاصة بك. تأكد من التحقق من أذونات حسابك لمعرفة إضافات الشركاء التي يمكنك ربطها بمساحة عمل ChatGPT الخاصة بك.</p>",
+   "product": "إضافة التسويق في ChatGPT",
+   "tags": [
+    "التسويق بالذكاء الاصطناعي",
+    "chatgpt",
+    "الإنتاجية",
+    "تخطيط الحملات"
+   ]
+  }
+ },
+ {
   "id": "c2548b031d4fa200",
   "slug": "new-claude-update-adds-voice-task-triggers-and-live-translation",
   "title": "New Claude update adds voice task triggers and live translation",
