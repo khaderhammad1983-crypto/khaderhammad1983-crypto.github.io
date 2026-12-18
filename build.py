@@ -311,7 +311,8 @@ def gemini(prompt, key):
 AR_PROMPT = """Translate this English article for the Arabic edition of a website about new AI tools.
 Write clear, natural Modern Standard Arabic for everyday readers. Keep product, company and brand names
 in their original Latin spelling (e.g. Claude, Lovable, ChatGPT, Photoshop). Keep every number, price,
-currency and date exactly. Do not add or remove facts. In article_html keep exactly the same HTML tags and
+currency and date exactly, but translate the words around them (the "price" line too, e.g.
+"From $20/mo" becomes "من 20 دولاراً شهرياً", "Price not stated" becomes "السعر غير مذكور"). Do not add or remove facts. In article_html keep exactly the same HTML tags and
 structure and translate only the text between the tags.
 
 Return JSON only with these keys: "title", "meta_description" (an Arabic summary of 120-160 characters),
@@ -1000,7 +1001,7 @@ def render_article(a, articles):
 {badge(a['category'])}
 <h1>{E(L(a, 'title'))}</h1>
 <p class="dek">{E(L(a, 'meta'))}</p>
-<div class="byline"><span class="avatar" aria-hidden="true">{LOGO_SVG}</span><span><strong>{E(site_name())} {T('Editorial')}</strong><br><time datetime="{E(a['published'])}">{fmt_date(a['published'])}</time> &middot; {read_time(a)}</span></div>
+<div class="byline"><span class="avatar" aria-hidden="true">{LOGO_SVG}</span><span><strong>{('فريق تحرير ' + AR_NAME) if LANG == 'ar' else E(SITE_NAME) + ' Editorial'}</strong><br><time datetime="{E(a['published'])}">{fmt_date(a['published'])}</time> &middot; {read_time(a)}</span></div>
 </header>
 {tool_box(a, root)}
 <img class="hero" src="{root}{image_rel(a)}" alt="{E(L(a, 'title'))}" width="1200" height="630">
