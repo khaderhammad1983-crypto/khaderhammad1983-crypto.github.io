@@ -98,6 +98,7 @@ REMOVED_FILE = os.path.join(ROOT, "removed.json")
 # Khader's list of tools (Google Sheet, shared as "anyone with the link can view"): one row per tool
 SHEET_CSV_URL = os.environ.get("SHEET_CSV_URL") or (
     "https://docs.google.com/spreadsheets/d/1OXpgCr3sv6kcZXQb99oHtbrRd24RndRhjDqf8r9VB5A/export?format=csv&gid=0")
+QUEUE_FILE = os.path.join(ROOT, "tools_queue.csv")  # tools Claude adds to the repo directly
 SHEET_DONE_FILE = os.path.join(ROOT, "sheet_done.json")  # rows already handled (added or skipped, with reason)
 MAX_SHEET_PER_RUN = int(os.environ.get("MAX_SHEET_PER_RUN", "3") or "3")  # stories taken off the site: never re-added
 PHOTO_DIR = os.path.join(ROOT, "photos")  # one generated picture per article, kept in the repo
@@ -423,22 +424,29 @@ def similar(a, b):
 def read_sheet():
     """Rows from Khader's tool list: name, website, App Store, Google Play, note, reel link."""
     import csv, io
+    texts = []
+    if os.path.exists(QUEUE_FILE):  # the repo's own list: works without sharing the sheet
+        with open(QUEUE_FILE, encoding="utf-8-sig") as f:
+            texts.append(f.read())
     try:
-        text = fetch(SHEET_CSV_URL, timeout=30).decode("utf-8-sig", "replace")
+        t = fetch(SHEET_CSV_URL, timeout=30).decode("utf-8-sig", "replace")
+        if t.lstrip().startswith("<"):
+            log("sheet not shared yet; using tools_queue.csv only")
+        else:
+            texts.append(t)
     except Exception as e:
-        log("tool list not readable (is it shared as 'anyone with the link'?):", e)
-        return []
-    if text.lstrip().startswith("<"):
-        log("tool list not readable: Google returned a sign-in page (share it as 'anyone with the link')")
-        return []
-    rows = []
-    for r in list(csv.reader(io.StringIO(text)))[1:]:
+        log("sheet not readable; using tools_queue.csv only:", e)
+    rows, seen = [], set()
+    for r in [r for t in texts for r in list(csv.reader(io.StringIO(t)))[1:]]:
         r = (r + [""] * 6)[:6]
         name, url = r[0].strip(), clean_url(r[1].strip())
         if not name or not url:
             continue
         app = r[2].strip() if r[2].strip().startswith("https://apps.apple.com/") else ""
         play = r[3].strip() if r[3].strip().startswith("https://play.google.com/") else ""
+        if url in seen:
+            continue
+        seen.add(url)
         rows.append({"name": name[:80], "url": url, "app_store": app, "play": play, "note": r[4].strip()})
     return rows
 
