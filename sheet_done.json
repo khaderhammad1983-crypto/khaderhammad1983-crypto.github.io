@@ -1,0 +1,22 @@
+{
+ "https://kidzi.app": {
+  "name": "Kidzi",
+  "date": "2026-12-18",
+  "result": "added"
+ },
+ "https://www.meigen.ai": {
+  "name": "MeiGen",
+  "date": "2026-12-18",
+  "result": "skipped: the page did not show a usable AI tool"
+ },
+ "https://pollo.ai": {
+  "name": "Pollo AI",
+  "date": "2026-12-18",
+  "result": "added"
+ },
+ "https://notegpt.io": {
+  "name": "NoteGPT",
+  "date": "2026-12-18",
+  "result": "added"
+ }
+}
