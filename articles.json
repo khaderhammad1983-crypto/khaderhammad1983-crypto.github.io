@@ -1,5 +1,63 @@
 [
  {
+  "id": "c2548b031d4fa200",
+  "slug": "new-claude-update-adds-voice-task-triggers-and-live-translation",
+  "title": "New Claude update adds voice task triggers and live translation",
+  "product": "Claude voice mode and dictation update",
+  "tool_url": "",
+  "app_store_url": "",
+  "play_url": "",
+  "tagline": "Trigger tasks, dictate, and translate using your voice",
+  "price": "Free + paid plans",
+  "platforms": [
+   "Web",
+   "Windows",
+   "Mac",
+   "Linux",
+   "iPhone",
+   "Android"
+  ],
+  "meta": "Discover the new Claude AI updates. Learn how to use voice mode to trigger tasks, draft emails with Quick Write, and translate conversations live.",
+  "category": "Features",
+  "tags": [
+   "claude",
+   "ai voice",
+   "productivity",
+   "translation",
+   "dictation"
+  ],
+  "takeaways": [
+   "Use voice commands to assign complex tasks like creating presentations while continuing to talk.",
+   "Draft and refine emails quickly using the new Quick Write dictation and command feature.",
+   "Translate conversations live in up to 60 languages on mobile and desktop platforms."
+  ],
+  "body": "<p>Managing everyday work just got a bit faster with the latest updates to Claude. If you find yourself spending too much time typing out routine emails or juggling multiple requests, Anthropic's new voice and dictation capabilities let you handle these tasks using spoken words. Instead of sticking to basic voice chats, Claude can now take on heavy lifting like creating documents, putting together spreadsheets, and building presentations entirely through voice commands.</p><h2>What it does</h2><p>The updated Claude voice mode allows you to assign complex assignments and keep talking to the assistant while it works on your request. Key capabilities in this release include:</p><ul><li><strong>Voice Task Triggers:</strong> Instruct Claude to create a presentation, write a document, or update a spreadsheet using your voice.</li><li><strong>Dictation:</strong> Dictate text directly using the Claude app across supported desktop and mobile operating systems.</li><li><strong>Quick Write:</strong> Draft messages through simple voice commands, then select the generated text to easily alter its style or shorten it.</li><li><strong>Live Translate:</strong> Hold your phone and translate back-and-forth conversations with another person in real time.</li></ul><h2>How to use it</h2><ol><li>Open the Claude application or service on your device.</li><li>Activate the voice mode to start speaking your request aloud, such as asking Claude to draft an email reply or start building a presentation.</li><li>For the Quick Write feature, speak a brief command (like telling Claude to accept a meeting time) to generate an email draft.</li><li>Highlight the generated text if you need to adjust its tone, style, or length.</li><li>If using the mobile app on Android or iOS, access the Live Translate feature in beta to converse with someone else across languages.</li></ol><h2>3 ways to use it</h2><h3>1. Drafting quick email replies for small business owners</h3><p>If you are running a busy shop or service, you can use Quick Write to dictate brief replies to customer messages. Simply tell Claude what you want to say in plain words, let it draft the email in a suitable tone, and refine the length before sending.</p><h3>2. Dictating documents and notes for content creators</h3><p>Creators who prefer speaking over typing can use the dictation feature to draft scripts, outlines, or blog posts. You can speak your thoughts continuously and let Claude transcribe and format them into a proper document.</p><h3>3. Translating conversations on the go</h3><p>Travelers or international business owners can use the Live Translate feature on Android and iOS devices. By holding the phone, you can carry out a smooth back-and-forth conversation with someone speaking another language.</p><h2>Price and availability</h2><p>The dictation feature is available on the Free, Pro, Max, and Ultra plans. Task triggers with Claude are available on the Pro, Max, Ultra, and Team plans. Live Translate is available in beta for Pro, Max, and Ultra users on Android and iOS. Dictation supports 60 languages, while voice mode supports 50 languages.</p><h2>Good to know</h2><p>For privacy, Claude does not take screenshots for the Quick Write feature unless you always allow it for a specific app or website, and it will ask for permission if it needs to view text on your screen. Anthropic notes that no audio is stored and user data is not used to train its models. Alternatives offering similar dictation or voice productivity options include apps like Wispr Flow, Granola, and Willow.</p>",
+  "source_title": "Claude will now let you trigger tasks and write emails by voice",
+  "source_url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
+  "source_name": "TechCrunch",
+  "published": "2026-12-18T12:29:32+00:00",
+  "ar": {
+   "title": "تحديث كلود الجديد يضيف مشغلات المهام الصوتية والترجمة الفورية",
+   "meta": "اكتشف تحديثات كلود الجديدة للذكاء الاصطناعي. تعلم كيفية استخدام الوضع الصوتي للمهام، وصياغة الرسائل بالكتابة السريعة، وترجمة المحادثات مباشرة.",
+   "tagline": "تشغيل المهام والإملاء والترجمة باستخدام صوتك",
+   "price": "مجاني + خطط مدفوعة",
+   "takeaways": [
+    "استخدم الأوامر الصوتية لتكليف المساعد بمهام معقدة مثل إنشاء العروض التقديمية مع الاستمرار في التحدث.",
+    "صياغة وتنقيح رسائل البريد الإلكتروني بسرعة باستخدام ميزة الإملاء والأوامر الجديدة (الكتابة السريعة).",
+    "ترجمة المحادثات مباشرة بلغات تصل إلى 60 لغة على منصات الهواتف المحمولة وأجهزة سطح المكتب."
+   ],
+   "body": "<p>أصبح إدارة العمل اليومي أسرع قليلاً مع التحديثات الأخيرة لتكلود. إذا وجدت نفسك تقضي وقتاً طويلاً في كتابة رسائل البريد الإلكتروني الروتينية أو التعامل مع طلبات متعددة، فإن ميزات الصوت والإملاء الجديدة من Anthropic تتيح لك التعامل مع هذه المهام باستخدام الكلمات المنطوقة. بدلاً من الاقتصار على الدردشة الصوتية الأساسية، يمكن لكلود الآن القيام بالمهام الثقيلة مثل إنشاء المستندات، وإعداد جداول البيانات، وبناء العروض التقديمية بالكامل من خلال الأوامر الصوتية.</p><h2>ما الذي يقدمه</h2><p>يتيح لك وضع الصوت المحدث في Claude تعيين مهام معقدة والاستمرار في التحدث إلى المساعد بينما يعمل على طلبك. تشمل القدرات الرئيسية في هذا الإصدار ما يلي:</p><ul><li><strong>مشغلات المهام الصوتية:</strong> أسترشد بكلود لإنشاء عرض تقديمي، أو كتابة مستند، أو تحديث جدول بيانات باستخدام صوتك.</li><li><strong>الإملاء:</strong> إملاء النص مباشرة باستخدام تطبيق Claude عبر أنظمة تشغيل سطح المكتب والهواتف المحمولة المدعومة.</li><li><strong>الكتابة السريعة:</strong> صياغة الرسائل من خلال أوامر صوتية بسيطة، ثم تحديد النص المُنشأ لتغيير أسلوبه بسهولة أو تقصيره.</li><li><strong>الترجمة الحية:</strong> امسك هاتفك وترجم المحادثات المتبادلة مع شخص آخر في الوقت الفعلي.</li></ul><h2>كيفية استخدامه</h2><ol><li>افتح تطبيق أو خدمة Claude على جهازك.</li><li>قم بتفعيل الوضع الصوتي لبدء التحدث بطلبك بصوت عالٍ، مثل طلب من Claude صياغة رد على بريد إلكتروني أو بدء بناء عرض تقديمي.</li><li>بالنسبة لميزة الكتابة السريعة، انطق بأمر موجز (مثل إخبار Claude بقبول وقت اجتماع) لإنشاء مسودة بريد إلكتروني.</li><li>قم بتمييز النص المُنشأ إذا كنت بحاجة إلى ضبط نبرته أو أسلوبه أو طوله.</li><li>إذا كنت تستخدم تطبيق الهاتف المحمول على نظامي Android أو iOS، فالوصول إلى ميزة الترجمة الحية في مرحلة التجربة (Beta) للتحدث مع شخص آخر بلغات مختلفة.</li></ol><h2>3 طرق لاستخدامه</h2><h3>1. صياغة ردود البريد الإلكتروني السريعة لأصحاب المشاريع الصغيرة</h3><p>إذا كنت تدير متجراً أو خدمة مزدحمة، يمكنك استخدام الكتابة السريعة لإملاء ردود موجزة على رسائل العملاء. ما عليك سوى إخبار Claude بما تريد قوله بكلمات بسيطة، ودعه يصوغ البريد الإلكتروني بنبرة مناسبة، ثم قم بتحسين الطول قبل الإرسال.</p><h3>2. إملاء المستندات والملاحظات لصانعي المحتوى</h3><p>يمكن للمبدعين الذين يفضلون التحدث على الكتابة استخدام ميزة الإملاء لصياغة النصوص، أو الخطوط العريضة، أو منشورات المدونات. يمكنك التحدث بأفكار بشكل مستمر والسماح لـ Claude بنسخها وتنسيقها في مستند مناسب.</p><h3>3. ترجمة المحادثات أثناء التنقل</h3><p>يمكن للمسافرين أو أصحاب الأعمال الدوليين استخدام ميزة الترجمة الحية على أجهزة Android و iOS. من خلال حمل الهاتف، يمكنك إجراء محادثة سلسة ومتبادلة مع شخص يتحدث لغة أخرى.</p><h2>السعر والتوفر</h2><p>ميزة الإملاء متوفرة في الخطط المجانية، و Pro، و Max، و Ultra. مشغلات المهام مع Claude متوفرة في خطط Pro، و Max، و Ultra، و Team. الترجمة الحية متوفرة في الإصدار التجريبي لمستخدمي Pro، و Max، و Ultra على Android و iOS. تدعم ميزة الإملاء 60 لغة، بينما يدعم الوضع الصوتي 50 لغة.</p><h2>جيد أن تعرف</h2><p>من أجل الخصوصية، لا يلتقط Claude لقطات شاشة لميزة الكتابة السريعة إلا إذا سمحت بذلك دائماً لتطبيق أو موقع معين، وسوف يطلب الإذن إذا احتاج إلى عرض النص على شاشتك. تشير شركة Anthropic إلى أنه لا يتم تخزين أي صوت ولا تُستخدم بيانات المستخدم لتدريب نماذجها. تشمل البدائل التي تقدم خيارات إملاء أو إنتاجية صوتية مشابهة تطبيقات مثل Wispr Flow، و Granola، و Willow.</p>",
+   "product": "تحديث الوضع الصوتي والإملاء في كلود",
+   "tags": [
+    "كلود",
+    "الصوت الذكي",
+    "الإنتاجية",
+    "الترجمة",
+    "الإملاء"
+   ]
+  }
+ },
+ {
   "id": "0637a82b66cddc53",
   "slug": "arena-ai-compare-and-test-top-ai-models-side-by-side",
   "title": "Arena AI: Compare and Test Top AI Models Side by Side",
