@@ -1211,11 +1211,9 @@ STATIC = {
 <p>{E(SITE_NAME)} finds new AI tools, apps and features as they launch, and shows you exactly how to use
 them. Every article answers the same questions: <strong>what does it do</strong>, <strong>how do you use it,
 step by step</strong>, <strong>what can you use it for</strong>, and <strong>what does it cost</strong>.</p>
-<h2>How we work</h2>
-<p>We follow launch pages, product announcements and established technology publications. Each article is
-written with the help of AI writing tools from the official information about the tool, then published with a
-clear link to the original source so you can check the facts yourself. We do not copy other publications' text
-or images; the illustrations on this site are made for it.</p>
+<h2>Our sources</h2>
+<p>Every article is based on the tool's official information and links to the original source, so you can
+check the facts yourself. Articles are prepared with the help of AI tools.</p>
 <h2>Corrections</h2>
 <p>If you spot a mistake, please tell us through the <a href="contact.html">contact page</a> and we will fix it.</p>"""),
     "contact": ("Contact", None),
@@ -1276,10 +1274,8 @@ STATIC_AR = {
 <p>يتابع موقع {AR_NAME} أدوات وتطبيقات وميزات الذكاء الاصطناعي الجديدة لحظة إطلاقها، ويشرح لك بالضبط كيف تستخدمها.
 كل مقالة تجيب عن الأسئلة نفسها: <strong>ماذا تفعل الأداة</strong>، و<strong>كيف تستخدمها خطوة بخطوة</strong>،
 و<strong>في ماذا يمكن أن تفيدك</strong>، و<strong>كم تكلّف</strong>.</p>
-<h2>كيف نعمل</h2>
-<p>نتابع صفحات إطلاق المنتجات وإعلانات الشركات والمواقع التقنية المعروفة. تُكتب كل مقالة بمساعدة أدوات الكتابة بالذكاء
-الاصطناعي اعتماداً على المعلومات الرسمية عن الأداة، ثم تُترجم إلى العربية، وتُنشر مع رابط واضح للمصدر الأصلي لتتحقق من
-المعلومات بنفسك. لا ننسخ نصوص أو صور المواقع الأخرى؛ والصور في الموقع لقطات شاشة من مواقع الأدوات نفسها أو رسومات صُنعت للموقع.</p>
+<h2>مصادرنا</h2>
+<p>تعتمد كل مقالة على المعلومات الرسمية للأداة، وتتضمن رابطاً للمصدر الأصلي لتتحقق من المعلومات بنفسك. تُعَدّ المقالات بمساعدة أدوات الذكاء الاصطناعي.</p>
 <p>هذه هي النسخة العربية من موقع <a href="../index.html" hreflang="en" lang="en">Practical AI Today</a>.</p>
 <h2>التصحيحات</h2>
 <p>إذا لاحظت خطأً، أخبرنا عبر <a href="contact.html">صفحة التواصل</a> وسنصححه.</p>"""),
