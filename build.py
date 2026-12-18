@@ -94,7 +94,12 @@ FEEDS = [
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_FILE = os.path.join(ROOT, "articles.json")
-REMOVED_FILE = os.path.join(ROOT, "removed.json")  # stories taken off the site: never re-added
+REMOVED_FILE = os.path.join(ROOT, "removed.json")
+# Khader's list of tools (Google Sheet, shared as "anyone with the link can view"): one row per tool
+SHEET_CSV_URL = os.environ.get("SHEET_CSV_URL") or (
+    "https://docs.google.com/spreadsheets/d/1OXpgCr3sv6kcZXQb99oHtbrRd24RndRhjDqf8r9VB5A/export?format=csv&gid=0")
+SHEET_DONE_FILE = os.path.join(ROOT, "sheet_done.json")  # rows already handled (added or skipped, with reason)
+MAX_SHEET_PER_RUN = int(os.environ.get("MAX_SHEET_PER_RUN", "3") or "3")  # stories taken off the site: never re-added
 PHOTO_DIR = os.path.join(ROOT, "photos")  # one generated picture per article, kept in the repo
 MAX_PHOTOS_PER_RUN = int(os.environ.get("MAX_PHOTOS_PER_RUN", "12") or "12")
 OUT = os.path.join(ROOT, "_site")
@@ -415,6 +420,64 @@ def similar(a, b):
     return bool(x and y) and len(x & y) / max(1, min(len(x), len(y))) >= 0.6
 
 
+def read_sheet():
+    """Rows from Khader's tool list: name, website, App Store, Google Play, note, reel link."""
+    import csv, io
+    try:
+        text = fetch(SHEET_CSV_URL, timeout=30).decode("utf-8-sig", "replace")
+    except Exception as e:
+        log("tool list not readable (is it shared as 'anyone with the link'?):", e)
+        return []
+    if text.lstrip().startswith("<"):
+        log("tool list not readable: Google returned a sign-in page (share it as 'anyone with the link')")
+        return []
+    rows = []
+    for r in list(csv.reader(io.StringIO(text)))[1:]:
+        r = (r + [""] * 6)[:6]
+        name, url = r[0].strip(), clean_url(r[1].strip())
+        if not name or not url:
+            continue
+        app = r[2].strip() if r[2].strip().startswith("https://apps.apple.com/") else ""
+        play = r[3].strip() if r[3].strip().startswith("https://play.google.com/") else ""
+        rows.append({"name": name[:80], "url": url, "app_store": app, "play": play, "note": r[4].strip()})
+    return rows
+
+
+def add_from_sheet(articles, key, used_slugs, now):
+    done = {}
+    if os.path.exists(SHEET_DONE_FILE):
+        with open(SHEET_DONE_FILE, encoding="utf-8") as f:
+            done = json.load(f)
+    added = 0
+    for row in read_sheet():
+        rkey = row["url"].rstrip("/").lower()
+        if rkey in done or added >= MAX_SHEET_PER_RUN or time.time() - START > TIME_BUDGET:
+            continue
+        iid = hashlib.sha1(("sheet:" + rkey).encode()).hexdigest()[:16]
+        it = {"title": row["name"], "link": row["url"], "summary": row["note"],
+              "source": urllib.parse.urlparse(row["url"]).netloc.replace("www.", "")}
+        signal.signal(signal.SIGALRM, _alarm)
+        signal.alarm(170)
+        try:
+            ok = add_one(it, iid, key, articles, used_slugs, now, manual=row)
+            done[rkey] = {"name": row["name"], "date": now.date().isoformat(),
+                          "result": "added" if ok else "skipped: " + row.get("reason", "the page did not show a usable AI tool")}
+            if ok:
+                added += 1
+                save_articles(articles)
+                time.sleep(8)
+        except ItemTimeout:
+            log("skip (timed out):", row["name"])
+        except RuntimeError as e:
+            if "HTTP 429" in str(e):
+                break
+        finally:
+            signal.alarm(0)
+        with open(SHEET_DONE_FILE, "w", encoding="utf-8") as f:
+            json.dump(done, f, ensure_ascii=False, indent=1)
+    return added
+
+
 def add_new_articles(articles):
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
@@ -428,9 +491,9 @@ def add_new_articles(articles):
     seen_titles = [norm_title(a.get("source_title", "")) for a in articles + removed]
     used_slugs = {a["slug"] for a in articles}
     now = dt.datetime.now(dt.timezone.utc)
+    added = add_from_sheet(articles, key, used_slugs, now) if MAX_NEW_PER_RUN > 0 else 0  # Khader's picks first
     items = [i for i in read_feeds() if i["date"] and (now - i["date"]).days <= MAX_AGE_DAYS]
     items.sort(key=lambda i: i["date"], reverse=True)
-    added = 0
     for it in items:
         if added >= MAX_NEW_PER_RUN or time.time() - START > TIME_BUDGET:
             break
@@ -490,13 +553,23 @@ def already_covered(product, articles, days=30):
     return False
 
 
-def add_one(it, iid, key, articles, used_slugs, now):
+MANUAL_NOTE = """
+EDITOR'S CHOICE: the site editor picked this tool himself. Set "relevant" to true if the source shows a real AI
+tool, app or feature that an ordinary person can use or sign up for now, even if it is not brand new. Set it to
+false only if the page is not about an AI tool, is unreachable/empty, or the tool is not available to the public.
+Editor's note (may be empty, use only as a hint, never as a fact): {note}
+"""
+
+
+def add_one(it, iid, key, articles, used_slugs, now, manual=None):
         page = source_text(it["link"])
         if len(page) < 400 and len(it["summary"]) < 200:
             log("skip (too little source text):", it["title"])
             return False
         prompt = PROMPT.format(site=SITE_NAME, cats=", ".join(CATEGORIES), source=it["source"],
                                title=it["title"], summary=it["summary"], page=page)
+        if manual is not None:
+            prompt += MANUAL_NOTE.format(note=(manual.get("note") or "")[:300])
         try:
             res = gemini(prompt, key)
         except Exception as e:
@@ -511,6 +584,8 @@ def add_one(it, iid, key, articles, used_slugs, now):
         product = strip_tags(res.get("product") or "")[:80]
         if already_covered(product, articles):
             log("skip (tool already covered):", product)
+            if manual is not None:
+                manual["reason"] = "already on the site"
             return False
         title = strip_tags(res.get("title") or it["title"])[:110]
         slug = slugify(title)
@@ -521,7 +596,9 @@ def add_one(it, iid, key, articles, used_slugs, now):
         cat = res.get("category") if res.get("category") in CATEGORIES else "Tools"
         articles.append({
             "id": iid, "slug": slug, "title": title, "product": product,
-            "tool_url": clean_url(res.get("official_url")),
+            "tool_url": (manual or {}).get("url") or clean_url(res.get("official_url")),
+            "app_store_url": (manual or {}).get("app_store", ""),
+            "play_url": (manual or {}).get("play", ""),
             "tagline": strip_tags(res.get("tagline") or "")[:70],
             "price": strip_tags(res.get("price") or "Price not stated")[:40],
             "platforms": [strip_tags(x)[:12] for x in (res.get("platforms") or [])][:7],

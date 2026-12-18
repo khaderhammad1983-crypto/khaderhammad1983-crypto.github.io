@@ -57,6 +57,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add articles.json
+          if [ -f sheet_done.json ]; then git add sheet_done.json; fi
           if [ -n "$(ls -A photos 2>/dev/null)" ]; then git add photos; fi
           git diff --cached --quiet || (git commit -m "Add new articles" && git pull --rebase && git push)
       - uses: actions/upload-pages-artifact@v3
