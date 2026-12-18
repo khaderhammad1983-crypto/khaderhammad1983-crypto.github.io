@@ -281,7 +281,8 @@ def gemini(prompt, key):
                 data = json.loads(raw)
                 text = data["candidates"][0]["content"]["parts"][0]["text"]
                 text = re.sub(r"^```(?:json)?|```$", "", text.strip()).strip()
-                return json.loads(text)
+                # the model sometimes adds text after the JSON: read only the first JSON object
+                return json.JSONDecoder().raw_decode(text[text.find("{"):])[0]
             except urllib.error.HTTPError as e:
                 last = f"{model}: HTTP {e.code}"
                 log("gemini error", last)
