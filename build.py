@@ -302,6 +302,7 @@ def gemini(prompt, key):
                 last = f"{model}: {e}"
                 log("gemini error", last)
                 time.sleep(5)
+                break  # timed out or failed: move to the next model instead of waiting 90s again on a slow one
     if limited == len(GEMINI_MODELS):  # every model is out of free quota: stop this run, the next run tries again
         raise RuntimeError(f"HTTP 429 (free quota used up) {last}")
     raise RuntimeError(last or "gemini failed")
