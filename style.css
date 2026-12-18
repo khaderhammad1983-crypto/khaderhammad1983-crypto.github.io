@@ -259,3 +259,6 @@ html,body{overflow-x:hidden;max-width:100%}
 [dir=rtl] .hero+.photo-credit{text-align:left}
 [dir=rtl] .tb-facts b{margin-right:0;margin-left:6px}
 [dir=rtl] .t-icon,[dir=rtl] .t-open,[dir=rtl] .pill,[dir=rtl] .t-price{direction:ltr}
+.tb-btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn.store{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
+.btn.store:hover{border-color:var(--accent)}

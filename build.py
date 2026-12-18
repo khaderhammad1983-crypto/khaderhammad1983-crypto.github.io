@@ -973,6 +973,15 @@ def tool_box(a, root):
                     for x in a.get("platforms", []))
     btn = (f'<a class="btn" href="{E(a["tool_url"])}" target="_blank" rel="nofollow noopener">{T("Open")} {E(name)} &#8599;</a>'
            if a.get("tool_url") else "")
+    # app store links for phone apps
+    if (a.get("app_store_url") or "").startswith("https://apps.apple.com/"):
+        btn += (f'<a class="btn store" href="{E(a["app_store_url"])}" target="_blank" rel="nofollow noopener">'
+                f'&#63743; {"آب ستور" if LANG == "ar" else "App Store"}</a>')
+    if (a.get("play_url") or "").startswith("https://play.google.com/"):
+        btn += (f'<a class="btn store" href="{E(a["play_url"])}" target="_blank" rel="nofollow noopener">'
+                f'&#9654; {"جوجل بلاي" if LANG == "ar" else "Google Play"}</a>')
+    if btn:
+        btn = f'<div class="tb-btns">{btn}</div>'
     return (f'<aside class="toolbox">{tool_icon(a, root, 56)}<div class="tb-main"><div class="tb-name">{E(name)}</div>'
             f'<div class="tb-pitch">{E(L(a, "tagline") or "")}</div>'
             f'<div class="tb-facts"><span><b>{T("Price")}</b> {E(L(a, "price") or T("Price not stated"))}</span>'
