@@ -965,7 +965,7 @@ def page(title, desc, body, root, path, extra_head="", active=""):
 <li><a href="{root}privacy.html">{T('Privacy Policy')}</a></li><li><a href="{root}terms.html">{T('Terms of Use')}</a></li>
 <li><a href="{root}{'../' if LANG == 'ar' else ''}feed.xml">{T('RSS feed')}</a></li></ul></div>
 </div>
-<div class="foot-bottom">{"&copy; 2026 خضر حماد. جميع الحقوق محفوظة. تُكتب المقالات وتُترجم بمساعدة الذكاء الاصطناعي مع رابط لمصادرها الأصلية." if LANG == "ar" else "&copy; 2026 Khader Hammad. All rights reserved. Articles are written with AI assistance and link to their original sources."}</div>
+<div class="foot-bottom">{"&copy; 2026 الذكاء الاصطناعي العملي. دليلك اليومي لأحدث أدوات الذكاء الاصطناعي وطريقة استخدامها. جميع الحقوق محفوظة." if LANG == "ar" else "&copy; 2026 Practical AI Today. Your daily guide to the newest AI tools and how to use them. All rights reserved."}</div>
 </div></footer>
 </body>
 </html>
