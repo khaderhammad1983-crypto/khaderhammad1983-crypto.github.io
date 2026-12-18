@@ -262,3 +262,6 @@ html,body{overflow-x:hidden;max-width:100%}
 .tb-btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn.store{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
 .btn.store:hover{border-color:var(--accent)}
+
+/* mobile: keep the language button in view while the section links scroll (Dec 18) */
+@media (max-width:640px){.nav .lang{position:sticky;inset-inline-end:0;flex:none;background:#0b0f1c;box-shadow:0 0 12px 10px #0b0f1c}}
