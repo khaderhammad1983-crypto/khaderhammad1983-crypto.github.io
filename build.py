@@ -32,6 +32,44 @@ except Exception:
 
 # ---------------------------------------------------------------- settings
 SITE_NAME = "Practical AI Today"
+LANG = "en"          # switched to "ar" while the Arabic edition (/ar/) is written
+AR_SLUGS = set()     # articles that have an Arabic version
+AR_NAME = "الذكاء الاصطناعي العملي"
+AR_TAGLINE = "أحدث أدوات وميزات الذكاء الاصطناعي، وكيف تستخدمها فعلاً."
+CAT_AR = {"Tools": "أدوات", "Features": "ميزات", "Guides": "شروحات", "Apps": "تطبيقات"}
+PLAT_AR = {"Web": "الويب", "Windows": "ويندوز", "Mac": "ماك", "Linux": "لينكس", "iPhone": "آيفون",
+           "Android": "أندرويد", "Chrome": "كروم"}
+UI_AR = {
+    "Sections": "الأقسام", "Site": "الموقع", "About": "من نحن", "Contact": "اتصل بنا",
+    "Privacy Policy": "سياسة الخصوصية", "Terms of Use": "شروط الاستخدام", "RSS feed": "خلاصة RSS",
+    "Home": "الرئيسية", "Key takeaways": "أهم النقاط", "Original source": "المصدر الأصلي",
+    "Keep reading": "اقرأ أيضاً", "How to use it": "كيف تستخدمها", "Price": "السعر", "Works on": "يعمل على",
+    "Open": "افتح", "Open website": "افتح الموقع", "Price not stated": "السعر غير مذكور",
+    "Latest": "الأحدث", "Today": "اليوم", "Section": "قسم", "Editorial": "فريق التحرير",
+    "Search tools, e.g. video, voice, apps...": "ابحث عن أداة، مثلاً: فيديو، صوت، تطبيقات...",
+    "Search tools": "ابحث عن أداة", "No tools match your search yet.": "لا توجد أدوات تطابق بحثك حالياً.",
+    "No tools in this section yet. New guides arrive twice a day.": "لا توجد أدوات في هذا القسم بعد. تُضاف شروحات جديدة مرتين يومياً.",
+    "min read": "دقائق قراءة", "Screenshot": "لقطة شاشة",
+}
+AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر",
+             "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def T(text):
+    """Interface text in the language being written."""
+    return UI_AR.get(text, text) if LANG == "ar" else text
+
+
+def CL(cat):
+    """Category label in the language being written (file names stay English)."""
+    return CAT_AR.get(cat, cat) if LANG == "ar" else cat
+
+
+def L(a, field):
+    """An article field in the language being written (Arabic falls back to English)."""
+    if LANG == "ar" and a.get("ar") and a["ar"].get(field):
+        return a["ar"][field]
+    return a.get(field)
 SITE_TAGLINE = "New AI tools and features, and how to actually use them."
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
 CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "")
@@ -264,6 +302,56 @@ def gemini(prompt, key):
     if limited == len(GEMINI_MODELS):  # every model is out of free quota: stop this run, the next run tries again
         raise RuntimeError(f"HTTP 429 (free quota used up) {last}")
     raise RuntimeError(last or "gemini failed")
+
+
+# ---------------------------------------------------------------- Arabic translation
+AR_PROMPT = """Translate this English article for the Arabic edition of a website about new AI tools.
+Write clear, natural Modern Standard Arabic for everyday readers. Keep product, company and brand names
+in their original Latin spelling (e.g. Claude, Lovable, ChatGPT, Photoshop). Keep every number, price,
+currency and date exactly. Do not add or remove facts. In article_html keep exactly the same HTML tags and
+structure and translate only the text between the tags.
+
+Return JSON only with these keys: "title", "meta_description" (an Arabic summary of 120-160 characters),
+"tagline" (at most 60 characters), "price", "key_takeaways" (list of strings), "article_html".
+
+ARTICLE (JSON):
+{article}
+"""
+MAX_TRANSLATIONS_PER_RUN = int(os.environ.get("MAX_TRANSLATIONS_PER_RUN", "10") or "10")
+
+
+def add_translations(articles):
+    """Translate articles that have no Arabic version yet (free Gemini key). Saved in articles.json."""
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        return 0
+    done = 0
+    for a in articles:
+        if a.get("ar") or done >= MAX_TRANSLATIONS_PER_RUN or time.time() - START > TIME_BUDGET + 240:
+            continue
+        src = json.dumps({"title": a["title"], "meta_description": a["meta"], "tagline": a.get("tagline", ""),
+                          "price": a.get("price", ""), "key_takeaways": a.get("takeaways", []),
+                          "article_html": a["body"]}, ensure_ascii=False)
+        try:
+            res = gemini(AR_PROMPT.format(article=src), key)
+            body = sanitize(res.get("article_html") or "")
+            if len(strip_tags(body).split()) < 150 or not res.get("title"):
+                raise ValueError("translation too short")
+            a["ar"] = {"title": strip_tags(res["title"])[:120],
+                       "meta": strip_tags(res.get("meta_description") or "")[:200],
+                       "tagline": strip_tags(res.get("tagline") or "")[:80],
+                       "price": strip_tags(res.get("price") or "")[:50],
+                       "takeaways": [strip_tags(t)[:220] for t in (res.get("key_takeaways") or [])][:5],
+                       "body": body}
+            done += 1
+            log("translated:", a["slug"])
+        except Exception as e:
+            log("translation skipped:", a["slug"], e)
+            if "429" in str(e):
+                break
+    if done:
+        save_articles(articles)
+    return done
 
 
 # ---------------------------------------------------------------- sanitize
@@ -588,7 +676,7 @@ def photo_credit(a):
     c = load_credits().get(a["slug"])
     if not c:
         dom = urllib.parse.urlparse(a.get("tool_url") or "").netloc.replace("www.", "")
-        return f'<p class="photo-credit">Screenshot: {E(dom)}</p>' if dom else ""
+        return f'<p class="photo-credit">{T("Screenshot")}: {E(dom)}</p>' if dom else ""
 
     lic = f"{(c.get('license') or '').upper()} {c.get('license_version') or ''}".strip()
     lic = "Public domain" if lic.startswith(("CC0", "PDM")) else f"CC {lic}"
@@ -680,21 +768,47 @@ def ad_slot(name):
     return f'<!-- ad slot: {name} -->'
 
 
+def site_name():
+    return AR_NAME if LANG == "ar" else SITE_NAME
+
+
+def site_tagline():
+    return AR_TAGLINE if LANG == "ar" else SITE_TAGLINE
+
+
 def logo(root):
-    return (f'<a class="logo" href="{root}index.html" aria-label="{E(SITE_NAME)} home">{LOGO_SVG}'
-            f'<span>Practical<b>AI</b>Today</span></a>')
+    return (f'<a class="logo" href="{root}index.html" aria-label="{E(site_name())}">{LOGO_SVG}'
+            + (f'<span>الذكاء الاصطناعي <b>العملي</b></span></a>' if LANG == "ar" else
+               f'<span>Practical<b>AI</b>Today</span></a>'))
 
 
 def page(title, desc, body, root, path, extra_head="", active=""):
-    canonical = f"{SITE_URL}/{path}" if SITE_URL else ""
+    canonical = (f"{SITE_URL}/ar/{path}" if LANG == "ar" else f"{SITE_URL}/{path}") if SITE_URL else ""
     ads = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={E(ADSENSE_CLIENT)}" '
            f'crossorigin="anonymous"></script>') if ADSENSE_CLIENT else ""
-    nav = "".join(f'<a href="{root}category/{c.lower()}.html"{" class=on" if c == active else ""}>{c}</a>'
+    nav = "".join(f'<a href="{root}category/{c.lower()}.html"{" class=on" if c == active else ""}>{CL(c)}</a>'
                   for c in CATEGORIES)
-    cats = "".join(f'<li><a href="{root}category/{c.lower()}.html">{c}</a></li>' for c in CATEGORIES)
+    cats = "".join(f'<li><a href="{root}category/{c.lower()}.html">{CL(c)}</a></li>' for c in CATEGORIES)
+    # the same page in the other language (articles without a translation point to the other home page)
+    slug = path[len("articles/"):-len(".html")] if path.startswith("articles/") else ""
+    other_path = path if (not slug or slug in AR_SLUGS) else ""
+    if LANG == "ar":
+        switch = f'<a class="lang" href="{root}../{other_path}" hreflang="en" lang="en">English</a>'
+    else:
+        switch = (f'<a class="lang" href="{root}ar/{other_path}" hreflang="ar" lang="ar">العربية</a>'
+                  if AR_SLUGS else "")
+    en_url = f"{SITE_URL}/{path}" if SITE_URL else ""
+    ar_url = f"{SITE_URL}/ar/{path}" if SITE_URL else ""
+    alternates = (f'<link rel="alternate" hreflang="en" href="{E(en_url)}">'
+                  f'<link rel="alternate" hreflang="ar" href="{E(ar_url)}">'
+                  f'<link rel="alternate" hreflang="x-default" href="{E(en_url)}">\n'
+                  if SITE_URL and AR_SLUGS and (not slug or slug in AR_SLUGS) else "")
+    font = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
+            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">\n'
+            if LANG == "ar" else "")
     today = dt.date.today().strftime("%A, %B %d, %Y")
     return f"""<!doctype html>
-<html lang="en">
+<html lang="{LANG}" dir="{'rtl' if LANG == 'ar' else 'ltr'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -703,32 +817,34 @@ def page(title, desc, body, root, path, extra_head="", active=""):
 {f'<link rel="canonical" href="{E(canonical)}">' if canonical else ''}
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
-<meta property="og:site_name" content="{E(SITE_NAME)}">
+<meta property="og:site_name" content="{E(site_name())}">
+<meta property="og:locale" content="{'ar_AR' if LANG == 'ar' else 'en_US'}">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0f1c">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{root}style.css?v={CSS_VER}">
-<link rel="alternate" type="application/rss+xml" title="{E(SITE_NAME)}" href="{root}feed.xml">
+<link rel="alternate" type="application/rss+xml" title="{E(SITE_NAME)}" href="{root}{'../' if LANG == 'ar' else ''}feed.xml">
+{alternates}{font}
 {extra_head}{ads}
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span>{today}</span><span>{E(SITE_TAGLINE)}</span></div></div>
+<div class="topbar"><div class="wrap"><span>{today}</span><span>{E(site_tagline())}</span></div></div>
 <header class="site-head"><div class="wrap head-row">
 {logo(root)}
-<nav class="nav" aria-label="Sections">{nav}</nav>
+<nav class="nav" aria-label="{T('Sections')}">{nav}{switch}</nav>
 </div></header>
 <main class="wrap">
 {body}
 </main>
 <footer class="site-foot"><div class="wrap">
 <div class="foot-grid">
-<div class="foot-brand">{logo(root)}<p>{E(SITE_TAGLINE)} Clear, practical guides to the newest AI tools and ideas, with a link to every original source.</p></div>
-<div><h4>Sections</h4><ul>{cats}</ul></div>
-<div><h4>Site</h4><ul><li><a href="{root}about.html">About</a></li><li><a href="{root}contact.html">Contact</a></li>
-<li><a href="{root}privacy.html">Privacy Policy</a></li><li><a href="{root}terms.html">Terms of Use</a></li>
-<li><a href="{root}feed.xml">RSS feed</a></li></ul></div>
+<div class="foot-brand">{logo(root)}<p>{E(site_tagline())} {"شروحات عملية وواضحة لأحدث أدوات الذكاء الاصطناعي، مع رابط لكل مصدر أصلي." if LANG == "ar" else "Clear, practical guides to the newest AI tools and ideas, with a link to every original source."}</p></div>
+<div><h4>{T('Sections')}</h4><ul>{cats}</ul></div>
+<div><h4>{T('Site')}</h4><ul><li><a href="{root}about.html">{T('About')}</a></li><li><a href="{root}contact.html">{T('Contact')}</a></li>
+<li><a href="{root}privacy.html">{T('Privacy Policy')}</a></li><li><a href="{root}terms.html">{T('Terms of Use')}</a></li>
+<li><a href="{root}{'../' if LANG == 'ar' else ''}feed.xml">{T('RSS feed')}</a></li></ul></div>
 </div>
-<div class="foot-bottom">&copy; 2026 Khader Hammad. All rights reserved. Articles are written with AI assistance and link to their original sources.</div>
+<div class="foot-bottom">{"&copy; 2026 خضر حماد. جميع الحقوق محفوظة. تُكتب المقالات وتُترجم بمساعدة الذكاء الاصطناعي مع رابط لمصادرها الأصلية." if LANG == "ar" else "&copy; 2026 Khader Hammad. All rights reserved. Articles are written with AI assistance and link to their original sources."}</div>
 </div></footer>
 </body>
 </html>
@@ -737,18 +853,21 @@ def page(title, desc, body, root, path, extra_head="", active=""):
 
 def fmt_date(iso):
     try:
-        return dt.datetime.fromisoformat(iso).strftime("%B %d, %Y")
+        d = dt.datetime.fromisoformat(iso)
+        if LANG == "ar":
+            return f"{d.day} {AR_MONTHS[d.month - 1]} {d.year}"
+        return d.strftime("%B %d, %Y")
     except Exception:
         return ""
 
 
 def read_time(a):
     words = len(strip_tags(a.get("body", "")).split())
-    return f"{max(1, round(words / 220))} min read"
+    return f"{max(1, round(words / 220))} {T('min read')}"
 
 
 def badge(cat, cls=""):
-    return f'<span class="badge b-{cat.lower()} {cls}">{E(cat)}</span>'
+    return f'<span class="badge b-{cat.lower()} {cls}">{E(CL(cat))}</span>'
 
 
 def card(a, root, big=False):
@@ -780,21 +899,22 @@ def tool_card(a, root):
     """A compact tool card: icon, name, one-line pitch, picture, section, price, links."""
     url = f'{root}articles/{a["slug"]}.html'
     name = a.get("product") or a["title"]
-    pitch = a.get("tagline") or a["meta"]
+    pitch = L(a, "tagline") or L(a, "meta")
     site = (f'<a class="t-open" href="{E(a["tool_url"])}" target="_blank" rel="nofollow noopener" '
-            f'title="Open website" aria-label="Open {E(name)} website">&#8599;</a>') if a.get("tool_url") else ""
+            f'title="{T("Open website")}" aria-label="{T("Open website")}: {E(name)}">&#8599;</a>') if a.get("tool_url") else ""
     tags = "".join(f'<span class="pill">#{E(t)}</span>' for t in a.get("tags", [])[:2])
-    search = E(" ".join([name, a["title"], pitch, a["category"]] + a.get("tags", [])).lower())
+    search = E(" ".join([name, a["title"], L(a, "title"), pitch, a["category"], CL(a["category"])]
+                        + a.get("tags", [])).lower())
     return (f'<article class="tcard b-{a["category"].lower()}" data-search="{search}">'
             f'<div class="t-head">{tool_icon(a, root)}<div class="t-name"><h3><a href="{url}">{E(name)}</a></h3>'
             f'<p>{E(pitch)}</p></div>{site}</div>'
             f'<a class="t-shot" href="{url}" tabindex="-1" aria-hidden="true">'
             f'<img src="{root}{image_rel(a)}" alt="" loading="lazy" width="1200" height="630"></a>'
             f'<div class="t-pills"><a class="pill cat" href="{root}category/{a["category"].lower()}.html">'
-            f'{CAT_EMOJI.get(a["category"], "")} {E(a["category"])}</a>{tags}</div>'
+            f'{CAT_EMOJI.get(a["category"], "")} {E(CL(a["category"]))}</a>{tags}</div>'
             f'<div class="t-foot"><span><time datetime="{E(a["published"])}">{fmt_date(a["published"])}</time></span>'
-            f'<span class="t-price">{E(a.get("price") or "Price not stated")}</span></div>'
-            f'<a class="t-read" href="{url}">How to use it &rarr;</a></article>')
+            f'<span class="t-price">{E(L(a, "price") or T("Price not stated"))}</span></div>'
+            f'<a class="t-read" href="{url}">{T("How to use it")} {"&larr;" if LANG == "ar" else "&rarr;"}</a></article>')
 
 
 def rank_item(a, root):
@@ -845,13 +965,14 @@ def tool_box(a, root):
     name = a.get("product") or ""
     if not name:
         return ""
-    plats = "".join(f'<span class="pill">{E(x)}</span>' for x in a.get("platforms", []))
-    btn = (f'<a class="btn" href="{E(a["tool_url"])}" target="_blank" rel="nofollow noopener">Open {E(name)} &#8599;</a>'
+    plats = "".join(f'<span class="pill">{E(PLAT_AR.get(x, x) if LANG == "ar" else x)}</span>'
+                    for x in a.get("platforms", []))
+    btn = (f'<a class="btn" href="{E(a["tool_url"])}" target="_blank" rel="nofollow noopener">{T("Open")} {E(name)} &#8599;</a>'
            if a.get("tool_url") else "")
     return (f'<aside class="toolbox">{tool_icon(a, root, 56)}<div class="tb-main"><div class="tb-name">{E(name)}</div>'
-            f'<div class="tb-pitch">{E(a.get("tagline") or "")}</div>'
-            f'<div class="tb-facts"><span><b>Price</b> {E(a.get("price") or "Price not stated")}</span>'
-            f'{"<span><b>Works on</b> " + plats + "</span>" if plats else ""}</div></div>{btn}</aside>')
+            f'<div class="tb-pitch">{E(L(a, "tagline") or "")}</div>'
+            f'<div class="tb-facts"><span><b>{T("Price")}</b> {E(L(a, "price") or T("Price not stated"))}</span>'
+            f'{"<span><b>" + T("Works on") + "</b> " + plats + "</span>" if plats else ""}</div></div>{btn}</aside>')
 
 
 def render_article(a, articles):
@@ -860,37 +981,37 @@ def render_article(a, articles):
     if len(related) < 3:
         related += [x for x in articles if x["slug"] != a["slug"] and x not in related][:3 - len(related)]
     png = write_images(a)
-    take = "".join(f"<li>{E(t)}</li>" for t in a.get("takeaways", []))
+    take = "".join(f"<li>{E(t)}</li>" for t in (L(a, "takeaways") or []))
     tags = "".join(f'<span class="chip">#{E(t)}</span>' for t in a.get("tags", []))
     ld = json.dumps({
-        "@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"],
-        "description": a["meta"], "datePublished": a["published"], "dateModified": a["published"],
+        "@context": "https://schema.org", "@type": "NewsArticle", "headline": L(a, "title"), "inLanguage": LANG,
+        "description": L(a, "meta"), "datePublished": a["published"], "dateModified": a["published"],
         "image": [f"{SITE_URL}/{png or 'images/' + a['slug'] + '.svg'}"] if SITE_URL else [],
-        "publisher": {"@type": "Organization", "name": SITE_NAME},
-        "author": {"@type": "Organization", "name": f"{SITE_NAME} Editorial"},
-        "mainEntityOfPage": f"{SITE_URL}/articles/{a['slug']}.html" if SITE_URL else "",
+        "publisher": {"@type": "Organization", "name": site_name()},
+        "author": {"@type": "Organization", "name": f"{site_name()} {T('Editorial')}"},
+        "mainEntityOfPage": f"{SITE_URL}/{'ar/' if LANG == 'ar' else ''}articles/{a['slug']}.html" if SITE_URL else "",
     }).replace("</", "<\\/")
     body = f"""<article class="post">
 <header class="post-head">
-<p class="crumbs"><a href="{root}index.html">Home</a> <span>/</span> <a href="{root}category/{a['category'].lower()}.html">{E(a['category'])}</a></p>
+<p class="crumbs"><a href="{root}index.html">{T('Home')}</a> <span>/</span> <a href="{root}category/{a['category'].lower()}.html">{E(CL(a['category']))}</a></p>
 {badge(a['category'])}
-<h1>{E(a['title'])}</h1>
-<p class="dek">{E(a['meta'])}</p>
-<div class="byline"><span class="avatar" aria-hidden="true">{LOGO_SVG}</span><span><strong>{E(SITE_NAME)} Editorial</strong><br><time datetime="{E(a['published'])}">{fmt_date(a['published'])}</time> &middot; {read_time(a)}</span></div>
+<h1>{E(L(a, 'title'))}</h1>
+<p class="dek">{E(L(a, 'meta'))}</p>
+<div class="byline"><span class="avatar" aria-hidden="true">{LOGO_SVG}</span><span><strong>{E(site_name())} {T('Editorial')}</strong><br><time datetime="{E(a['published'])}">{fmt_date(a['published'])}</time> &middot; {read_time(a)}</span></div>
 </header>
 {tool_box(a, root)}
-<img class="hero" src="{root}{image_rel(a)}" alt="{E(a['title'])}" width="1200" height="630">
+<img class="hero" src="{root}{image_rel(a)}" alt="{E(L(a, 'title'))}" width="1200" height="630">
 {photo_credit(a)}
-{f'<aside class="takeaways"><h2>Key takeaways</h2><ul>{take}</ul></aside>' if take else ''}
+{f'<aside class="takeaways"><h2>{T('Key takeaways')}</h2><ul>{take}</ul></aside>' if take else ''}
 {ad_slot('article-top')}
-<div class="content">{a['body']}</div>
+<div class="content">{L(a, 'body')}</div>
 {ad_slot('article-bottom')}
-<div class="source"><span class="src-icon" aria-hidden="true">&#8599;</span><div><strong>Original source</strong><br><a href="{E(a['source_url'])}" rel="nofollow noopener" target="_blank">{E(a['source_title'])}</a> <span class="muted">({E(a['source_name'])})</span></div></div>
+<div class="source"><span class="src-icon" aria-hidden="true">&#8599;</span><div><strong>{T('Original source')}</strong><br><a href="{E(a['source_url'])}" rel="nofollow noopener" target="_blank">{E(a['source_title'])}</a> <span class="muted">({E(a['source_name'])})</span></div></div>
 {f'<div class="chips">{tags}</div>' if tags else ''}
 </article>
-{'<section class="block"><div class="block-head"><h2>Keep reading</h2></div><div class="tgrid">' + ''.join(card(r, root) for r in related) + '</div></section>' if related else ''}"""
+{'<section class="block"><div class="block-head"><h2>' + T('Keep reading') + '</h2></div><div class="tgrid">' + ''.join(card(r, root) for r in related) + '</div></section>' if related else ''}"""
     write(f"articles/{a['slug']}.html",
-          page(f"{a['title']} | {SITE_NAME}", a["meta"], body, root, f"articles/{a['slug']}.html",
+          page(f"{L(a, 'title')} | {site_name()}", L(a, "meta"), body, root, f"articles/{a['slug']}.html",
                share_meta(png, "article") + f'<script type="application/ld+json">{ld}</script>\n',
                active=a["category"]))
 
@@ -898,23 +1019,23 @@ def render_article(a, articles):
 def render_home(articles):
     root = ""
     counts = {c: sum(1 for a in articles if a["category"] == c) for c in CATEGORIES}
-    quick = "".join(f'<a class="qpill" href="category/{c.lower()}.html">{CAT_EMOJI.get(c, "")} {c} '
+    quick = "".join(f'<a class="qpill" href="category/{c.lower()}.html">{CAT_EMOJI.get(c, "")} {CL(c)} '
                     f'<span>{counts[c]}</span></a>' for c in CATEGORIES)
     hero = (f'<section class="hero-x"><p class="kick">{E(SITE_URL.replace("https://", "")) if SITE_URL else ""}</p>'
-            f'<h1>Practical AI Today</h1>'
-            f'<p class="sub">New AI tools and features, and exactly how to use them.</p>'
-            f'<div class="search"><input id="q" type="search" placeholder="Search tools, e.g. video, voice, apps..." '
-            f'aria-label="Search tools" autocomplete="off"><span aria-hidden="true">&#9906;</span></div>'
+            f'<h1>{E(site_name())}</h1>'
+            f'<p class="sub">{E(site_tagline())}</p>'
+            f'<div class="search"><input id="q" type="search" placeholder="{T('Search tools, e.g. video, voice, apps...')}" '
+            f'aria-label="{T('Search tools')}" autocomplete="off"><span aria-hidden="true">&#9906;</span></div>'
             f'<div class="quick">{quick}</div></section>')
     today = dt.date.today().isoformat()
     n_today = sum(1 for a in articles if a["published"][:10] == today)
-    tabs = (f'<div class="tabs"><span class="tab on"><i class="dot"></i>Latest <b>{len(articles)}</b></span>'
-            f'<span class="tab">Today <b>{n_today}</b></span>'
-            + "".join(f'<a class="tab" href="category/{c.lower()}.html">{c} <b>{counts[c]}</b></a>' for c in CATEGORIES)
+    tabs = (f'<div class="tabs"><span class="tab on"><i class="dot"></i>{T('Latest')} <b>{len(articles)}</b></span>'
+            f'<span class="tab">{T('Today')} <b>{n_today}</b></span>'
+            + "".join(f'<a class="tab" href="category/{c.lower()}.html">{CL(c)} <b>{counts[c]}</b></a>' for c in CATEGORIES)
             + '</div>')
     grid = (f'<div class="tgrid" id="tools">{"".join(tool_card(a, root) for a in articles[:60])}</div>'
-            f'<p class="empty" id="noresults" hidden>No tools match your search yet.</p>') if articles else \
-        '<p class="empty">Our first AI tool guides are on the way. Check back soon.</p>'
+            f'<p class="empty" id="noresults" hidden>{T("No tools match your search yet.")}</p>') if articles else \
+        f'<p class="empty">{"أول شروحات الأدوات في الطريق، عُد قريباً." if LANG == "ar" else "Our first AI tool guides are on the way. Check back soon."}</p>'
     script = ("<script>(function(){var q=document.getElementById('q');if(!q)return;"
               "var cards=[].slice.call(document.querySelectorAll('.tcard'));var none=document.getElementById('noresults');"
               "q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();var shown=0;"
@@ -927,7 +1048,7 @@ def render_home(articles):
             if os.path.exists(os.path.join(OUT, "images", f"{articles[0]['slug']}.{ext}")):
                 lead_png = f"images/{articles[0]['slug']}.{ext}"
                 break
-    write("index.html", page(f"{SITE_NAME} - {SITE_TAGLINE}", SITE_TAGLINE, body, root, "",
+    write("index.html", page(f"{site_name()} - {site_tagline()}", site_tagline(), body, root, "",
                              share_meta(lead_png)))
 
 
@@ -937,15 +1058,21 @@ CAT_DESC = {"Tools": "Brand-new AI tools and websites, and exactly how to use th
             "Apps": "New AI apps for your phone and computer, tried and explained."}
 
 
+CAT_DESC_AR = {"Tools": "أدوات ومواقع ذكاء اصطناعي جديدة، وكيف تستخدمها بالضبط.",
+               "Features": "ميزات جديدة في تطبيقات الذكاء الاصطناعي التي تستخدمها، وكيف تفعّلها.",
+               "Guides": "شروحات خطوة بخطوة لتحصل على نتائج حقيقية بالذكاء الاصطناعي.",
+               "Apps": "تطبيقات ذكاء اصطناعي جديدة للجوال والكمبيوتر، مجرّبة ومشروحة."}
+
+
 def render_categories(articles):
     root = "../"
     for c in CATEGORIES:
         items = [a for a in articles if a["category"] == c]
-        grid = "".join(card(a, root) for a in items) or '<p class="empty">No tools in this section yet. New guides arrive twice a day.</p>'
-        body = (f'<header class="page-head b-{c.lower()}"><span class="kicker">Section</span><h1>{c}</h1>'
-                f'<p>{CAT_DESC.get(c, "")}</p></header>{ad_slot("category-top")}<div class="tgrid">{grid}</div>')
+        grid = "".join(card(a, root) for a in items) or f'<p class="empty">{T("No tools in this section yet. New guides arrive twice a day.")}</p>'
+        body = (f'<header class="page-head b-{c.lower()}"><span class="kicker">{T("Section")}</span><h1>{CL(c)}</h1>'
+                f'<p>{(CAT_DESC_AR if LANG == "ar" else CAT_DESC).get(c, "")}</p></header>{ad_slot("category-top")}<div class="tgrid">{grid}</div>')
         write(f"category/{c.lower()}.html",
-              page(f"{c} | {SITE_NAME}", f"The latest {c.lower()} from {SITE_NAME}.", body, root,
+              page(f"{CL(c)} | {site_name()}", (f"أحدث {CL(c)} من {AR_NAME}." if LANG == "ar" else f"The latest {c.lower()} from {SITE_NAME}."), body, root,
                    f"category/{c.lower()}.html", active=c))
 
 
@@ -1009,14 +1136,79 @@ the use of this website.</p>
 }
 
 
+def ar_today():
+    d = dt.date.today()
+    return f"{d.day} {AR_MONTHS[d.month - 1]} {d.year}"
+
+
+STATIC_AR = {
+    "about": ("من نحن", f"""<h1>عن موقع {AR_NAME}</h1>
+<p>يتابع موقع {AR_NAME} أدوات وتطبيقات وميزات الذكاء الاصطناعي الجديدة لحظة إطلاقها، ويشرح لك بالضبط كيف تستخدمها.
+كل مقالة تجيب عن الأسئلة نفسها: <strong>ماذا تفعل الأداة</strong>، و<strong>كيف تستخدمها خطوة بخطوة</strong>،
+و<strong>في ماذا يمكن أن تفيدك</strong>، و<strong>كم تكلّف</strong>.</p>
+<h2>كيف نعمل</h2>
+<p>نتابع صفحات إطلاق المنتجات وإعلانات الشركات والمواقع التقنية المعروفة. تُكتب كل مقالة بمساعدة أدوات الكتابة بالذكاء
+الاصطناعي اعتماداً على المعلومات الرسمية عن الأداة، ثم تُترجم إلى العربية، وتُنشر مع رابط واضح للمصدر الأصلي لتتحقق من
+المعلومات بنفسك. لا ننسخ نصوص أو صور المواقع الأخرى؛ والصور في الموقع لقطات شاشة من مواقع الأدوات نفسها أو رسومات صُنعت للموقع.</p>
+<p>هذه هي النسخة العربية من موقع <a href="../index.html" hreflang="en" lang="en">Practical AI Today</a>.</p>
+<h2>التصحيحات</h2>
+<p>إذا لاحظت خطأً، أخبرنا عبر <a href="contact.html">صفحة التواصل</a> وسنصححه.</p>"""),
+    "contact": ("اتصل بنا", None),
+    "privacy": ("سياسة الخصوصية", f"""<h1>سياسة الخصوصية</h1>
+<p>آخر تحديث: {ar_today()}</p>
+<p>توضح هذه السياسة المعلومات التي يجمعها موقع {AR_NAME} («نحن») عند زيارتك له وكيف تُستخدم.</p>
+<h2>المعلومات التي نجمعها</h2>
+<p>لا نطلب منك إنشاء حساب ولا نجمع معلومات شخصية بشكل مباشر. قد يحتفظ مزوّد الاستضافة بسجلات خادم عادية
+(مثل عنوان IP ونوع المتصفح والصفحات التي زرتها) لأغراض الأمان والتشغيل.</p>
+<h2>ملفات تعريف الارتباط والإعلانات</h2>
+<p>قد نعرض إعلانات من Google AdSense. يستخدم مزودو الخدمات الخارجيون، ومنهم Google، ملفات تعريف الارتباط لعرض
+إعلانات بناءً على زياراتك السابقة لهذا الموقع أو لمواقع أخرى. يتيح استخدام Google لملفات تعريف الارتباط الإعلانية
+لها ولشركائها عرض إعلانات لك بناءً على زياراتك لهذا الموقع و/أو لمواقع أخرى على الإنترنت.</p>
+<p>يمكنك إيقاف الإعلانات المخصّصة من <a href="https://www.google.com/settings/ads" rel="nofollow">إعدادات إعلانات Google</a>،
+أو إيقاف استخدام بعض المزودين الخارجيين لملفات تعريف الارتباط من
+<a href="https://www.aboutads.info/choices/" rel="nofollow">www.aboutads.info</a>.
+ولمزيد من التفاصيل راجع <a href="https://policies.google.com/technologies/ads" rel="nofollow">كيف تستخدم Google المعلومات من المواقع التي تستخدم خدماتها</a>.</p>
+<h2>الإحصاءات</h2>
+<p>قد نستخدم أدوات إحصاء تحترم الخصوصية لمعرفة المقالات المفيدة، وتكون البيانات مجمّعة لا تحدد هوية أحد.</p>
+<h2>الروابط الخارجية</h2>
+<p>تحتوي مقالاتنا على روابط للمصادر الأصلية، ولسنا مسؤولين عن سياسات الخصوصية في المواقع الأخرى.</p>
+<h2>الأطفال</h2>
+<p>هذا الموقع غير موجّه للأطفال دون 13 عاماً، ولا نجمع معلوماتهم عن علم.</p>
+<h2>التغييرات</h2>
+<p>قد نحدّث هذه السياسة من وقت لآخر، ويوضح التاريخ أعلاه آخر نسخة.</p>
+<h2>التواصل</h2>
+<p>يمكن إرسال الأسئلة عن هذه السياسة عبر <a href="contact.html">صفحة التواصل</a>.</p>"""),
+    "terms": ("شروط الاستخدام", f"""<h1>شروط الاستخدام</h1>
+<p>آخر تحديث: {ar_today()}</p>
+<p>باستخدامك موقع {AR_NAME} فإنك توافق على هذه الشروط.</p>
+<h2>للمعلومات فقط</h2>
+<p>المحتوى للمعلومات العامة، ويُكتب ويُترجم بمساعدة أدوات الذكاء الاصطناعي وقد يحتوي على أخطاء. تحقّق دائماً من المصدر
+الأصلي المذكور في كل مقالة قبل الاعتماد على أي تفصيل، ولا تعتبر محتوانا استشارة مهنية أو قانونية أو مالية.</p>
+<h2>منتجات الشركات الأخرى</h2>
+<p>نصف منتجات وخدمات تملكها شركات أخرى، والأسماء والعلامات التجارية ملك لأصحابها. قد يتغير التوفر والأسعار والميزات في أي وقت.</p>
+<h2>حقوق النشر</h2>
+<p>&copy; 2026 خضر حماد. جميع الحقوق محفوظة. المقالات والتصميم والكود في هذا الموقع محمية بحقوق النشر. يمكنك مشاركة روابط
+مقالاتنا، ولا يجوز نسخ أو إعادة نشر أو تعديل أو إعادة استخدام المقالات أو التصميم أو الكود، كلياً أو جزئياً، دون إذن كتابي مسبق.</p>
+<h2>المسؤولية</h2>
+<p>يُقدَّم الموقع «كما هو» دون أي ضمانات، ولسنا مسؤولين عن أي خسارة تنتج عن استخدامه.</p>
+<h2>التغييرات</h2>
+<p>قد نحدّث هذه الشروط في أي وقت، واستمرارك في استخدام الموقع يعني موافقتك على الشروط المحدّثة.</p>"""),
+}
+
+
 def render_static():
-    for slug, (title, body) in STATIC.items():
-        if slug == "contact":
+    for slug, (title, body) in (STATIC_AR if LANG == "ar" else STATIC).items():
+        if slug == "contact" and LANG == "ar":
+            how = (f'<p>راسلنا على <a href="mailto:{E(CONTACT_EMAIL)}">{E(CONTACT_EMAIL)}</a>.</p>'
+                   if CONTACT_EMAIL else '<p>سننشر بريد التواصل هنا قريباً.</p>')
+            body = (f'<h1>اتصل بنا</h1><p>أسئلة أو تصحيحات أو أفكار للتعاون؟ نقرأ كل رسالة.</p>{how}'
+                    f'<p>للتصحيحات، أرسل رابط المقالة وما يجب تعديله.</p>')
+        elif slug == "contact":
             how = (f'<p>Email us at <a href="mailto:{E(CONTACT_EMAIL)}">{E(CONTACT_EMAIL)}</a>.</p>'
                    if CONTACT_EMAIL else '<p>Our contact email will be published here shortly.</p>')
             body = (f'<h1>Contact</h1><p>Questions, corrections or partnership ideas? We read every message.</p>{how}'
                     f'<p>For corrections, please include the article link and what should be changed.</p>')
-        write(f"{slug}.html", page(f"{title} | {SITE_NAME}", f"{title} - {SITE_NAME}",
+        write(f"{slug}.html", page(f"{title} | {site_name()}", f"{title} - {site_name()}",
                                    f'<article class="post static">{body}</article>', "", f"{slug}.html"))
 
 
@@ -1030,6 +1222,12 @@ def render_feeds(articles):
         sm.append(f"<url><loc>{E(base)}/{u}</loc></url>")
     for a in articles:
         sm.append(f"<url><loc>{E(base)}/articles/{a['slug']}.html</loc><lastmod>{a['published'][:10]}</lastmod></url>")
+    if AR_SLUGS:
+        for u in urls:
+            sm.append(f"<url><loc>{E(base)}/ar/{u}</loc></url>")
+        for a in articles:
+            if a["slug"] in AR_SLUGS:
+                sm.append(f"<url><loc>{E(base)}/ar/articles/{a['slug']}.html</loc><lastmod>{a['published'][:10]}</lastmod></url>")
     sm.append("</urlset>")
     write("sitemap.xml", "\n".join(sm))
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
@@ -1049,7 +1247,9 @@ def build():
     articles = load_articles()
     added = add_new_articles(articles)
     photos = add_photos(articles) if os.environ.get("MAKE_PHOTOS") == "1" else 0
+    translated = add_translations(articles)
     articles.sort(key=lambda a: a["published"], reverse=True)
+    AR_SLUGS.update(a["slug"] for a in articles if a.get("ar"))
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -1062,7 +1262,29 @@ def build():
     render_categories(articles)
     render_static()
     render_feeds(articles)
-    log(f"done: {len(articles)} articles ({added} new, {photos} new photos)")
+    build_arabic(articles)
+    log(f"done: {len(articles)} articles ({added} new, {photos} new photos, {translated} translated)")
+
+
+def build_arabic(articles):
+    """Write the Arabic edition into /ar/ with the same templates, right-to-left."""
+    global LANG, OUT
+    ar = [a for a in articles if a.get("ar")]
+    if not ar:
+        return
+    en_out = OUT
+    LANG, OUT = "ar", os.path.join(en_out, "ar")
+    try:
+        os.makedirs(OUT, exist_ok=True)
+        shutil.copy(os.path.join(ROOT, "style.css"), os.path.join(OUT, "style.css"))
+        write("favicon.svg", LOGO_SVG.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1))
+        for a in ar:
+            render_article(a, ar)
+        render_home(ar)
+        render_categories(ar)
+        render_static()
+    finally:
+        LANG, OUT = "en", en_out
 
 
 if __name__ == "__main__":

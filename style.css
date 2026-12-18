@@ -246,3 +246,16 @@ html,body{overflow-x:hidden;max-width:100%}
 .btn{display:inline-block;padding:12px 18px;border-radius:12px;background:#22c55e;color:#04120a;font-weight:800;white-space:nowrap}
 .btn:hover{filter:brightness(1.08)}
 .hero{height:auto;aspect-ratio:1200/630;object-fit:cover;object-position:top}
+
+/* ---- Arabic edition (right to left) ---- */
+.lang{margin-inline-start:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-weight:700;color:var(--text)}
+.lang:hover{border-color:var(--accent)}
+[lang=ar] body,html[lang=ar] body{font-family:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.85}
+[dir=rtl] .hero-x h1{text-transform:none;letter-spacing:0;font-weight:800}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{letter-spacing:0}
+[dir=rtl] .search input{padding:16px 20px 16px 54px}
+[dir=rtl] .search span{right:auto;left:18px}
+[dir=rtl] .content ul,[dir=rtl] .content ol,[dir=rtl] .takeaways ul{padding-right:1.3em;padding-left:0}
+[dir=rtl] .hero+.photo-credit{text-align:left}
+[dir=rtl] .tb-facts b{margin-right:0;margin-left:6px}
+[dir=rtl] .t-icon,[dir=rtl] .t-open,[dir=rtl] .pill,[dir=rtl] .t-price{direction:ltr}
