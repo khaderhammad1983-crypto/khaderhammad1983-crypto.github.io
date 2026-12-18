@@ -4,7 +4,7 @@
   "slug": "new-claude-update-adds-voice-task-triggers-and-live-translation",
   "title": "New Claude update adds voice task triggers and live translation",
   "product": "Claude voice mode and dictation update",
-  "tool_url": "",
+  "tool_url": "https://claude.com/download",
   "app_store_url": "",
   "play_url": "",
   "tagline": "Trigger tasks, dictate, and translate using your voice",
@@ -520,59 +520,6 @@
     "تطبيقات آيفون",
     "تطبيقات أندرويد",
     "البرمجة بالوصف"
-   ]
-  }
- },
- {
-  "id": "abd11cb3bd40f8e3",
-  "slug": "adobe-adds-toggle-to-turn-off-generative-ai-in-creative-cloud",
-  "title": "Adobe Adds Toggle to Turn Off Generative AI in Creative Cloud",
-  "meta": "Learn how Adobe's new setting lets you disable generative AI features in Photoshop and Lightroom for better workflow control and transparency.",
-  "category": "Features",
-  "tags": [
-   "adobe",
-   "photoshop",
-   "lightroom",
-   "generative ai",
-   "creative cloud"
-  ],
-  "takeaways": [
-   "Adobe introduced a new setting to turn off all generative AI features across Creative Cloud.",
-   "The toggle is currently available for the latest desktop and web versions of Photoshop and Lightroom.",
-   "Non-generative AI tools like Select Subject and Masking will continue to work normally when the toggle is off."
-  ],
-  "body": "<p>Adobe is introducing a new setting that lets users turn off all generative AI features in Creative Cloud, starting with Photoshop and Lightroom. Following growing concerns about transparency, labeling issues, and how editorial photographs are flagged, the company is giving creators the ability to block these capabilities entirely if they want more control over their work.</p>\n\n<h2>What's new</h2>\n<p>Adobe has added an \"Enable generative AI features\" toggle within the Generative AI menu in Settings. This update is available now for the latest desktop and web versions of Photoshop, alongside the desktop, Classic, and web versions of Lightroom.</p>\n<p>When you switch this setting off, it disables specific generative tools such as Generative Fill and Generative Expand in Photoshop, as well as Generative Remove in Lightroom. However, turning it off does not affect other AI-powered tools that do not use generative technology, such as Select Subject or Masking.</p>\n<p>Rather than disappearing completely, disabled generative features will appear in a grayed-out state in Photoshop to help users identify which tools use generative AI. In Lightroom, these features will either be grayed out or hidden depending on their location in the software.</p>\n\n<h2>How to use it</h2>\n<ol>\n<li>Open the latest version of Photoshop (desktop or web) or Lightroom (desktop, Classic, or web).</li>\n\n<li>Navigate to your Settings or Preferences menu.</li>\n<li>Locate the Generative AI section.</li>\n<li>Find the <strong>Enable generative AI features</strong> toggle and switch it off to disable tools like Generative Fill, Generative Expand, and Generative Remove.</li>\n<li>Watch for future updates, as Adobe plans to roll out more granular controls—such as turning off specific generative features individually—and bring the setting to Illustrator and InDesign in January, followed by Premiere and After Effects in the spring.</li>\n</ol>\n\n<h2>Who it's for</h2>\n<p>This update is designed for creators, news organizations, media companies, and marketing agencies who need greater transparency and control over their digital assets to meet strict editorial standards and client requirements. The source does not mention any extra costs or subscription prices for accessing this new toggle.</p>\n\n<h2>The bottom line</h2>\n<p>Adobe's new toggle gives creative professionals a practical way to turn off generative AI tools in Photoshop and Lightroom, offering clearer oversight on how images are edited.</p>",
-  "source_title": "Photoshop and Lightroom will let you disable generative AI",
-  "source_url": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
-  "source_name": "The Verge",
-  "published": "2026-12-17T13:48:12+00:00",
-  "product": "Adobe Photoshop Lightroom generative AI toggle",
-  "tool_url": "https://helpx.adobe.com/photoshop/using/generative-ai-features.html",
-  "tagline": "Switch off generative AI in Photoshop and Lightroom",
-  "price": "Included in Creative Cloud",
-  "platforms": [
-   "Windows",
-   "Mac",
-   "Web"
-  ],
-  "ar": {
-   "title": "أدوبي تضيف مفتاحاً لإيقاف الذكاء الاصطناعي التوليدي في Creative Cloud",
-   "meta": "تعرف على كيفية تعطيل ميزات الذكاء الاصطناعي التوليدي في Photoshop و Lightroom لتحكم أفضل.",
-   "tagline": "إيقاف الذكاء الاصطناعي التوليدي في Photoshop و Lightroom",
-   "price": "مشمول في Creative Cloud",
-   "takeaways": [
-    "قدمت أدوبي إعداداً جديداً لإيقاف جميع ميزات الذكاء الاصطناعي التوليدي عبر Creative Cloud.",
-    "المفتاح متاح حالياً لأحدث إصدارات سطح المكتب والويب من Photoshop و Lightroom.",
-    "ستستمر أدوات الذكاء الاصطناعي غير التوليدية في العمل بشكل طبيعي عند إيقاف المفتاح."
-   ],
-   "body": "<p>تُقدم أدوبي إعداداً جديداً يتيح للمستخدمين إيقاف تشغيل جميع ميزات الذكاء الاصطناعي التوليدي في Creative Cloud، بدءاً من Photoshop و Lightroom. وفي أعقاب المخاوف المتزايدة بشأن الشفافية، ومشاكل الوسم، وكيفية الإشارة إلى الصور التحريرية، تمنح الشركة المبدعين القدرة على حظر هذه الإمكانيات بالكامل إذا أرادوا تحكماً أكبر في عملهم.</p>\n\n<h2>ما الجديد</h2>\n<p>أضافت أدوبي مفتاح تبديل \"تمكين ميزات الذكاء الاصطناعي التوليدي\" ضمن قائمة الذكاء الاصطناعي التوليدي في الإعدادات. هذا التحديث متاح الآن لأحدث إصدارات سطح المكتب والويب من Photoshop، إلى جانب إصدارات سطح المكتب و Classic والويب من Lightroom.</p>\n<p>عند إيقاف تشغيل هذا الإعداد، فإنه يعطل أدوات توليدية محددة مثل Generative Fill و Generative Expand في Photoshop، بالإضافة إلى Generative Remove في Lightroom. ومع ذلك، فإن إيقاف تشغيله لا يؤثر على الأدوات الأخرى المدعومة بالذكاء الاصطناعي والتي لا تستخدم التكنولوجيا التوليدية، مثل Select Subject أو Masking.</p>\n<p>بدلاً من الاختفاء تماماً، ستظهر الميزات التوليدية المعطلة باللون الرمادي في Photoshop لمساعدة المستخدمين على تحديد الأدوات التي تستخدم الذكاء الاصطناعي التوليدي. وفي Lightroom، ستظهر هذه الميزات باللون الرمادي أو يتم إخفاؤها اعتماداً على موقعها في البرنامج.</p>\n<h2>كيفية استخدامه</h2>\n<ol>\n<li>افتح أحدث إصدار من Photoshop (سطح المكتب أو الويب) أو Lightroom (سطح المكتب، Classic، أو الويب).</li>\n\n<li>انتقل إلى قائمة الإعدادات أو التفضيلات الخاصة بك.</li>\n<li>حدد موقع قسم الذكاء الاصطناعي التوليدي.</li>\n<li>ابحث عن مفتاح <strong>تمكين ميزات الذكاء الاصطناعي التوليدي</strong> وأيقفه لتعطيل أدوات مثل Generative Fill و Generative Expand و Generative Remove.</li>\n<li>ترقب التحديثات المستقبلية، حيث تخطط أدوبي لطرح عناصر تحكم أكثر دقة - مثل إيقاف تشغيل ميزات توليدية محددة بشكل فردي - وتقديم الإعداد إلى Illustrator و InDesign في يناير، يليه Premiere و After Effects في الربيع.</li>\n</ol>\n\n<h2>لمن مخصص هذا التحديث</h2>\n<p>تم تصميم هذا التحديث للمبدعين والمؤسسات الإخبارية وشركات الوسائط ووكالات التسويق التي تحتاج إلى شفافية وتحكم أكبر في أصولها الرقمية لتلبية المعايير التحريرية الصارمة ومتطلبات العملاء. لا يذكر المصدر أي تكاليف إضافية أو أسعار اشتراك للوصول إلى هذا المفتاح الجديد.</p>\n\n<h2>الخلاصة</h2>\n<p>يمنح مفتاح أدوبي الجديد المتخصصين في المجال الإبداعي طريقة عمليّة لإيقاف أدوات الذكاء الاصطناعي التوليدي في Photoshop و Lightroom، مما يوفر إشرافاً أضح وأفضل على كيفية تعديل الصور.</p>",
-   "product": "إيقاف الذكاء التوليدي في أدوبي",
-   "tags": [
-    "أدوبي",
-    "فوتوشوب",
-    "لايت روم",
-    "الذكاء التوليدي",
-    "كريتف كلاود"
    ]
   }
  },
