@@ -69,6 +69,8 @@ def L(a, field):
     """An article field in the language being written (Arabic falls back to English)."""
     if LANG == "ar" and a.get("ar") and a["ar"].get(field):
         return a["ar"][field]
+    if LANG == "ar" and field == "price":
+        return T(a.get("price") or "Price not stated") if a.get("price") in (None, "", "Price not stated") else a.get("price")
     return a.get(field)
 SITE_TAGLINE = "New AI tools and features, and how to actually use them."
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
