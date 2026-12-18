@@ -323,7 +323,11 @@ currency and date exactly, but translate the words around them (the "price" line
 structure and translate only the text between the tags.
 
 Return JSON only with these keys: "title", "meta_description" (an Arabic summary of 120-160 characters),
-"tagline" (at most 60 characters), "price", "key_takeaways" (list of strings), "article_html".
+"tagline" (at most 60 characters), "price", "key_takeaways" (list of strings), "article_html",
+"product" (the tool's name for the card heading, fully in Arabic letters: write the brand as it sounds in
+Arabic and translate any describing words, e.g. "Claude Desktop App Quick Write" becomes
+"الكتابة السريعة في تطبيق كلود", "Pollo AI" becomes "بولو للذكاء الاصطناعي"; at most 45 characters),
+"tags" (the same tags, translated to short Arabic words).
 
 ARTICLE (JSON):
 {article}
@@ -342,6 +346,7 @@ def add_translations(articles):
             continue
         src = json.dumps({"title": a["title"], "meta_description": a["meta"], "tagline": a.get("tagline", ""),
                           "price": a.get("price", ""), "key_takeaways": a.get("takeaways", []),
+                          "product": a.get("product", ""), "tags": a.get("tags", []),
                           "article_html": a["body"]}, ensure_ascii=False)
         try:
             res = gemini(AR_PROMPT.format(article=src), key)
@@ -353,7 +358,9 @@ def add_translations(articles):
                        "tagline": strip_tags(res.get("tagline") or "")[:80],
                        "price": strip_tags(res.get("price") or "")[:50],
                        "takeaways": [strip_tags(t)[:220] for t in (res.get("key_takeaways") or [])][:5],
-                       "body": body}
+                       "body": body,
+                       "product": strip_tags(res.get("product") or "")[:60],
+                       "tags": [strip_tags(t)[:30] for t in (res.get("tags") or [])][:5]}
             done += 1
             log("translated:", a["slug"])
         except Exception as e:
@@ -698,7 +705,7 @@ def clean_url(u):
 def add_photos(articles):
     """Give each article a real picture of the tool: a screenshot of the tool's official website, taken
     with a headless browser (free, made by us, so no copyright problem). Saved once in photos/."""
-    todo = [a for a in articles if a.get("tool_url") and not os.path.exists(photo_path(a))][:MAX_PHOTOS_PER_RUN]
+    todo = [a for a in articles if shot_targets(a) and not os.path.exists(photo_path(a))][:MAX_PHOTOS_PER_RUN]
     if not todo:
         return 0
     try:
@@ -712,10 +719,12 @@ def add_photos(articles):
         browser = pw.chromium.launch()
         ctx = browser.new_context(viewport={"width": 1280, "height": 720}, device_scale_factor=1,
                                   locale="en-US", user_agent=UA.replace("compatible; ", ""))
-        for a in todo:
+        for a, target in [(a, t) for a in todo for t in shot_targets(a)]:
+            if os.path.exists(photo_path(a)):
+                continue  # an earlier target already worked
             page = ctx.new_page()
             try:
-                page.goto(a["tool_url"], wait_until="domcontentloaded", timeout=45000)
+                page.goto(target, wait_until="domcontentloaded", timeout=45000)
                 page.wait_for_timeout(9000)
                 for label in ("Accept all", "Accept", "I agree", "Allow all", "Got it", "OK"):
                     btn = page.get_by_role("button", name=label, exact=True)
@@ -728,21 +737,38 @@ def add_photos(articles):
                             pass
                 text = (page.inner_text("body", timeout=5000) or "")[:3000].lower()
                 if any(w in text for w in BLOCK_WORDS) or len(text.strip()) < 40:
-                    log("blocked or empty page, no screenshot:", a["tool_url"])
+                    log("blocked or empty page, no screenshot:", target)
                     continue
                 page.screenshot(path=photo_path(a), type="jpeg", quality=85)
                 if not looks_useful(photo_path(a)):
                     os.remove(photo_path(a))
-                    log("screenshot looked empty:", a["tool_url"])
+                    log("screenshot looked empty:", target)
                 else:
                     made += 1
-                    log("screenshot:", a["slug"], "<-", a["tool_url"])
+                    log("screenshot:", a["slug"], "<-", target)
             except Exception as e:
-                log("screenshot failed:", a["tool_url"], e)
+                log("screenshot failed:", target, e)
             finally:
                 page.close()
         browser.close()
     return made
+
+
+NEWS_SITES = ("theverge.com", "techcrunch.com", "producthunt.com", "reuters.com", "bloomberg.com")
+
+
+def shot_targets(a):
+    """Pages to try for the article's picture: the tool's page, its home page, an official source page."""
+    from urllib.parse import urlsplit
+    out = []
+    for u in (a.get("tool_url"), a.get("source_url")):
+        if not u or any(n in u for n in NEWS_SITES):
+            continue
+        p = urlsplit(u)
+        for t in (u, f"{p.scheme}://{p.netloc}/"):
+            if t not in out:
+                out.append(t)
+    return out
 
 
 BLOCK_WORDS = ("access denied", "verify you are human", "security verification", "just a moment",
@@ -836,16 +862,21 @@ def hero_svg(a, with_text=True):
 def title_text(a):
     """Write the category and headline on the drawn card, so every article's picture is different."""
     import textwrap
-    lines = textwrap.wrap(a["title"], 30)[:2]
-    if len(textwrap.wrap(a["title"], 30)) > 2:
+    title, ar = L(a, "title"), LANG == "ar"
+    lines = textwrap.wrap(title, 30)[:2]
+    if len(textwrap.wrap(title, 30)) > 2:
         lines[-1] = lines[-1].rstrip(" ,.:;") + "…"
     y0 = 630 - 150 - 66 * (len(lines) - 1)  # keep clear of the bottom, which small cards crop
-    font = "font-family=\"Inter,Segoe UI,DejaVu Sans,Arial,sans-serif\""
+    font = ("font-family=\"Tajawal,Noto Sans Arabic,Segoe UI,Tahoma,Arial,sans-serif\" direction=\"rtl\" "
+            "text-anchor=\"start\"") if ar else "font-family=\"Inter,Segoe UI,DejaVu Sans,Arial,sans-serif\""
+    x = 1070 if ar else 130
+    label = f'{CL(a["category"])} · الذكاء الاصطناعي العملي' if ar else f'{a["category"].upper()} · PRACTICAL AI TODAY'
+
     out = (f'<rect x="0" y="{y0 - 150}" width="1200" height="{630 - y0 + 150}" fill="#020617" fill-opacity=".35"/>'
-           f'<text x="130" y="{y0 - 75}" {font} font-size="26" font-weight="700" letter-spacing="4" '
-           f'fill="#fff" fill-opacity=".85">{E(a["category"].upper())} · PRACTICAL AI TODAY</text>')
+           f'<text x="{x}" y="{y0 - 75}" {font} font-size="26" font-weight="700" letter-spacing="{0 if ar else 4}" '
+           f'fill="#fff" fill-opacity=".85">{E(label)}</text>')
     for i, line in enumerate(lines):
-        out += (f'<text x="130" y="{y0 + 66 * i}" {font} font-size="56" font-weight="800" '
+        out += (f'<text x="{x}" y="{y0 + 66 * i}" {font} font-size="56" font-weight="800" '
                 f'fill="#fff">{E(line)}</text>')
     return out
 
@@ -988,13 +1019,13 @@ def tool_icon(a, root, size=44):
 def tool_card(a, root):
     """A compact tool card: icon, name, one-line pitch, picture, section, price, links."""
     url = f'{root}articles/{a["slug"]}.html'
-    name = a.get("product") or a["title"]
+    name = L(a, "product") or a["title"]
     pitch = L(a, "tagline") or L(a, "meta")
     site = (f'<a class="t-open" href="{E(a["tool_url"])}" target="_blank" rel="nofollow noopener" '
             f'title="{T("Open website")}" aria-label="{T("Open website")}: {E(name)}">&#8599;</a>') if a.get("tool_url") else ""
-    tags = "".join(f'<span class="pill">#{E(t)}</span>' for t in a.get("tags", [])[:2])
+    tags = "".join(f'<span class="pill">#{E(t)}</span>' for t in (L(a, "tags") or [])[:2])
     search = E(" ".join([name, a["title"], L(a, "title"), pitch, a["category"], CL(a["category"])]
-                        + a.get("tags", [])).lower())
+                        + (a.get("tags") or []) + (L(a, "tags") or [])).lower())
     return (f'<article class="tcard b-{a["category"].lower()}" data-search="{search}">'
             f'<div class="t-head">{tool_icon(a, root)}<div class="t-name"><h3><a href="{url}">{E(name)}</a></h3>'
             f'<p>{E(pitch)}</p></div>{site}</div>'
@@ -1052,7 +1083,7 @@ def share_meta(img_rel, kind="website"):
 
 
 def tool_box(a, root):
-    name = a.get("product") or ""
+    name = L(a, "product") or ""
     if not name:
         return ""
     plats = "".join(f'<span class="pill">{E(PLAT_AR.get(x, x) if LANG == "ar" else x)}</span>'
@@ -1081,7 +1112,7 @@ def render_article(a, articles):
         related += [x for x in articles if x["slug"] != a["slug"] and x not in related][:3 - len(related)]
     png = write_images(a)
     take = "".join(f"<li>{E(t)}</li>" for t in (L(a, "takeaways") or []))
-    tags = "".join(f'<span class="chip">#{E(t)}</span>' for t in a.get("tags", []))
+    tags = "".join(f'<span class="chip">#{E(t)}</span>' for t in (L(a, "tags") or []))
     ld = json.dumps({
         "@context": "https://schema.org", "@type": "NewsArticle", "headline": L(a, "title"), "inLanguage": LANG,
         "description": L(a, "meta"), "datePublished": a["published"], "dateModified": a["published"],
