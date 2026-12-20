@@ -1,5 +1,61 @@
 [
  {
+  "id": "2eef5e54d0f9770d",
+  "slug": "use-chatgpt-live-video-chat-to-analyze-your-world-in-real-time",
+  "title": "Use ChatGPT Live Video Chat to Analyze Your World in Real Time",
+  "product": "ChatGPT Live Video Chat",
+  "tool_url": "",
+  "app_store_url": "",
+  "play_url": "",
+  "tagline": "Show ChatGPT your camera or screen for real-time answers",
+  "price": "Free and paid plans",
+  "platforms": [
+   "Web",
+   "Windows",
+   "Mac",
+   "Linux",
+   "iPhone",
+   "Android"
+  ],
+  "meta": "Discover OpenAI's new live video chat for ChatGPT. Learn how to show your phone camera or screen to get instant answers, translations, and guides.",
+  "category": "Features",
+  "tags": [
+   "chatgpt",
+   "ai video",
+   "voice mode",
+   "openai"
+  ],
+  "takeaways": [
+   "Show ChatGPT your surroundings using your phone camera for real-time answers.",
+   "Share your phone screen directly with ChatGPT to get visual help.",
+   "Access the new GPT-Live-1.2 models across free and paid subscription tiers."
+  ],
+  "body": "<p>OpenAI has introduced a major update to its voice mode capabilities by adding live video chat to ChatGPT. Powered by a new full-duplex model called GPT-Live-1.2, this feature allows you to use your phone camera to show the AI what is happening around you and receive immediate spoken answers based on your visual surroundings. Whether you are trying to understand a complex physical object or read foreign text, this update bridges the gap between spoken conversation and visual reality.</p>\n<h2>What it does</h2>\n<p>The new GPT-Live-1.2 models feature improved intelligence, better audio perception, and an enhanced ability to follow instructions. Key capabilities include:</p>\n<ul>\n  <li><strong>Live Camera Analysis:</strong> Point your phone camera at your environment to ask questions about what the AI sees.</li>\n  <li><strong>Screen Sharing:</strong> Share your phone screen with ChatGPT to receive answers or guidance regarding what is displayed on your display.</li>\n  <li><strong>Multilingual Voice Support:</strong> OpenAI is launching 15 new voices covering English regional accents (U.K., India, Australia, Ireland), Egyptian Arabic, Mandarin, Spanish (Spain), and Turkish.</li>\n</ul>\n<h2>How to use it</h2>\n<ol>\n  <li>Open ChatGPT on a supported device where you have access to voice mode.</li>\n  <li>Initiate voice mode within the application.</li>\n  <li>Activate the video or screen-sharing option using your phone to show ChatGPT your surroundings or what is on your screen.</li>\n  <li>Speak your question naturally to receive a verbal response based on the visual context provided.</li>\n</ol>\n<h2>3 ways to use it</h2>\n<ol>\n  <li><strong>For Travelers and Foodies:</strong> Point your phone camera at a foreign menu to instantly understand dishes and ingredients while traveling abroad.</li>\n  <li><strong>For DIY and Repairs:</strong> Show ChatGPT an unfamiliar spare part inside a home appliance to figure out its specific function.</li>\n  <li><strong>For Home Projects:</strong> Get step-by-step assembly guidance while looking at flat-pack furniture pieces through your camera.</li>\n</ol>\n<h2>Price and availability</h2>\n<p>The feature is rolled out across different models depending on your account tier. The primary <code>GPT-Live-1.2</code> model serves as the default for voice mode with video and screen sharing for ChatGPT Plus, Pro, Business, and Enterprise users. Meanwhile, the <code>GPT-Live-1.2-Quip</code> variant serves as the default voice mode model for Free and Go users. The underlying model is also accessible to developers via an API.</p>\n<h2>Good to know</h2>\n<p>This update puts ChatGPT into direct competition with similar real-time voice and action assistants like Google’s Gemini Live. When using camera and screen-sharing features, always be mindful of your personal privacy and the sensitive information that might accidentally appear in your camera's field of view or on your shared device screen.</p>",
+  "source_title": "OpenAI adds live video chat to ChatGPT",
+  "source_url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+  "source_name": "TechCrunch",
+  "published": "2026-12-20T20:37:02+00:00",
+  "ar": {
+   "title": "استخدم دردشة الفيديو المباشرة في ChatGPT لتحليل عالمك في الوقت الفعلي",
+   "meta": "اكتشف دردشة الفيديو المباشرة الجديدة من OpenAI لـ ChatGPT. تعلم كيف تعرض كاميرا هاتفك أو شاشتك للحصول على إجابات فورية.",
+   "tagline": "اعرض كاميرتك أو شاشتك على ChatGPT للحصول على إجابات فورية",
+   "price": "خطط مجانية ومدفوعة",
+   "takeaways": [
+    "اعرض محيطك باستخدام كاميرا هاتفك لـ ChatGPT للحصول على إجابات في الوقت الفعلي.",
+    "شارك شاشة هاتفك مباشرة مع ChatGPT للحصول على مساعدة مرئية.",
+    "الوصول إلى نماذج GPT-Live-1.2 الجديدة عبر مستويات الاشتراكات المجانية والمدفوعة."
+   ],
+   "body": "<p>أقدمت شركة OpenAI على تقديم تحديث رئيسي لقدرات وضع الصوت عبر إضافة دردشة الفيديو المباشرة إلى ChatGPT. وبدعم من نموذج ثنائي الاتجاه جديد يُدعى GPT-Live-1.2، تتيح لك هذه الميزة استخدام كاميرا هاتفك لتوضيح ما يدور حولك للذكاء الاصطناعي وتلقي إجابات منطوقة فورية بناءً على محيطك المرئي. وسواء كنت تحاول فهم جسم مادي معقد أو قراءة نص أجنبي، فإن هذا التحديث يردم الهوة بين المحادثة المنطوقة والواقع المرئي.</p>\n<h2>ما الذي يفعله</h2>\n<p>تتميز نماذج GPT-Live-1.2 الجديدة بذكاء محسّن، وإدراك أفضل للصوت، وقدرة معززة على اتباع التعليمات. وتتضمن القدرات الرئيسية ما يلي:</p>\n<ul>\n  <li><strong>تحليل الكاميرا المباشر:</strong> وجه كاميرا هاتفك نحو بيئتك لتطرح أسئلة حول ما يراه الذكاء الاصطناعي.</li>\n  <li><strong>مشاركة الشاشة:</strong> شارك شاشة هاتفك مع ChatGPT لتلقي إجابات أو إرشادات تتعلق بما يتم عرضه على شاشتك.</li>\n  <li><strong>دعم الصوت متعدد اللغات:</strong> تطلق OpenAI 15 صوتاً جديداً تغطي اللهجات الإنجليزية الإقليمية (المملكة المتحدة، الهند، أستراليا، إيرلندا)، والعربية المصرية، والماندرين، والإسبانية (إسبانيا)، والتركية.</li>\n</ul>\n<h2>كيفية استخدامه</h2>\n<ol>\n  <li>افتح ChatGPT على جهاز مدعوم لديك فيه إمكانية الوصول إلى وضع الصوت.</li>\n  <li>ابدأ وضع الصوت داخل التطبيق.</li>\n  <li>قم بتنشيط خيار الفيديو أو مشاركة الشاشة باستخدام هاتفك لتُظهر لـ ChatGPT محيطك أو ما يوجد على شاشتك.</li>\n  <li>انطق سؤالك بشكل طبيعي لتلقي رد شفهي بناءً على السياق المرئي المقدم.</li>\n</ol>\n<h2>3 طرق لاستخدامه</h2>\n<ol>\n  <li><strong>للمسافرين وعشاق الطعام:</strong> وجه كاميرا هاتفك نحو قائمة طعام أجنبية لفهم الأطباق والمكونات فوراً أثناء السفر إلى الخارج.</li>\n  <li><strong>لأعمال الإصلاح والأعمال اليدوية:</strong> اعرض على ChatGPT قطعة غيار غير مألوفة داخل جهاز منزلي لمعرفة وظيفتها المحددة.</li>\n  <li><strong>لمشاريع المنزل:</strong> احصل على إرشادات تجميع خطوة بخطوة أثناء النظر إلى قطع الأثاث المسطحة عبر كاميرتك.</li>\n</ol>\n<h2>السعر والتوافر</h2>\n<p>يتم طرح الميزة عبر نماذج مختلفة اعتماداً على فئة حسابك. يعمل نموذج <code>GPT-Live-1.2</code> الأساسي كنموذج افتراضي لوضع الصوت مع الفيديو ومشاركة الشاشة لمستخدمي ChatGPT Plus وPro وBusiness وEnterprise. وفي الوقت نفسه، يعمل متغير <code>GPT-Live-1.2-Quip</code> كنموذج وضع الصوت الافتراضي لمستخدمي الحسابات المجانية وحسابات Go. كما يمكن للمطورين الوصول إلى النموذج الأساسي عبر واجهة برمجة التطبيقات API.</p>\n<h2>مفيد أن تعرف</h2>\n<p>يضع هذا التحديث ChatGPT في منافسة مباشرة مع مساعدين مشابهين للصوت والإجراءات في الوقت الفعلي مثل مساعد Google Gemini Live. وعند استخدام ميزات الكاميرا ومشاركة الشاشة، انتبه دائماً لخصوصيتك الشخصية والمعلومات الحساسة التي قد تظهر عن طريق الخطأ في مجال رؤية كاميرتك أو على شاشة جهازك المُشارَكة.</p>",
+   "product": "دردشة الفيديو المباشرة في ChatGPT",
+   "tags": [
+    "تشات جي بي تي",
+    "فيديو بالذكاء الاصطناعي",
+    "وضع الصوت",
+    "أوبن إيه آي"
+   ]
+  }
+ },
+ {
   "id": "73dd2a7b8870ab58",
   "slug": "turn-customer-research-into-campaigns-with-chatgpt-marketing-plugin",
   "title": "Turn Customer Research Into Campaigns With ChatGPT Marketing Plugin",
