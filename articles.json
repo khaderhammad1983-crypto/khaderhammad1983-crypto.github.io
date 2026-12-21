@@ -1,5 +1,108 @@
 [
  {
+  "id": "8f47520dc9a151f9",
+  "slug": "proton-translate-a-private-ai-translation-tool",
+  "title": "Proton Translate: A Private AI Translation Tool",
+  "product": "Proton Translate",
+  "tool_url": "",
+  "app_store_url": "",
+  "play_url": "",
+  "tagline": "Translate text, images and documents privately",
+  "price": "Free + paid plans",
+  "platforms": [
+   "Web"
+  ],
+  "meta": "Discover Proton Translate, a new privacy-focused AI translation service for text, images, and documents across 75 languages without data logging.",
+  "category": "Tools",
+  "tags": [
+   "translation",
+   "privacy",
+   "ai tools",
+   "documents"
+  ],
+  "takeaways": [
+   "Translates text, images, and documents across 75 languages.",
+   "Does not save user data or use content to train AI models.",
+   "Offers free tier, registered tier, and paid plan limits."
+  ],
+  "body": "<p>Translating sensitive documents or private messages online often means giving up a bit of digital privacy. To solve this, Swiss privacy company Proton has launched a new online translation service called Proton Translate. Powered by the company's Lumo AI model, the tool allows everyday users, creators, and business owners to translate text, images, and various documents across 75 languages without worrying about their data being stored or used to train artificial intelligence models.</p>\n\n<h2>What it does</h2>\n<p>Proton Translate lets you translate across 75 languages with several customizable options:</p>\n<ul>\n  <li><strong>Content types:</strong> Translates regular text, images, and documents such as PDFs, Word documents, PowerPoint presentations, TXT, and Markdown files.</li>\n  <li><strong>Translation modes:</strong> Choose between a quicker translation mode and a slower, more accurate \"Careful\" mode.</li>\n  <li><strong>Styles:</strong> Pick specific translation styles like literal, informal, or neutral.</li>\n  <li><strong>Privacy protection:</strong> Encrypts text in your browser before sending it to the server, keeps no server-side logs, and deletes temporary document memory without saving to storage drives.</li>\n</ul>\n\n<h2>How to use it</h2>\n<ol>\n  <li>Go to the Proton Translate service on the web.</li>\n  <li>Type your text, upload your image, or select a document file to translate.</li>\n  <li>Choose your target language, preferred translation mode (quick or Careful), and your desired style (such as neutral or informal).</li>\n  <li>Click to run the translation and receive your securely translated content back in your browser.</li>\n</ol>\n\n<h2>3 ways to use it</h2>\n<ul>\n  <li><strong>Small business owners:</strong> Translate sensitive business contracts, financial records, or client files securely without uploading confidential corporate information to conventional translation platforms.</li>\n  <li><strong>Creators and freelancers:</strong> Translate international client pitches, project documents, or incoming foreign language files while keeping proprietary work completely private.</li>\n  <li><strong>Everyday users:</strong> Translate personal documents like medical records or private messages across 75 languages with the reassurance that the contents will not be stored or logged.</li>\n</ul>\n\n<h2>Price and availability</h2>\n<p>Proton Translate is available on the web with a free tier allowing up to 2,000 characters at a time without an account. Registered users can translate up to 5,000 characters at a time, while users on any paid Proton plan can translate up to 10,000 characters at a time. The company also offers a Proton Translate API for developers, and has noted it will consider building dedicated mobile apps if there is enough interest.</p>\n\n<h2>Good to know</h2>\n<p>The tool uses browser-level encryption for your text and files before they are sent over the internet. Proton states it does not keep server-side logs of your requests and does not store user data to train AI models. Well-known alternatives for online translation include Google Translate, though Proton Translate positions itself distinctly around privacy and non-retention of user data.</p>",
+  "source_title": "Proton takes on Google Translate with a privacy-focused translation service",
+  "source_url": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
+  "source_name": "TechCrunch",
+  "published": "2026-12-21T23:41:00+00:00",
+  "ar": {
+   "title": "بروتون ترانسليت: أداة ترجمة ذكية ومحمية بالخصوصية",
+   "meta": "اكتشف Proton Translate، خدمة ترجمة ذكية جديدة تركز على الخصوصية للنصوص والصور والمستندات عبر 75 لغة دون الاحتفاظ بالسجلات.",
+   "tagline": "ترجم النصوص والصور والمستندات بسرية تامة",
+   "price": "مجاني + خطط مدفوعة",
+   "takeaways": [
+    "يترجم النصوص والصور والمستندات عبر 75 لغة.",
+    "لا يحفظ بيانات المستخدمين أو يستخدم المحتوى لتدريب نماذج الذكاء الاصطناعي.",
+    "يوفر حدوداً للطبقة المجانية والمسجلة والخطط المدفوعة."
+   ],
+   "body": "<p>غالباً ما تعني ترجمة المستندات الحساسة أو الرسائل الخاصة عبر الإنترنت التنازل عن جزء من الخصوصية الرقمية. ولحل هذه المشكلة، أطلقت شركة الخصوصية السويسرية Proton خدمة ترجمة جديدة عبر الإنترنت تسمى Proton Translate. وبدعم من نموذج Lumo AI الخاص بالشركة، تتيح هذه الأداة للمستخدمين العاديين، وصناع المحتوى، وأصحاب الأعمال ترجمة النصوص والصور ومختلف المستندات عبر 75 لغة دون القلق بشأن تخزين بياناتهم أو استخدامها لتدريب نماذج الذكاء الاصطناعي.</p>\n\n<h2>ما الذي تفعله الأداة</h2>\n<p>تتيح لك أداة Proton Translate الترجمة عبر 75 لغة مع العديد من الخيارات القابلة للتخصيص:</p>\n<ul>\n  <li><strong>أنواع المحتوى:</strong> ترجمة النصوص العادية، والصور، والمستندات مثل ملفات PDF، وملفات Word، وعروض PowerPoint التقديمية، وملفات TXT وMarkdown.</li>\n  <li><strong>أوضاع الترجمة:</strong> اختر بين وضع الترجمة الأسرع أو وضع \"الحذر\" (Careful) الأبطأ والأكثر دقة.</li>\n  <li><strong>الأنماط:</strong> اختر أنماط ترجمة محددة مثل الحرفية، أو غير الرسمية، أو المحايدة.</li>\n  <li><strong>حماية الخصوصية:</strong> تقوم بتشفير النص في متصفحك قبل إرساله إلى الخادم، ولا تحتفظ بأي سجلات على الخادم، وتحذف ذاكرة المستندات المؤقتة دون حفظها على محركات التخزين.</li>\n</ul>\n\n<h2>كيفية استخدامها</h2>\n<ol>\n  <li>انتقل إلى خدمة Proton Translate على الويب.</li>\n  <li>اكتب نصك، أو ارفع صورتك، أو اختر ملف مستند لترجمته.</li>\n  <li>اختر لغتك المستهدفة، ووضع الترجمة المفضل (سريع أو حذر)، والنمط المطلوب (مثل محايد أو غير رسمي).</li>\n  <li>انقر لتنفيذ الترجمة وتلقي المحتوى المترجم بشكل آمن في متصفحك.</li>\n</ol>\n\n<h2>3 طرق لاستخدامها</h2>\n<ul>\n  <li><strong>أصحاب الشركات الصغيرة:</strong> ترجمة العقود التجارية الحساسة، أو السجلات المالية، أو ملفات العملاء بأمان دون رفع معلومات الشركة السرية إلى منصات الترجمة التقليدية.</li>\n  <li><strong>صناع المحتوى والمستقلون:</strong> ترجمة عروض العملاء الدوليين، أو مستندات المشاريع، أو ملفات اللغات الأجنبية الواردة مع الحفاظ على سرية العمل الخاص تماماً.</li>\n  <li><strong>المستخدمون العاديون:</strong> ترجمة المستندات الشخصية مثل السجلات الطبية أو الرسائل الخاصة عبر 75 لغة مع الاطمئنان إلى أن المحتويات لن يتم تخزينها أو تسجيلها.</li>\n</ul>\n\n<h2>السعر والتوافر</h2>\n<p>تتوفر أداة Proton Translate على الويب مع طبقة مجانية تسمح بما يصل إلى 2,000 حرف في المرة الواحدة دون الحاجة إلى حساب. ويمكن للمستخدمين المسجلين ترجمة ما يصل إلى 5,000 حرف في المرة الواحدة، بينما يمكن للمستخدمين المشتركين في أي خطة مدفوعة من Proton ترجمة ما يصل إلى 10,000 حرف في المرة الواحدة. كما توفر الشركة واجهة برمجة تطبيقات Proton Translate للمطورين، وأشارت إلى أنها ستنظر في بناء تطبيقات محمولة مخصصة إذا كان هناك اهتمام كافٍ.</p>\n\n<h2>أمر جيد لمعرفته</h2>\n<p>تستخدم الأداة تشفيراً على مستوى المتصفح للنصوص والملفات الخاصة بك قبل إرسالها عبر الإنترنت. وتصرح شركة Proton بأنها لا تحتفظ بسجلات لطلباتك على الخادم ولا تخزن بيانات المستخدمين لتدريب نماذج الذكاء الاصطناعي. ومن البدائل المعروفة للترجمة عبر الإنترنت خدمة Google Translate، على الرغم من أن Proton Translate تُميز نفسها بوضوح حول موضوع الخصوصية وعدم الاحتفاظ ببيانات المستخدمين.</p>",
+   "product": "بروتون ترانسليت",
+   "tags": [
+    "الترجمة",
+    "الخصوصية",
+    "أدوات الذكاء الاصطناعي",
+    "المستندات"
+   ]
+  }
+ },
+ {
+  "id": "9d5c7c324c85b93f",
+  "slug": "how-to-browse-amazon-products-using-the-instinct-ai-agent",
+  "title": "How to Browse Amazon Products Using the Instinct AI Agent",
+  "product": "Instinct Amazon Shopping Integration",
+  "tool_url": "",
+  "app_store_url": "",
+  "play_url": "",
+  "tagline": "Browse Amazon products using the Instinct AI agent",
+  "price": "Price not stated",
+  "platforms": [
+   "iOS",
+   "Android"
+  ],
+  "meta": "Learn how the Instinct AI agent lets you browse Amazon's catalog for personalized shopping recommendations and hand off checkout to Alexa.",
+  "category": "Features",
+  "tags": [
+   "ai agent",
+   "amazon",
+   "shopping",
+   "instinct"
+  ],
+  "takeaways": [
+   "Instinct users can now browse Amazon's massive product catalog directly through the AI assistant.",
+   "The assistant provides personalized product recommendations based on your needs and preferences.",
+   "To complete a purchase or find related items, users must switch over to Alexa for Shopping."
+  ],
+  "body": "<p>Shopping with artificial intelligence is taking a new step forward as AI agent developer Instinct teams up with Amazon. If you use the Instinct AI assistant, you can now browse Amazon's online inventory directly through your chat interface. This integration allows the AI to provide shopping assistance and personalized recommendations by matching your preferences with Amazon's massive catalog of products, though completing a purchase requires a quick transition to Amazon's own ecosystem.</p>\n<h2>What it does</h2>\n<p>The Instinct and Amazon integration brings agentic commerce features to everyday users. Its main capabilities include:</p>\n<ul>\n  <li><strong>Catalog browsing:</strong> Instinct can search through Amazon's hundreds of millions of products to find specific items or let you explore different product categories.</li>\n  <li><strong>Personalized recommendations:</strong> The AI assistant combines its understanding of your goals, tasks, and preferences with Amazon's inventory to suggest relevant items.</li>\n  <li><strong>Amazon ad display:</strong> Sellers who pay to promote their products on Amazon can have those advertisements appear within the Instinct shopping experience.</li>\n  <li><strong>Handoff to Alexa:</strong> When it is time to check out, find related products, or finalize a transaction, Instinct provides a link to continue the conversation with Alexa for Shopping.</li>\n</ul>\n<h2>How to use it</h2>\n<ol>\n  <li>Open the Instinct AI agent on your mobile device using iMessage or RCS.</li>\n  <li>Type out your shopping goals, tasks, or the specific product category you want to explore.</li>\n  <li>Review the personalized product recommendations and shopping assistance provided by Instinct.</li>\n  <li>Click the provided link when you are ready to proceed, which shifts your conversation over to Alexa for Shopping on the Amazon website or app to check out.</li>\n</ol>\n<h2>3 ways to use it</h2>\n<ol>\n  <li><strong>Finding gifts:</strong> A creator looking for specific tech gadgets or unique props can ask Instinct to browse Amazon's catalog and surface relevant ideas based on a creative project's theme.</li>\n  <li><strong>Exploring everyday goods:</strong> A small business owner needing office supplies can ask the AI assistant to search for specific product categories and quickly find items matching their requirements.</li>\n  <li><strong>Quick product discovery:</strong> A busy shopper can use chat messages to quickly locate everyday items and low prices before handing the final transaction over to Alexa.</li>\n</ol>\n<h2>Price and availability</h2>\n<p>The feature is initially open to Instinct users located in the U.S. It is accessible via iMessage and RCS on iOS and Android devices. Specific pricing terms for the underlying tools are not stated in the source.</p>\n<h2>Good to know</h2>\n<p>The experience is powered by Amazon's Shopping Model Context Protocol (MCP), meaning you do not need to log in or link your Amazon account to browse through Instinct. However, users should note that Instinct acts primarily as a lead-generation tool here; you cannot complete transactions directly inside Instinct and must switch to Alexa for Shopping to buy items.</p>",
+  "source_title": "AI agent Instinct now lets you browse Amazon, but you’ll need to use Alexa to check out",
+  "source_url": "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/",
+  "source_name": "TechCrunch",
+  "published": "2026-12-21T23:41:00+00:00",
+  "ar": {
+   "title": "كيفية تصفح منتجات أمازون باستخدام وكيل الذكاء الاصطناعي Instinct",
+   "meta": "تعرف على كيفية تصفح منتجات أمازون للحصول على توصيات تسوق شخصية وإتمام الشراء عبر Alexa باستخدام وكيل الذكاء الاصطناعي Instinct.",
+   "tagline": "تصفح منتجات أمازون باستخدام وكيل الذكاء الاصطناعي Instinct",
+   "price": "السعر غير مذكور",
+   "takeaways": [
+    "يمكن لمستخدمي Instinct الآن تصفح كتالوج منتجات أمازون الضخم مباشرة من خلال مساعد الذكاء الاصطناعي.",
+    "يوفر المساعد توصيات منتجات مخصصة بناءً على احتياجاتك وتفضيلاتك.",
+    "لإتمام الشراء أو العثور على عناصر ذات صلة، يجب على المستخدمين الانتقال إلى Alexa للتسوق."
+   ],
+   "body": "<p>خطوة جديدة تخطوها عملية التسوق باستخدام الذكاء الاصطناعي مع تعاون مطور وكيل الذكاء الاصطناعي Instinct مع أمازون. إذا كنت تستخدم مساعد الذكاء الاصطناعي Instinct، يمكنك الآن تصفح مخزون أمازون عبر الإنترنت مباشرة من خلال واجهة الدردشة الخاصة بك. يتيح هذا التكامل للذكاء الاصطناعي تقديم المساعدة في التسوق وتوصيات مخصصة من خلال مطابقة تفضيلاتك مع كتالوج منتجات أمازون الضخم، على الرغم من أن إتمام عملية الشراء يتطلب انتقالاً سريعاً إلى نظام أمازون البيئي الخاص.</p>\n<h2>ما الذي يفعله</h2>\n<p>يجلب التكامل بين Instinct وأمازون ميزات التجارة القائمة على الوكلاء للمستخدمين اليوميين. وتشمل قدراته الرئيسية ما يلي:</p>\n<ul>\n  <li><strong>تصفح الكتالوج:</strong> يمكن لـ Instinct البحث في مئات الملايين من منتجات أمازون للعثور على عناصر محددة أو السماح لك باستكشاف فئات منتجات مختلفة.</li>\n  <li><strong>توصيات مخصصة:</strong> يجمع مساعد الذكاء الاصطناعي بين فهمه لأهدافك ومهماتك وتفضيلاتك وبين مخزون أمازون لاقتراح عناصر ذات صلة.</li>\n  <li><strong>عرض إعلانات أمازون:</strong> يمكن للبائعين الذين يدفعون لترويج منتجاتهم على أمازون جعل تلك الإعلانات تظهر داخل تجربة التسوق في Instinct.</li>\n  <li><strong>الانتقال إلى Alexa:</strong> عندما يحين وقت الدفع أو العثور على منتجات ذات صلة أو إنهاء المعاملة، يوفر Instinct رابطاً لمتابعة المحادثة مع Alexa للتسوق.</li>\n</ul>\n<h2>كيفية استخدامه</h2>\n<ol>\n  <li>افتح وكيل الذكاء الاصطناعي Instinct على جهازك المحمول باستخدام iMessage أو RCS.</li>\n  <li>اكتب أهداف التسوق الخاصة بك، أو المهام، أو فئة المنتجات المحددة التي تريد استكشافها.</li>\n  <li>راجع توصيات المنتجات المخصصة ومساعدة التسوق التي يقدمها Instinct.</li>\n  <li>انقر فوق الرابط المقدم عندما تكون مستعداً للمتابعة، مما ينقل محادثتك إلى Alexa للتسوق على موقع أو تطبيق أمازون لإتمام الدفع.</li>\n</ol>\n<h2>3 طرق لاستخدامه</h2>\n<ol>\n  <li><strong>العثور على الهدايا:</strong> يمكن لمنشئ محتوى يبحث عن أدوات تقنية محددة أو دعائم فريدة أن يطلب من Instinct تصفح كتالوج أمازون وإبراز الأفكار ذات الصلة بناءً على موضوع المشروع الإبداعي.</li>\n  <li><strong>استكشاف السلع اليومية:</strong> يمكن لصاحب عمل صغير يحتاج إلى لوازم مكتبية أن يطلب من مساعد الذكاء الاصطناعي البحث عن فئات منتجات محددة والعثور بسرعة على العناصر التي تلبي متطلباته.</li>\n  <li><strong>اكتشاف المنتجات السريع:</strong> يمكن للمتسوّق المشغول استخدام رسائل الدردشة لتحديد موقع العناصر اليومية والأسعار المنخفضة بسرعة قبل تسليم المعاملة النهائية إلى Alexa.</li>\n</ol>\n<h2>السعر والتوافر</h2>\n<p>الميزة متاحة في البداية لمستخدمي Instinct الموجودين في الولايات المتحدة. ويمكن الوصول إليها عبر iMessage و RCS على أجهزة iOS و Android. لم يتم ذكر شروط تسعير محددة للأساسيات في المصدر.</p>\n<h2>جيد معرفته</h2>\n<p>التجربة مدعومة ببروتوكول سياق نموذج التسوق (MCP) من أمازون، مما يعني أنك لست بحاجة إلى تسجيل الدخول أو ربط حساب أمازون الخاص بك للتصفح عبر Instinct. ومع ذلك، يجب على المستخدمين ملاحظة أن Instinct يعمل بشكل أساسي كأداة لتوليد العملاء المحتملين هنا؛ فلا يمكنك إتمام المعاملات مباشرة داخل Instinct ويجب عليك التبديل إلى Alexa للتسوق لشراء العناصر.</p>",
+   "product": "تكامل التسوق من أمازون في Instinct",
+   "tags": [
+    "وكيل ذكاء اصطناعي",
+    "أمازون",
+    "تسوق",
+    "Instinct"
+   ]
+  }
+ },
+ {
   "id": "2eef5e54d0f9770d",
   "slug": "use-chatgpt-live-video-chat-to-analyze-your-world-in-real-time",
   "title": "Use ChatGPT Live Video Chat to Analyze Your World in Real Time",
