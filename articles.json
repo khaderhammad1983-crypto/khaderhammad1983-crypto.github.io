@@ -1,5 +1,38 @@
 [
  {
+  "id": "8100670d07e30f71",
+  "slug": "devin-on-mobile-manage-and-merge-code-from-your-phone",
+  "title": "Devin on Mobile: Manage and Merge Code From Your Phone",
+  "product": "Cognition Devin mobile app",
+  "tool_url": "",
+  "app_store_url": "",
+  "play_url": "",
+  "tagline": "Delegate coding tasks and merge PRs from your phone",
+  "price": "Free download + paid plans from $25.99/m",
+  "platforms": [
+   "iPhone",
+   "Android"
+  ],
+  "meta": "Cognition has launched its Devin AI coding agent for iPhone, iPad, and Android. Start coding sessions, review pull requests, and talk hands-free on the go.",
+  "category": "Apps",
+  "tags": [
+   "devin",
+   "coding",
+   "ai agents",
+   "mobile apps"
+  ],
+  "takeaways": [
+   "Devin runs cloud-based coding sessions from iPhone, iPad, and Android devices.",
+   "Developers can review changes, approve pull requests, and merge code on the go.",
+   "Hands-free voice sessions let you talk directly to the AI agent while away from your desk."
+  ],
+  "body": "<p>Writing and overseeing software usually ties developers to their desks and multi-monitor setups. When urgent fixes or pull request approvals are waiting, stepping away from a computer can stall an entire team. Cognition is tackling this bottleneck by bringing Devin, its autonomous AI coding agent, directly to mobile devices. With the new mobile release, developers can assign development work, check code changes, and approve updates directly from a phone or tablet.</p><h2>What it does</h2><p>The Devin mobile application turns the AI software agent into a portable, on-call collaborator. Instead of requiring a local development setup, Devin executes all of its tasks in the cloud. This means you do not need to keep the app open or maintain an active connection on your device; the agent continues working in the background after you initiate a task.</p><p>Key capabilities provided in the mobile version include:</p><ul><li><strong>Cloud task execution:</strong> You can launch tasks and exit the application while Devin works in the cloud.</li><li><strong>Push notifications:</strong> The app sends mobile alerts whenever the assistant requires user feedback, clarification, or approval.</li><li><strong>\"Needs\" review dashboard:</strong> A dedicated section in the app displays items that require your decision, with the relevant pull requests attached.</li><li><strong>Pull request management:</strong> Devin can analyze incoming pull requests, evaluate proposed code modifications, and complete the final code merge.</li><li><strong>Live voice sessions:</strong> A hands-free mode lets you speak directly with the AI assistant to discuss tasks or provide directions while in transit.</li></ul><h2>How to use it</h2><p>You can get started with Devin on your mobile device through the following steps supported by the release:</p><ol><li><strong>Download the app:</strong> Install the official application from the Apple App Store (for iPhone or iPad) or Google Play (for Android).</li><li><strong>Choose your plan:</strong> The app is free to download, but using the service requires an active subscription, available via in-app purchase for Devin Pro or Devin Max.</li><li><strong>Start a coding session:</strong> Open the app and initiate a new coding task. You can enter your task details or initiate a live voice session to explain what you want built hands-free.</li><li><strong>Let the agent work in the cloud:</strong> Once the task starts, you can safely close the app. Devin's bots work in the background without draining your active screen time.</li><li><strong>Respond to alerts:</strong> When Devin needs your input or completes an assignment, you will receive a push notification on your device.</li><li><strong>Review and merge:</strong> Navigate to the app's \"Needs\" section to view decisions requiring your attention, inspect the attached pull request and change analysis, and trigger the final merge.</li></ol><h2>3 ways to use it</h2><ul><li><strong>For solo developers handling on-call fixes:</strong> If an urgent bug arises while you are away from your desk, start a task from your phone and let Devin resolve the issue and submit a pull request without waiting until you get home.</li><li><strong>For small business tech leads reviewing updates:</strong> Instead of holding up work queues, inspect Devin's code analyses, check the attached pull requests in the \"Needs\" area, and merge approved changes during routine downtime.</li><li><strong>For creators communicating on the move:</strong> Use the live voice feature during a morning walk or daily commute to verbally direct the assistant on upcoming software features without needing to type on a mobile keyboard.</li></ul><h2>Price and availability</h2><p>The Devin app is officially available to download for free on the Apple App Store for iPhone and iPad, having graduated from its waitlisted beta that began on September 28. It is also available on Google Play for Android devices, with Cognition noting that Devin's own bots built the company's Android release.</p><p>Accessing the agent requires a paid plan. In-app purchases are offered at $25.99 per month for Devin Pro and $259.99 per month for Devin Max. Mobile in-app purchase pricing is slightly higher than purchasing directly through Cognition, though direct purchase prices are not stated.</p><h2>Good to know</h2><p>Because Apple previously restricted apps that function as runtime platforms, Devin avoids violating App Store policies by executing all computational and coding environments strictly on cloud servers rather than locally on your mobile hardware. This architectural choice ensures that leaving the app or losing cellular reception does not disrupt the AI agent's ongoing work.</p><p>Users should keep in mind that mobile code reviews naturally offer less visual screen space than a desktop IDE, making the AI's pull request analysis and structured \"Needs\" tab crucial for making quick, informed decisions. For teams relying on human-supervised automated engineering, Devin serves as an autonomous agent alternative to standard in-editor copilots.</p>",
+  "source_title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+  "source_url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+  "source_name": "TechCrunch",
+  "published": "2026-12-22T22:12:35+00:00"
+ },
+ {
   "id": "03f0f5320e88ecd8",
   "slug": "anthropic-claude-sonnet-and-opus-5-6-add-3d-modeling",
   "title": "Anthropic Claude Sonnet and Opus 5.6 Add 3D Modeling",
