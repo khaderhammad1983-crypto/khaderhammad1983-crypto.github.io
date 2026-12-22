@@ -1,5 +1,36 @@
 [
  {
+  "id": "03f0f5320e88ecd8",
+  "slug": "anthropic-claude-sonnet-and-opus-5-6-add-3d-modeling",
+  "title": "Anthropic Claude Sonnet and Opus 5.6 Add 3D Modeling",
+  "product": "Anthropic Claude Sonnet and Opus version 5.6",
+  "tool_url": "",
+  "app_store_url": "",
+  "play_url": "",
+  "tagline": "Build and export 3D models with AI",
+  "price": "Price not stated",
+  "platforms": [],
+  "meta": "Discover Anthropic's Claude Sonnet and Opus version 5.6 updates. Learn how the new 3D Build artifact lets you generate, edit, and export 3D models.",
+  "category": "Features",
+  "tags": [
+   "claude",
+   "anthropic",
+   "3d modeling",
+   "ai models",
+   "productivity"
+  ],
+  "takeaways": [
+   "Anthropic updated its Sonnet and Opus models to version 5.6.",
+   "The new 3D Build artifact generates 3D models that can be edited, shared, or exported to CAD programs.",
+   "Both models feature enhanced business skills like coding and legal work, alongside improved safety safeguards."
+  ],
+  "body": "<p>Anthropic has officially updated its Claude Sonnet and Opus models to version 5.6, bringing significantly higher benchmark scores for business tasks like coding and legal work, alongside enhanced safeguards for sensitive research. For everyday creators, designers, and small business owners, the standout addition is a brand-new feature called the “3D Build” artifact, which lets the AI generate editable, exportable 3D models.</p>\n\n<h2>What it does</h2>\n<p>The updated Sonnet and Opus 5.6 models introduce a formal framework for handling complex design requests through a new capability known as a 3D Build artifact. Similar to how Claude generates spreadsheets or slide decks, this feature allows the AI to create a 3D model of an object based on your description. Once generated, the model can be edited, shared, or exported directly into a stand-alone CAD program. The system is designed to handle detailed structural ideas, such as designing household objects for 3D printing, planning construction projects, or creating complex mechanical parts like gear systems.</p>\n\n<h2>How to use it</h2>\n<p>While the source material outlines the capabilities of the new 5.6 models, it does not provide explicit, step-by-step instructions on the exact buttons to click within the Claude interface to generate a 3D Build. To use the new versions, users generally access Claude through its standard platform and submit prompts requesting a 3D model—such as asking it to design a printable household object—and then utilize the resulting 3D Build artifact to view, edit, or export the design.</p>\n\n<h2>3 ways to use it</h2>\n<ul>\n  <li><strong>For a small business owner:</strong> Rapidly prototype household objects or physical products for 3D printing and construction planning without needing complex initial drafting software.</li>\n  <li><strong>For a creator or maker:</strong> Design custom mechanical objects, such as a physical toy with working gears, and export the file for home 3D printing.</li>\n  <li><strong>For a developer or designer:</strong> Generate complex real-time architectural environments or structural layouts by cross-referencing multiple data sources through advanced prompting.</li>\n</ul>\n\n<h2>Price and availability</h2>\n<p>According to the source, pricing for both the Sonnet and Opus models will remain the same. Specific platform availability, exact cost tiers, and regional rollouts are not stated in the source text.</p>\n\n<h2>Good to know</h2>\n<p>Version 5.6 comes with enhanced safeguards specifically put in place for sensitive tasks related to cybersecurity, biology, cryptography research, and LLM pretraining. Additionally, while the 3D Build feature aims to streamline physical design tasks, its ability to integrate with standalone CAD software may offer an alternative to traditional SaaS products offered by companies like Autodesk.</p>",
+  "source_title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+  "source_url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+  "source_name": "TechCrunch",
+  "published": "2026-12-22T12:50:25+00:00"
+ },
+ {
   "id": "8f47520dc9a151f9",
   "slug": "proton-translate-a-private-ai-translation-tool",
   "title": "Proton Translate: A Private AI Translation Tool",
