@@ -1,5 +1,57 @@
 [
  {
+  "id": "6c0ddd2485f43fe8",
+  "slug": "meet-the-violet-phone-a-99-ai-vibe-codable-phone",
+  "title": "Meet the Violet Phone: A $99 AI Vibe-Codable Phone",
+  "product": "Immortal Protocols Violet Phone",
+  "tool_url": "",
+  "app_store_url": "",
+  "play_url": "",
+  "tagline": "A $99 phone with an AI vibe-codable OS",
+  "price": "$99",
+  "platforms": [
+   "Mac",
+   "Web"
+  ],
+  "meta": "Discover the $99 Violet Phone by Immortal Protocols. Build your own apps using its vibe-codable VioletOS and try the web simulator for free.",
+  "category": "Tools",
+  "tags": [
+   "ai phone",
+   "vibe coding",
+   "violetos",
+   "mobile tools"
+  ],
+  "takeaways": [
+   "The Violet Phone ships with the open-source, vibe-codable VioletOS instead of Android or iOS.",
+   "It comes with only six pre-installed apps, requiring users to build third-party clients for services like YouTube or Spotify.",
+   "A free online simulator is available on the official website to test the experience before purchasing."
+  ],
+  "body": "<p>If you are looking to tinker with mobile software using artificial intelligence, a new device called the Violet Phone offers a unique approach. Created by Immortal Protocols, this $99 hardware alternative lets you vibe-code your own custom applications and modify its operating system rather than relying on traditional platforms like iOS, Android, or standard app stores.</p><h2>What it does</h2><p>The Violet Phone runs on VioletOS, an open-source operating system built on the seL4 microkernel. Because the device only arrives with six pre-installed applications—Home, Ladybird Browser, Bitchat, Violet Agent, Locomo Music, and Settings—users must build compatible third-party clients to access popular platforms like YouTube, WhatsApp, and Spotify, or create entirely new alternatives from scratch using AI coding capabilities.</p><p>Underneath the custom software, the hardware is a familiar Motorola Moto G Play (2024) format. It includes a 6.5-inch 90Hz display, a 50-megapixel rear camera, an 8-megapixel front-facing camera, a 3.5mm headphone jack, a Qualcomm Snapdragon 680 processor, 4GB of RAM, 64GB of storage, and a 5,000mAh battery with 4G LTE support.</p><h2>How to use it</h2><ol><li>Visit the official Immortal Protocols website to order the physical device or try the free browser-based simulator.</li><li>If you purchase the phone, note that you will also need a Mac computer running the free Violet companion app to build your own custom software and apps.</li><li>Connect your device and use the companion app and built-in agent features to vibe-code your custom software tools and third-party app alternatives.</li><li>Keep in mind the hardware currently works only on T-Mobile for data-only usage, with no support for regular calls, texts, or 911 services.</li></ol><h2>3 ways to use it</h2><ul><li><strong>For creators and developers:</strong> Experiment with vibe-coding custom software and exploring the capabilities of an open-source mobile microkernel environment.</li><li><strong>For minimalist tech enthusiasts:</strong> Strip away traditional mainstream operating system bloatware and build a bespoke, highly customized mobile interface from the ground up.</li><li><strong>For curious learners:</strong> Use the free website simulator to test out the vibe-coding operating system interface before deciding whether to purchase the physical handset.</li></ul><h2>Price and availability</h2><p>The Violet Phone is priced at $99. Limited deliveries of the physical phone are available through the Immortal Protocols website. For those hesitant to purchase the hardware, a free browser-based version of the Violet Phone can be tested directly on their website.</p><h2>Good to know</h2><p>The Violet Phone has notable limitations. It features 4G LTE support exclusively through T-Mobile for data connections, meaning there is currently no support for standard phone calls, text messages, or emergency 911 calls. Furthermore, building your own native apps requires a Mac computer running the free Violet companion app. Well-known alternatives in the experimental AI hardware space include AI pins, though the Violet Phone uses a more traditional smartphone form factor.</p>",
+  "source_title": "This $99 phone has a vibe-codable OS",
+  "source_url": "https://www.theverge.com/gadgets/1061905/violet-phone-vibe-code-ai-apps-os",
+  "source_name": "The Verge",
+  "published": "2026-12-23T12:33:55+00:00",
+  "ar": {
+   "title": "تعرف على Violet Phone: هاتف ذكي بسعر 99 دولاراً مخصص للبرمجة بالمشاعر عبر الذكاء الاصطناعي",
+   "meta": "اكتشف هاتف Violet Phone بسعر 99 دولاراً من Immortal Protocols. ابنِ تطبيقاتك باستخدام نظام VioletOS وجرب المحاكي مجاناً.",
+   "tagline": "هاتف بسعر 99 دولاراً مع نظام تشغيل مدعوم بالذكاء الاصطناعي",
+   "price": "$99",
+   "takeaways": [
+    "يأتي هاتف Violet Phone مزوداً بنظام VioletOS مفتوح المصدر والقابل للبرمجة بالمشاعر بدلاً من أندرويد أو آي أو إس.",
+    "يحتوي على ستة تطبيقات مثبتة مسبقاً فقط، مما يتطلب من المستخدمين بناء عملاء لجهات خارجية لخدمات مثل يوتيوب أو سبوتيفاي.",
+    "يتوفر محاكي مجاني عبر الإنترنت على الموقع الرسمي لتجربة النظام قبل الشراء."
+   ],
+   "body": "<p>إذا كنت تبحث عن العبث ببرمجيات الهواتف المحمولة باستخدام الذكاء الاصطناعي، فإن جهازاً جديداً يُسمى Violet Phone يقدم نهجاً فريداً. تم إنشاؤه بواسطة Immortal Protocols، ويسمح لك هذا البديل المادي بسعر 99 دولاراً ببرمجة تطبيقاتك المخصصة وتعديل نظام تشغيله بدلاً من الاعتماد على المنصات التقليدية مثل آي أو إس، أو أندرويد، أو متاجر التطبيقات القياسية.</p><h2>ما يفعله</h2><p>يعمل هاتف Violet Phone على نظام VioletOS، وهو نظام تشغيل مفتوح المصدر مبني على نواة seL4 المصغرة. ون نظراً لأن الجهاز يصل بستة تطبيقات مثبتة مسبقاً فقط هي Home و Ladybird Browser و Bitchat و Violet Agent و Locomo Music و Settings، يجب على المستخدمين بناء عملاء متوافقين من جهات خارجية للوصول إلى منصات شهيرة مثل يوتيوب، وواتساب، وسبوتيفاي، أو إنشاء بدائل جديدة كلياً من الصفر باستخدام قدرات البرمجة بالذكاء الاصطناعي.</p><p>تحت البرمجيات المخصصة، يأتي العتاد بتصميم Motorola Moto G Play (2024) المألوف. وهو يتضمن شاشة مقاس 6.5 بوصة بمعدل تحديث 90 هرتز، وكاميرا خلفية بدقة 50 ميجابكسل، وكاميرا أمامية بدقة 8 ميجابكسل، ومقبس سماعة رأس مقاس 3.5 ملم، ومعالج Qualcomm Snapdragon 680، وذاكرة وصول عشوائي (RAM) سعة 4 جيجابايت، وساحة تخزين سعة 64 جيجابايت، وبطارية بسعة 5000 ميللي أمبير في الساعة مع دعم شبكات 4G LTE.</p><h2>كيفية استخدامه</h2><ol><li>قم بزيارة موقع Immortal Protocols الرسمي لطلب الجهاز الفعلي أو تجربة محاكي المتصفح المجاني.</li><li>إذا قمت بشراء الهاتف، لاحظ أنك ستحتاج أيضاً إلى جهاز Mac يعمل بتطبيق Violet المرافق المجاني لبناء برمجياتك وتطبيقاتك المخصصة.</li><li>قم بتوصيل جهازك واستخدم التطبيق المرافق وميزات الوكيل المضمنة لبرمجة أدوات برمجياتك المخصصة وبدائل التطبيقات التابعة لجهات خارجية.</li><li>ضع في اعتبارك أن العتاد يعمل حالياً فقط على شبكة T-Mobile لاستخدام البيانات فقط، مع عدم وجود دعم للمكالمات العادية، أو الرسائل النصية، أو خدمات الطوارئ 911.</li></ol><h2>3 طرق لاستخدامه</h2><ul><li><strong>للمبدعين والمطورين:</strong> قم بتجربة برمجة البرمجيات المخصصة واستكشاف إمكانيات بيئة النواة المصغرة للهواتف المحمولة مفتوحة المصدر.</li><li><strong>لعشاق التكنولوجيا البسيطة:</strong> تخلص من برمجيات نظام التشغيل التقليدية السائدة وقم بإنشاء واجهة هاتف محمول مخصصة للغاية من الصفر.</li><li><strong>للمتعلمين الفضوليين:</strong> استخدم محاكي الموقع المجاني لاختبار واجهة نظام تشغيل البرمجة بالمشاعر قبل اتخاذ قرار بشأن شراء الهاتف الفعلي.</li></ul><h2>السعر والتوافر</h2><p>يبلغ سعر هاتف Violet Phone تسعير 99 دولاراً. تتوفر عمليات تسليم محدودة للهاتف الفعلي من خلال موقع Immortal Protocols. لأولئك المترددين في شراء العتاد، يمكن اختبار نسخة مجانية تعتمد على المتصفح من هاتف Violet Phone مباشرة على موقعهم.</p><h2>جيد أن تعرف</h2><p>يحتوي هاتف Violet Phone على قيود ملحوظة. فهو يضم دعم 4G LTE حصرياً من خلال T-Mobile لاتصالات البيانات، مما يعني أنه لا يوجد حالياً أي دعم للمكالمات الهاتفية العادية، أو الرسائل النصية، أو مكالمات الطوارئ 911. علاوة على ذلك، يتطلب بناء تطبيقاتك الأصلية الخاصة جهاز Mac يعمل بتطبيق Violet المرافق المجاني. تشمل البدائل المعروفة في مجال عتاد الذكاء الاصطناعي التجريبي دبابيس الذكاء الاصطناعي، على الرغم من أن هاتف Violet Phone يستخدم شكل هاتف ذكي أكثر تقليدية.</p>",
+   "product": "هاتف فيورلت من إيممورتال بروتوكولز",
+   "tags": [
+    "هاتف ذكي",
+    "البرمجة بالمشاعر",
+    "فيورلت أو إس",
+    "أدوات محمولة"
+   ]
+  }
+ },
+ {
   "id": "8100670d07e30f71",
   "slug": "devin-on-mobile-manage-and-merge-code-from-your-phone",
   "title": "Devin on Mobile: Manage and Merge Code From Your Phone",
@@ -61,7 +113,27 @@
   "source_title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
   "source_url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
   "source_name": "TechCrunch",
-  "published": "2026-12-22T12:50:25+00:00"
+  "published": "2026-12-22T12:50:25+00:00",
+  "ar": {
+   "title": "نماذج Claude Sonnet و Opus 5.6 من Anthropic تضيف النمذجة ثلاثية الأبعاد",
+   "meta": "اكتشف تحديثات Claude Sonnet و Opus الإصدار 5.6. وتعرف على ميزة 3D Build لتوليد النماذج ثلاثية الأبعاد.",
+   "tagline": "أنشئ وصدر نماذج ثلاثية الأبعاد بالذكاء الاصطناعي",
+   "price": "السعر غير مذكور",
+   "takeaways": [
+    "قامت Anthropic بتحديث نماذج Sonnet و Opus إلى الإصدار 5.6.",
+    "تُنشئ ميزة 3D Build الجديدة نماذج ثلاثية الأبعاد قابلة للتعديل والمشاركة أو التصدير لبرامج CAD.",
+    "تتميز النماذج بمهارات أعمال محسنة مثل البرمجة والأعمال القانونية، إلى جانب إجراءات أمان أفضل."
+   ],
+   "body": "<p>قامت شركة Anthropic بتحديث نماذج Claude Sonnet و Opus رسمياً إلى الإصدار 5.6، مما جلب درجات تقييم أعلى بكثير لمهام الأعمال مثل البرمجة والأعمال القانونية، إلى جانب تدابير أمان محسنة للأبحاث الحساسة. وبالنسبة للمبدعين اليوميين والمصممين وأصحاب الشركات الصغيرة، فإن الإضافة الأبرز هي ميزة جديدة تماماً تُسمى “3D Build”، والتي تتيح للذكاء الاصطناعي توليد نماذج ثلاثية الأبعاد قابلة للتعديل والتصدير.</p>\n\n<h2>ماذا تقدم هذه الميزة؟</h2>\n<p>تقدم نماذج Sonnet و Opus 5.6 المُحدثة إطار عمل رسميًا للتعامل مع طلبات التصميم المعقدة من خلال قدرة جديدة تُعرف باسم نموذج 3D Build. على غرار طريقة توليد Claude لجداول البيانات أو العروض التقديمية، تتيح هذه الميزة للذكاء الاصطناعي إنشاء نموذج ثلاثي الأبعاد لجسم بناءً على وصفك. وبمجرد توليده، يمكن تعديل النموذج أو مشاركته أو تصديره مباشرة إلى برنامج CAD مستقل. وقد صُمم النظام للتعامل مع الأفكار الهياكلية المفصلة، مثل تصميم الأدوات المنزلية للطباعة ثلاثية الأبعاد، أو التخطيط لمشاريع البناء، أو إنشاء أجزاء ميكانيكية معقدة مثل أنظمة التروس.</p>\n\n<h2>كيفية استخدامها</h2>\n<p>على الرغم من أن المادة المصدر توضح قدرات النماذج الجديدة 5.6، إلا أنها لا تقدم إرشادات صريحة خطوة بخطوة حول الأزرار الدقيقة التي يجب النقر عليها داخل واجهة Claude لتوليد بناء ثلاثي الأبعاد. وللاستخدام الإصدارات الجديدة، يتيح للمستخدمين عموماً الوصول إلى Claude عبر منصته القياسية وإرسال مطالبات تطلب نموذجاً ثلاثي الأبعاد - مثل مطالبه بتصميم أداة منزلية قابلة للطباعة - ثم الاستفادة من أداة 3D Build الناتجة لعرض التصميم أو تعديله أو تصديره.</p>\n\n<h2>3 طرق لاستخدامها</h2>\n<ul>\n  <li><strong>لأصحاب الشركات الصغيرة:</strong> عمل نماذج أولية سريعة للأدوات المنزلية أو المنتجات المادية للطباعة ثلاثية الأبعاد وتخطيط البناء دون الحاجة إلى برامج صياغة أولية معقدة.</li>\n  <li><strong>للمبدعين أو صناع المحتوى:</strong> تصميم أجزاء ميكانيكية مخصصة، مثل لعبة مادية ذات تروس عاملة، وتصدير الملف للطباعة ثلاثية الأبعاد بالمنزل.</li>\n  <li><strong>للمطورين أو المصممين:</strong> توليد بيئات معمارية معقدة في الوقت الفعلي أو تخطيطات هيكلية عبر ربط مصادر بيانات متعددة من خلال المطالبات المتقدمة.</li>\n  <li><strong>للشركات ومحترفي الأمن:</strong> استخدام قدرات النماذج المحسنة في البرمجة والأبحاث المتخصصة مع الاستفادة من إجراءات الأمان الجديدة.</li>\n</ul>\n\n<h2>السعر والتوافر</h2>\n<p>وفقاً للمصدر، ستظل أسعار كل من نماذج Sonnet و Opus كما هي. ولم يُذكر توفر المنصة المحدد، أو مستويات التكلفة الدقيقة، أو الإطلاقات الإقليمية في نص المصدر.</p>\n\n<h2>جيد معرفته</h2>\n<p>يأتي الإصدار 5.6 مع ضمانات أمان محسنة تم وضعها خصيصاً للمهام الحساسة المتعلقة بالأمن السيبراني وعلم الأحياء وأبحاث التشفير والتدريب المسبق لنماذج اللغة الكبيرة (LLM). بالإضافة إلى ذلك، وفي حين تهدف ميزة 3D Build إلى تبسيط مهام التصميم المادي، فإن قدرتها على التكامل مع برامج CAD المستقلة قد توفر بديلاً لمنتجات SaaS التقليدية التي تقدمها شركات مثل Autodesk.</p>",
+   "product": "إصدار Anthropic Claude Sonnet و Opus 5.6",
+   "tags": [
+    "كلود",
+    "أنثروبيك",
+    "النمذجة ثلاثية الأبعاد",
+    "نماذج الذكاء الاصطناعي",
+    "الإنتاجية"
+   ]
+  }
  },
  {
   "id": "8f47520dc9a151f9",
