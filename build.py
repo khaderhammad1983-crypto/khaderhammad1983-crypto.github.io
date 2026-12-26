@@ -1109,6 +1109,7 @@ def pick_video(a, lang):
         except Exception as e:
             log("youtube search failed:", q, e)
             return None  # try again next run
+        stats = {"results": len(results), "lang": 0, "age/length": 0, "name": 0, "embed": 0}
         for v in results[:15]:
             if v["id"] in seen:
                 continue
@@ -1116,15 +1117,22 @@ def pick_video(a, lang):
             title = v["title"]
             arabic = len(AR_RE.findall(title)) >= 4
             if (lang == "ar") != arabic:
+                stats["lang"] += 1
                 continue
             age, secs = _age_days(v["age"]), _seconds(v["length"])
             if age is None or age > 90 or not (45 <= secs <= 40 * 60):
+                stats["age/length"] += 1
+                if stats["age/length"] <= 2:
+                    log("  skip age/length:", repr(v["age"]), repr(v["length"]), v["title"][:60])
                 continue
             if not _name_ok(title, a, lang):
+                stats["name"] += 1
                 continue
             if not embeddable(v["id"]):
+                stats["embed"] += 1
                 continue
             return {"id": v["id"], "title": title[:140], "channel": v["channel"][:80]}
+        log("  video search", lang, repr(q), stats)
     return {}
 
 

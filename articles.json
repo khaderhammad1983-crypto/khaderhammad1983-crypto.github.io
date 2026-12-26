@@ -453,12 +453,10 @@
   ],
   "video_en_tries": 1,
   "video_en_last": "2026-12-26",
-  "video_ar_tries": 1,
+  "video_ar_tries": 5,
   "video_ar_last": "2026-12-26",
   "video_ar": {
-   "id": "mY0QXUXm-BQ",
-   "title": "شرح تخصص Amazon في لعبة PoE 2 – الغريزة الافتراسية (Predatory Instinct)، الاختراق (Penetrate)، وا...",
-   "channel": "Recoil Mojo"
+   "id": ""
   }
  },
  {
@@ -588,12 +586,10 @@
   ],
   "video_en_tries": 1,
   "video_en_last": "2026-12-26",
-  "video_ar_tries": 1,
+  "video_ar_tries": 5,
   "video_ar_last": "2026-12-26",
   "video_ar": {
-   "id": "ak8j2DKKCW0",
-   "title": "حوّلت ChatGPT لاستوديو صناعة إعلانات كامل بإضافة واحدة | Higgsfield Marketing",
-   "channel": "حمو سوفت - Ai With Masry"
+   "id": ""
   }
  },
  {
@@ -660,12 +656,10 @@
   ],
   "video_en_tries": 1,
   "video_en_last": "2026-12-26",
-  "video_ar_tries": 1,
+  "video_ar_tries": 5,
   "video_ar_last": "2026-12-26",
   "video_ar": {
-   "id": "Oiri49Wtl9E",
-   "title": "Claude Code Voice: التحدث أم الإملاء الصوتي؟ شرح كلا الوضعين",
-   "channel": "Easy Access Tech"
+   "id": ""
   }
  },
  {
