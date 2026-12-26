@@ -1054,6 +1054,9 @@ def youtube_search(query, lang):
 def _age_days(text):
     """'3 days ago' / 'منذ 3 أيام' -> days (None when unknown)."""
     t = (text or "").lower()
+    short = re.search(r"(\d+)\s*(mo|min|h|d|w|y)\b", t)  # YouTube's short English form: '8d ago', '5mo ago'
+    if short:
+        return int(short.group(1)) * {"mo": 30, "min": 0, "h": 0, "d": 1, "w": 7, "y": 365}[short.group(2)]
     n = re.search(r"\d+", t)
     n = int(n.group()) if n else 1
     for words, days in ((("minute", "hour", "دقيق", "ساع"), 0), (("day", "يوم", "أيام", "ايام"), 1),
