@@ -56,7 +56,16 @@
   "video_terms": [
    "rabbit",
    "os3"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26",
+  "video_ar": {
+   "id": "erZ-M5NM4A8",
+   "title": "نقدم لكم نظام rabbit OS3",
+   "channel": "rabbit"
+  }
  },
  {
   "id": "ff1d0d2ea57e6394",
@@ -115,7 +124,11 @@
   "video_terms": [
    "things",
    "mcp"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26"
  },
  {
   "id": "6c0ddd2485f43fe8",
@@ -173,7 +186,11 @@
   "video_terms": [
    "violet",
    "phone"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26"
  },
  {
   "id": "8100670d07e30f71",
@@ -230,7 +247,11 @@
   "photo2_tried": true,
   "video_terms": [
    "devin"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26"
  },
  {
   "id": "03f0f5320e88ecd8",
@@ -290,7 +311,16 @@
   "video_terms": [
    "claude",
    "5.6"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26",
+  "video_ar": {
+   "id": "AHS5Mw-JKYs",
+   "title": "كلود Opus 5.6 | Claude Opus 5.6 شرح كامل و6 نصائح من دليل أنثروبيك",
+   "channel": "Memory Bridge"
+  }
  },
  {
   "id": "8f47520dc9a151f9",
@@ -350,7 +380,16 @@
   "video_terms": [
    "proton",
    "translate"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26",
+  "video_ar": {
+   "id": "FFPjz2LPXyE",
+   "title": "مترجم مجاني مش بيحفظ كلامك — بروتون ترانسليت",
+   "channel": "تبسيط"
+  }
  },
  {
   "id": "9d5c7c324c85b93f",
@@ -411,7 +450,16 @@
   "video_terms": [
    "instinct",
    "amazon"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26",
+  "video_ar": {
+   "id": "mY0QXUXm-BQ",
+   "title": "شرح تخصص Amazon في لعبة PoE 2 – الغريزة الافتراسية (Predatory Instinct)، الاختراق (Penetrate)، وا...",
+   "channel": "Recoil Mojo"
+  }
  },
  {
   "id": "2eef5e54d0f9770d",
@@ -476,7 +524,11 @@
   "video_terms": [
    "chatgpt",
    "video"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26"
  },
  {
   "id": "73dd2a7b8870ab58",
@@ -533,7 +585,16 @@
   "video_terms": [
    "chatgpt",
    "marketing"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26",
+  "video_ar": {
+   "id": "ak8j2DKKCW0",
+   "title": "حوّلت ChatGPT لاستوديو صناعة إعلانات كامل بإضافة واحدة | Higgsfield Marketing",
+   "channel": "حمو سوفت - Ai With Masry"
+  }
  },
  {
   "id": "c2548b031d4fa200",
@@ -596,7 +657,16 @@
   "video_terms": [
    "claude",
    "voice"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26",
+  "video_ar": {
+   "id": "Oiri49Wtl9E",
+   "title": "Claude Code Voice: التحدث أم الإملاء الصوتي؟ شرح كلا الوضعين",
+   "channel": "Easy Access Tech"
+  }
  },
  {
   "id": "0637a82b66cddc53",
@@ -651,7 +721,16 @@
   "photo2_tried": true,
   "video_terms": [
    "arena"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26",
+  "video_ar": {
+   "id": "QJzafohlSBo",
+   "title": "Arena AI بالمجان: قارن موديلات الذكاء الاصطناعي وبنِي بيهم صفحة كاملة",
+   "channel": "I am My BOSS"
+  }
  },
  {
   "id": "5d241088130ff4cb",
@@ -704,7 +783,11 @@
   "photo2_tried": true,
   "video_terms": [
    "context7"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26"
  },
  {
   "id": "68b223ca4c39b4c8",
@@ -767,7 +850,16 @@
   "photo2_tried": true,
   "video_terms": [
    "embeddinggemma"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26",
+  "video_ar": {
+   "id": "aRIFzzr_Mi0",
+   "title": "EmbeddingGemma 2: كيف تعمل التضمينات متعددة الوسائط أصلياً",
+   "channel": "Google for Developers"
+  }
  },
  {
   "id": "c047f4a1b048bebe",
@@ -822,7 +914,16 @@
   "photo2_tried": true,
   "video_terms": [
    "kidzi"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26",
+  "video_ar": {
+   "id": "gKMlk6rXeiY",
+   "title": "صنع كرتون بالذكاء الاصطناعي: استوديو كامل عبر Kidzi",
+   "channel": "حسن الحلبي Hasan Alhalabi"
+  }
  },
  {
   "id": "b86d5bc32b72fe8e",
@@ -877,7 +978,16 @@
   "photo2_tried": true,
   "video_terms": [
    "pollo"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26",
+  "video_ar": {
+   "id": "KwZxL0VLCN8",
+   "title": "اصنع فيلمك الأول بالذكاء الاصطناعي: من فكرة في رأسك إلى فيلم متكامل | كورس Pollo AI",
+   "channel": "Infology"
+  }
  },
  {
   "id": "27911b15c5a96478",
