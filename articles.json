@@ -57,8 +57,6 @@
    "rabbit",
    "os3"
   ],
-  "video_en_tries": 1,
-  "video_en_last": "2026-12-26",
   "video_ar_tries": 1,
   "video_ar_last": "2026-12-26",
   "video_ar": {
@@ -124,11 +122,7 @@
   "video_terms": [
    "things",
    "mcp"
-  ],
-  "video_en_tries": 1,
-  "video_en_last": "2026-12-26",
-  "video_ar_tries": 1,
-  "video_ar_last": "2026-12-26"
+  ]
  },
  {
   "id": "6c0ddd2485f43fe8",
@@ -186,11 +180,7 @@
   "video_terms": [
    "violet",
    "phone"
-  ],
-  "video_en_tries": 1,
-  "video_en_last": "2026-12-26",
-  "video_ar_tries": 1,
-  "video_ar_last": "2026-12-26"
+  ]
  },
  {
   "id": "8100670d07e30f71",
@@ -247,11 +237,7 @@
   "photo2_tried": true,
   "video_terms": [
    "devin"
-  ],
-  "video_en_tries": 1,
-  "video_en_last": "2026-12-26",
-  "video_ar_tries": 1,
-  "video_ar_last": "2026-12-26"
+  ]
  },
  {
   "id": "03f0f5320e88ecd8",
@@ -312,8 +298,6 @@
    "claude",
    "5.6"
   ],
-  "video_en_tries": 1,
-  "video_en_last": "2026-12-26",
   "video_ar_tries": 1,
   "video_ar_last": "2026-12-26",
   "video_ar": {
@@ -381,8 +365,6 @@
    "proton",
    "translate"
   ],
-  "video_en_tries": 1,
-  "video_en_last": "2026-12-26",
   "video_ar_tries": 1,
   "video_ar_last": "2026-12-26",
   "video_ar": {
@@ -451,8 +433,6 @@
    "instinct",
    "amazon"
   ],
-  "video_en_tries": 1,
-  "video_en_last": "2026-12-26",
   "video_ar_tries": 5,
   "video_ar_last": "2026-12-26",
   "video_ar": {
@@ -522,11 +502,7 @@
   "video_terms": [
    "chatgpt",
    "video"
-  ],
-  "video_en_tries": 1,
-  "video_en_last": "2026-12-26",
-  "video_ar_tries": 1,
-  "video_ar_last": "2026-12-26"
+  ]
  },
  {
   "id": "73dd2a7b8870ab58",
@@ -584,8 +560,6 @@
    "chatgpt",
    "marketing"
   ],
-  "video_en_tries": 1,
-  "video_en_last": "2026-12-26",
   "video_ar_tries": 5,
   "video_ar_last": "2026-12-26",
   "video_ar": {
@@ -654,8 +628,6 @@
    "claude",
    "voice"
   ],
-  "video_en_tries": 1,
-  "video_en_last": "2026-12-26",
   "video_ar_tries": 5,
   "video_ar_last": "2026-12-26",
   "video_ar": {
@@ -716,8 +688,6 @@
   "video_terms": [
    "arena"
   ],
-  "video_en_tries": 1,
-  "video_en_last": "2026-12-26",
   "video_ar_tries": 1,
   "video_ar_last": "2026-12-26",
   "video_ar": {
@@ -777,11 +747,7 @@
   "photo2_tried": true,
   "video_terms": [
    "context7"
-  ],
-  "video_en_tries": 1,
-  "video_en_last": "2026-12-26",
-  "video_ar_tries": 1,
-  "video_ar_last": "2026-12-26"
+  ]
  },
  {
   "id": "68b223ca4c39b4c8",
@@ -845,8 +811,6 @@
   "video_terms": [
    "embeddinggemma"
   ],
-  "video_en_tries": 1,
-  "video_en_last": "2026-12-26",
   "video_ar_tries": 1,
   "video_ar_last": "2026-12-26",
   "video_ar": {
@@ -909,8 +873,6 @@
   "video_terms": [
    "kidzi"
   ],
-  "video_en_tries": 1,
-  "video_en_last": "2026-12-26",
   "video_ar_tries": 1,
   "video_ar_last": "2026-12-26",
   "video_ar": {
@@ -973,8 +935,6 @@
   "video_terms": [
    "pollo"
   ],
-  "video_en_tries": 1,
-  "video_en_last": "2026-12-26",
   "video_ar_tries": 1,
   "video_ar_last": "2026-12-26",
   "video_ar": {
