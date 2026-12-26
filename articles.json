@@ -63,6 +63,13 @@
    "id": "erZ-M5NM4A8",
    "title": "نقدم لكم نظام rabbit OS3",
    "channel": "rabbit"
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "erZ-M5NM4A8",
+   "title": "introducing rabbit OS3",
+   "channel": "rabbit"
   }
  },
  {
@@ -124,7 +131,14 @@
    "mcp"
   ],
   "video_ar_tries": 1,
-  "video_ar_last": "2026-12-26"
+  "video_ar_last": "2026-12-26",
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "7jFZTyCI6mc",
+   "title": "Things 3.26 MCP: Mac Reads, Cloud Adds",
+   "channel": "AI Varsity"
+  }
  },
  {
   "id": "6c0ddd2485f43fe8",
@@ -184,7 +198,14 @@
    "phone"
   ],
   "video_ar_tries": 1,
-  "video_ar_last": "2026-12-26"
+  "video_ar_last": "2026-12-26",
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "PzALcVi-SAo",
+   "title": "I Read the Docs for the $99 Violet Phone. Here's What the Website Leaves Out",
+   "channel": "Mr and Mrs Linux"
+  }
  },
  {
   "id": "8100670d07e30f71",
@@ -243,7 +264,14 @@
    "devin"
   ],
   "video_ar_tries": 1,
-  "video_ar_last": "2026-12-26"
+  "video_ar_last": "2026-12-26",
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "-MNeJRt5-SU",
+   "title": "I got Devin Bots early. Here's why they feel different.",
+   "channel": "Josh Cirre"
+  }
  },
  {
   "id": "03f0f5320e88ecd8",
@@ -310,6 +338,13 @@
    "id": "AHS5Mw-JKYs",
    "title": "كلود Opus 5.6 | Claude Opus 5.6 شرح كامل و6 نصائح من دليل أنثروبيك",
    "channel": "Memory Bridge"
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "4dgCIiKzS8Q",
+   "title": "Claude Just Revealed How They ACTUALLY Use Opus 5.6",
+   "channel": "Nate Herk | AI Automation"
   }
  },
  {
@@ -377,6 +412,13 @@
    "id": "FFPjz2LPXyE",
    "title": "مترجم مجاني مش بيحفظ كلامك — بروتون ترانسليت",
    "channel": "تبسيط"
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "ZXPWkcgHL3w",
+   "title": "Proton Translate Tutorial: How to Translate Documents Privately, Free With No Account",
+   "channel": "In Theory Only"
   }
  },
  {
@@ -443,6 +485,13 @@
   "video_ar_last": "2026-12-26",
   "video_ar": {
    "id": ""
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "XKTlMqzLC0g",
+   "title": "Instinct CEO: Amazon launched its first official shopping integration with an outside AI assistant",
+   "channel": "RuntimeWire"
   }
  },
  {
@@ -510,7 +559,14 @@
    "video"
   ],
   "video_ar_tries": 1,
-  "video_ar_last": "2026-12-26"
+  "video_ar_last": "2026-12-26",
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "WRarB-E3Yyw",
+   "title": "Meet Live Video in ChatGPT Voice",
+   "channel": "OpenAI"
+  }
  },
  {
   "id": "73dd2a7b8870ab58",
@@ -572,6 +628,13 @@
   "video_ar_last": "2026-12-26",
   "video_ar": {
    "id": ""
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "wT6CAuDFONc",
+   "title": "ChatGPT for Marketing: How to Use the New Plugin (Full Tutorial)",
+   "channel": "The Scattered CEO"
   }
  },
  {
@@ -640,6 +703,13 @@
   "video_ar_last": "2026-12-26",
   "video_ar": {
    "id": ""
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "mHzsijXDGHs",
+   "title": "Anthropic Just Dropped Claude Voice Mode (BIG Update)",
+   "channel": "Brock Mesarich | AI for Non Techies"
   }
  },
  {
@@ -702,6 +772,13 @@
    "id": "QJzafohlSBo",
    "title": "Arena AI بالمجان: قارن موديلات الذكاء الاصطناعي وبنِي بيهم صفحة كاملة",
    "channel": "I am My BOSS"
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "Od3tB75S5Zg",
+   "title": "Arena Ai Full Tutorial for Beginners 2026 (step by Step)",
+   "channel": "Easytorial"
   }
  },
  {
@@ -757,7 +834,14 @@
    "context7"
   ],
   "video_ar_tries": 1,
-  "video_ar_last": "2026-12-26"
+  "video_ar_last": "2026-12-26",
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "r3LtBPXM7s0",
+   "title": "Context7 MCP — Live Docs for AI Agents, 2 Privacy Limits to Know",
+   "channel": "Alex Hitt"
+  }
  },
  {
   "id": "68b223ca4c39b4c8",
@@ -827,6 +911,13 @@
    "id": "aRIFzzr_Mi0",
    "title": "EmbeddingGemma 2: كيف تعمل التضمينات متعددة الوسائط أصلياً",
    "channel": "Google for Developers"
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "dqZNepDuKjM",
+   "title": "Google DeepMind releases EmbeddingGemma for Biomedicine",
+   "channel": "kadouri420"
   }
  },
  {
@@ -889,7 +980,9 @@
    "id": "gKMlk6rXeiY",
    "title": "صنع كرتون بالذكاء الاصطناعي: استوديو كامل عبر Kidzi",
    "channel": "حسن الحلبي Hasan Alhalabi"
-  }
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26"
  },
  {
   "id": "b86d5bc32b72fe8e",
@@ -951,6 +1044,13 @@
    "id": "KwZxL0VLCN8",
    "title": "اصنع فيلمك الأول بالذكاء الاصطناعي: من فكرة في رأسك إلى فيلم متكامل | كورس Pollo AI",
    "channel": "Infology"
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "Mk3jYKQxp2g",
+   "title": "Pollo AI Just Became an All-in-One Video Studio",
+   "channel": "Blog With Ben"
   }
  },
  {
@@ -1013,6 +1113,13 @@
    "id": "trnxCkfClb0",
    "title": "جربت NoteGPT 🤯 منصة ذكاء اصطناعي تنجز البحث وتصنع الفيديوهات! + مسابقة للفوز🎉",
    "channel": "MOUHANED ZED"
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "6_HZvqTcEPs",
+   "title": "NoteGPT AI:  Image & Video 🔥",
+   "channel": "Ethan Ai"
   }
  },
  {
@@ -1073,6 +1180,13 @@
    "id": "rxIyBglbQNI",
    "title": "وداعاً للخوادم: كيفية تثبيت Inkling 2 Mini محلياً في 3 خطوات 💻⚡",
    "channel": "Inteligencia Artificial y Transhumanismo | J. Des"
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "fB_W1gU6L-4",
+   "title": "Inkling Interaction | Thinking Machines",
+   "channel": "Thinking Machines Lab"
   }
  },
  {
@@ -1138,6 +1252,13 @@
    "id": "luQUTnOt088",
    "title": "تكلم والإيميل جاهز! شرح توضيح ميزة Claude Quick Write مع تجربة عملية (بالهندية)",
    "channel": "FaxLab AI"
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "9ju_ULHnzoA",
+   "title": "Claude Quick Write — Dictate in Any App for Free",
+   "channel": "BloxivoRealm"
   }
  },
  {
@@ -1198,7 +1319,14 @@
    "app"
   ],
   "video_ar_tries": 1,
-  "video_ar_last": "2026-12-26"
+  "video_ar_last": "2026-12-26",
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "0Nbo_TRz4hk",
+   "title": "Build iPhone & Android Apps With Lovable — No Code (Free First App)",
+   "channel": "CryptoTech"
+  }
  },
  {
   "id": "3e457bc6400d79a1",
@@ -1260,6 +1388,13 @@
    "id": "e6-53i64ONo",
    "title": "ChatGPT أصبح يتحكم في جهازك بسرعة جنونية! تعرف على Skydive",
    "channel": "Infotech4you - مروي سليمان"
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "n6xVNRmRofw",
+   "title": "How to Use ChatGPT Skydive",
+   "channel": "Kevin Stratvert"
   }
  },
  {
@@ -1319,6 +1454,13 @@
    "id": "wsNKT6_Dd2M",
    "title": "Meta تتفوق للتو على Gemini! هل Muse Video 2 هو أفضل نموذج فيديو بالذكاء الاصطناعي؟",
    "channel": "Universe of AI"
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_en": {
+   "id": "OdyRCvcYy9g",
+   "title": "Meta Muse Video 2 Makes The Most Realistic AI Video I’ve Ever Seen",
+   "channel": "Dan Kieft"
   }
  }
 ]
