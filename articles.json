@@ -1352,6 +1352,15 @@
   "video_terms": [
    "muse",
    "meta"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26",
+  "video_ar": {
+   "id": "wsNKT6_Dd2M",
+   "title": "Meta تتفوق للتو على Gemini! هل Muse Video 2 هو أفضل نموذج فيديو بالذكاء الاصطناعي؟",
+   "channel": "Universe of AI"
+  }
  }
 ]
