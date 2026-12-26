@@ -4,7 +4,7 @@
   "slug": "rabbit-os3-brings-multi-device-ai-agents-and-vibe-coding-to-r1",
   "title": "Rabbit OS3 Brings Multi-Device AI Agents and Vibe-Coding to R1",
   "product": "Rabbit OS3",
-  "tool_url": "",
+  "tool_url": "https://www.rabbit.tech/",
   "app_store_url": "",
   "play_url": "",
   "tagline": "Control desktop AI agents and build apps using voice",
@@ -50,14 +50,15 @@
     "وكلاء الذكاء الاصطناعي",
     "برمجة المشاعر"
    ]
-  }
+  },
+  "url_checked": true
  },
  {
   "id": "ff1d0d2ea57e6394",
   "slug": "things-adds-mcp-support-control-tasks-with-chatgpt-and-claude",
   "title": "Things Adds MCP Support: Control Tasks with ChatGPT and Claude",
   "product": "Things MCP integration",
-  "tool_url": "",
+  "tool_url": "https://culturedcode.com/things/",
   "app_store_url": "",
   "play_url": "",
   "tagline": "Connect ChatGPT and Claude to manage your tasks",
@@ -103,14 +104,15 @@
     "إنتاجية",
     "بروتوكول MCP"
    ]
-  }
+  },
+  "url_checked": true
  },
  {
   "id": "6c0ddd2485f43fe8",
   "slug": "meet-the-violet-phone-a-99-ai-vibe-codable-phone",
   "title": "Meet the Violet Phone: A $99 AI Vibe-Codable Phone",
   "product": "Immortal Protocols Violet Phone",
-  "tool_url": "",
+  "tool_url": "https://tellviolet.com/",
   "app_store_url": "",
   "play_url": "",
   "tagline": "A $99 phone with an AI vibe-codable OS",
@@ -155,14 +157,15 @@
     "فيورلت أو إس",
     "أدوات محمولة"
    ]
-  }
+  },
+  "url_checked": true
  },
  {
   "id": "8100670d07e30f71",
   "slug": "devin-on-mobile-manage-and-merge-code-from-your-phone",
   "title": "Devin on Mobile: Manage and Merge Code From Your Phone",
   "product": "Cognition Devin mobile app",
-  "tool_url": "",
+  "tool_url": "https://devin.ai/",
   "app_store_url": "",
   "play_url": "",
   "tagline": "Delegate coding tasks and merge PRs from your phone",
@@ -207,14 +210,15 @@
     "وكلاء الذكاء الاصطناعي",
     "تطبيقات الجوال"
    ]
-  }
+  },
+  "url_checked": true
  },
  {
   "id": "03f0f5320e88ecd8",
   "slug": "anthropic-claude-sonnet-and-opus-5-6-add-3d-modeling",
   "title": "Anthropic Claude Sonnet and Opus 5.6 Add 3D Modeling",
   "product": "Anthropic Claude Sonnet and Opus version 5.6",
-  "tool_url": "",
+  "tool_url": "https://claude.ai/",
   "app_store_url": "",
   "play_url": "",
   "tagline": "Build and export 3D models with AI",
@@ -258,14 +262,18 @@
     "نماذج الذكاء الاصطناعي",
     "الإنتاجية"
    ]
-  }
+  },
+  "extra_pages": [
+   "https://www.anthropic.com/news"
+  ],
+  "url_checked": true
  },
  {
   "id": "8f47520dc9a151f9",
   "slug": "proton-translate-a-private-ai-translation-tool",
   "title": "Proton Translate: A Private AI Translation Tool",
   "product": "Proton Translate",
-  "tool_url": "",
+  "tool_url": "https://translate.proton.me/",
   "app_store_url": "",
   "play_url": "",
   "tagline": "Translate text, images and documents privately",
@@ -309,15 +317,19 @@
     "أدوات الذكاء الاصطناعي",
     "المستندات"
    ]
-  }
+  },
+  "extra_pages": [
+   "https://proton.me/blog/proton-translate"
+  ],
+  "url_checked": true
  },
  {
   "id": "9d5c7c324c85b93f",
   "slug": "how-to-browse-amazon-products-using-the-instinct-ai-agent",
   "title": "How to Browse Amazon Products Using the Instinct AI Agent",
   "product": "Instinct Amazon Shopping Integration",
-  "tool_url": "",
-  "app_store_url": "",
+  "tool_url": "https://instinct.com/",
+  "app_store_url": "https://apps.apple.com/us/app/instinct-personal-assistant/id6759595676",
   "play_url": "",
   "tagline": "Browse Amazon products using the Instinct AI agent",
   "price": "Price not stated",
@@ -361,14 +373,18 @@
     "تسوق",
     "Instinct"
    ]
-  }
+  },
+  "extra_pages": [
+   "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping"
+  ],
+  "url_checked": true
  },
  {
   "id": "2eef5e54d0f9770d",
   "slug": "use-chatgpt-live-video-chat-to-analyze-your-world-in-real-time",
   "title": "Use ChatGPT Live Video Chat to Analyze Your World in Real Time",
   "product": "ChatGPT Live Video Chat",
-  "tool_url": "",
+  "tool_url": "https://chatgpt.com/",
   "app_store_url": "",
   "play_url": "",
   "tagline": "Show ChatGPT your camera or screen for real-time answers",
@@ -417,14 +433,18 @@
     "وضع الصوت",
     "أوبن إيه آي"
    ]
-  }
+  },
+  "extra_pages": [
+   "https://openai.com/index/introducing-gpt-live/"
+  ],
+  "url_checked": true
  },
  {
   "id": "73dd2a7b8870ab58",
   "slug": "turn-customer-research-into-campaigns-with-chatgpt-marketing-plugin",
   "title": "Turn Customer Research Into Campaigns With ChatGPT Marketing Plugin",
   "product": "ChatGPT Marketing plugin",
-  "tool_url": "",
+  "tool_url": "https://chatgpt.com/",
   "app_store_url": "",
   "play_url": "",
   "tagline": "Turn research into campaigns inside ChatGPT",
@@ -468,7 +488,8 @@
     "الإنتاجية",
     "تخطيط الحملات"
    ]
-  }
+  },
+  "url_checked": true
  },
  {
   "id": "c2548b031d4fa200",

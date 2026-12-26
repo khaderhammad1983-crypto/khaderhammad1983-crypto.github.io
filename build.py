@@ -49,7 +49,8 @@ UI_AR = {
     "Search tools, e.g. video, voice, apps...": "ابحث عن أداة، مثلاً: فيديو، صوت، تطبيقات...",
     "Search tools": "ابحث عن أداة", "No tools match your search yet.": "لا توجد أدوات تطابق بحثك حالياً.",
     "No tools in this section yet. New guides arrive twice a day.": "لا توجد أدوات في هذا القسم بعد. تُضاف شروحات جديدة مرتين يومياً.",
-    "min read": "دقائق قراءة", "Screenshot": "لقطة شاشة",
+    "min read": "دقائق قراءة", "Screenshot": "لقطة شاشة", "Image": "الصورة",
+    "Inside the tool": "من داخل الأداة", "How it looks on the official website": "هكذا تبدو على الموقع الرسمي",
 }
 AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر",
              "أكتوبر", "نوفمبر", "ديسمبر"]
@@ -625,6 +626,11 @@ def add_one(it, iid, key, articles, used_slugs, now, manual=None):
             "source_title": it["title"], "source_url": it["link"], "source_name": it["source"],
             "published": now.replace(microsecond=0).isoformat(),
         })
+        if not articles[-1]["tool_url"]:
+            found = find_official_links(product, it["link"]) or {"url": "", "app_store": "", "play": ""}
+            articles[-1].update({"tool_url": found["url"], "url_checked": True})
+            articles[-1]["app_store_url"] = articles[-1]["app_store_url"] or found["app_store"]
+            articles[-1]["play_url"] = articles[-1]["play_url"] or found["play"]
         log("added:", title)
         return True
 
@@ -702,10 +708,192 @@ def clean_url(u):
     return u if re.match(r'^https://[a-z0-9.-]+\.[a-z]{2,}(/[^\s"<>]*)?$', u, re.I) else ""
 
 
+def photo2_path(a):
+    """The second, in-article picture (a different page of the tool, or further down its page)."""
+    return os.path.join(PHOTO_DIR, f"{a['slug']}-2.jpg")
+
+
+SKIP_LINK_HOSTS = ("theverge.com", "techcrunch.com", "producthunt.com", "twitter.com", "x.com", "facebook.com",
+                   "instagram.com", "linkedin.com", "youtube.com", "tiktok.com", "reddit.com", "threads.net",
+                   "bsky.app", "amazon.com/dp", "amzn.to", "linktwin.co", "google.com/url", "voxmedia.com",
+                   "vox.com", "wikipedia.org", "bloomberg.com", "reuters.com", "doubleclick.net", "disqus.com")
+
+
+class _Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links, self._href, self._txt = [], None, []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self._href, self._txt = dict(attrs).get("href"), []
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self._href:
+            self.links.append((self._href, " ".join(self._txt).strip()))
+            self._href = None
+
+    def handle_data(self, data):
+        if self._href is not None:
+            self._txt.append(data)
+
+
+def find_official_links(product, source_url):
+    """Read the news story and pick the link it gives to the maker's own site (and app-store pages)."""
+    out = {"url": "", "app_store": "", "play": ""}
+    if not source_url:
+        return out
+    try:
+        raw = fetch(source_url).decode("utf-8", "ignore")
+    except Exception as e:
+        log("official link: could not read", source_url, e)
+        return None
+    p = _Links()
+    try:
+        p.feed(raw)
+    except Exception:
+        pass
+    words = [w for w in re.split(r"[^a-z0-9]+", (product or "").lower()) if len(w) > 2 and w not in
+             ("the", "and", "app", "for", "new", "mobile", "integration", "update", "version", "feature")]
+    src_host = urllib.parse.urlparse(source_url).netloc.replace("www.", "")
+    best, best_score = "", 0
+    for href, txt in p.links:
+        href = (href or "").strip()
+        if not href.startswith("https://"):
+            continue
+        host = urllib.parse.urlparse(href).netloc.lower().replace("www.", "")
+        if src_host and src_host in host:
+            continue
+        if host.startswith("apps.apple.com") and not out["app_store"]:
+            if any(w in (href + " " + txt).lower() for w in words):
+                out["app_store"] = href.split("?")[0]
+            continue
+        if host.startswith("play.google.com") and not out["play"]:
+            if any(w in (href + " " + txt).lower() for w in words):
+                out["play"] = href
+            continue
+        if any(k in href.lower() for k in SKIP_LINK_HOSTS):
+            continue
+        score = sum(3 for w in words if w in host) + sum(1 for w in words if w in txt.lower())
+        if score > best_score:
+            best, best_score = href, score
+    out["url"] = clean_url(best.split("#")[0]) if best_score >= 2 else ""
+    return out
+
+
+def fill_official_links(articles, limit=6):
+    """Articles from news sites often come without the tool's own link: find it once, from the story."""
+    done = 0
+    for a in articles:
+        if done >= limit or a.get("tool_url") or a.get("url_checked"):
+            continue
+        found = find_official_links(a.get("product"), a.get("source_url"))
+        if found is None:
+            continue  # try again next run
+        a["url_checked"] = True
+        if found["url"]:
+            a["tool_url"] = found["url"]
+            log("official link:", a["slug"], "->", found["url"])
+        if found["app_store"] and not a.get("app_store_url"):
+            a["app_store_url"] = found["app_store"]
+        if found["play"] and not a.get("play_url"):
+            a["play_url"] = found["play"]
+        done += 1
+    return done
+
+
+def og_image(url):
+    """The share picture a company publishes for its own page (used only if a screenshot is impossible)."""
+    try:
+        raw = fetch(url).decode("utf-8", "ignore")
+    except Exception:
+        return ""
+    m = (re.search(r'<meta[^>]+property=["\']og:image(?::secure_url)?["\'][^>]+content=["\']([^"\']+)', raw, re.I)
+         or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image', raw, re.I))
+    if not m:
+        return ""
+    return urllib.parse.urljoin(url, html.unescape(m.group(1)))
+
+
+def save_credit(slug, info):
+    c = load_credits()
+    c[slug] = info
+    with open(CREDITS_FILE, "w", encoding="utf-8") as f:
+        json.dump(c, f, ensure_ascii=False, indent=1)
+
+
+def try_og_fallback(a):
+    for target in shot_targets(a):
+        img = og_image(target)
+        if not img:
+            continue
+        try:
+            data = fetch(img)
+            with open(photo_path(a), "wb") as f:
+                f.write(data)
+            shrink(photo_path(a))
+            if looks_useful(photo_path(a)):
+                save_credit(a["slug"], {"kind": "official",
+                                        "domain": urllib.parse.urlparse(target).netloc.replace("www.", ""),
+                                        "page": target})
+                log("official picture:", a["slug"], "<-", img)
+                return True
+            os.remove(photo_path(a))
+        except Exception as e:
+            log("official picture failed:", img, e)
+            if os.path.exists(photo_path(a)):
+                os.remove(photo_path(a))
+    return False
+
+
+def _shoot(ctx, target, path, scroll=0):
+    """Open a page in the headless browser and save a screenshot; False if blocked, empty or broken."""
+    page = ctx.new_page()
+    try:
+        page.goto(target, wait_until="domcontentloaded", timeout=45000)
+        page.wait_for_timeout(9000)
+        for label in ("Accept all", "Accept", "I agree", "Allow all", "Got it", "OK"):
+            btn = page.get_by_role("button", name=label, exact=True)
+            if btn.count():
+                try:
+                    btn.first.click(timeout=2000)
+                    page.wait_for_timeout(1000)
+                    break
+                except Exception:
+                    pass
+        text = (page.inner_text("body", timeout=5000) or "")[:3000].lower()
+        if any(w in text for w in BLOCK_WORDS) or len(text.strip()) < 40:
+            log("blocked or empty page, no screenshot:", target)
+            return False
+        if scroll:
+            height = page.evaluate("document.body.scrollHeight") or 0
+            if height < 720 + scroll // 2:
+                return False
+            page.evaluate(f"window.scrollTo(0, {scroll})")
+            page.wait_for_timeout(2500)
+        page.screenshot(path=path, type="jpeg", quality=85)
+        if not looks_useful(path):
+            os.remove(path)
+            log("screenshot looked empty:", target)
+            return False
+        return True
+    except Exception as e:
+        log("screenshot failed:", target, e)
+        if os.path.exists(path):
+            os.remove(path)
+        return False
+    finally:
+        page.close()
+
+
 def add_photos(articles):
-    """Give each article a real picture of the tool: a screenshot of the tool's official website, taken
-    with a headless browser (free, made by us, so no copyright problem). Saved once in photos/."""
-    todo = [a for a in articles if shot_targets(a) and not os.path.exists(photo_path(a))][:MAX_PHOTOS_PER_RUN]
+    """Give each article real pictures of the tool, taken with a headless browser (made by us, so no
+    copyright problem): a main screenshot of the tool's official page, and a second one for inside the
+    article (another official page, or further down the same page). If every page blocks the browser,
+    the company's own share picture is used, with credit. Saved once in photos/."""
+    todo = [a for a in articles if shot_targets(a) and
+            not (os.path.exists(photo_path(a)) and os.path.exists(photo2_path(a)))
+            and not a.get("photo2_tried")][:MAX_PHOTOS_PER_RUN]
     if not todo:
         return 0
     try:
@@ -719,37 +907,27 @@ def add_photos(articles):
         browser = pw.chromium.launch()
         ctx = browser.new_context(viewport={"width": 1280, "height": 720}, device_scale_factor=1,
                                   locale="en-US", user_agent=UA.replace("compatible; ", ""))
-        for a, target in [(a, t) for a in todo for t in shot_targets(a)]:
-            if os.path.exists(photo_path(a)):
-                continue  # an earlier target already worked
-            page = ctx.new_page()
-            try:
-                page.goto(target, wait_until="domcontentloaded", timeout=45000)
-                page.wait_for_timeout(9000)
-                for label in ("Accept all", "Accept", "I agree", "Allow all", "Got it", "OK"):
-                    btn = page.get_by_role("button", name=label, exact=True)
-                    if btn.count():
-                        try:
-                            btn.first.click(timeout=2000)
-                            page.wait_for_timeout(1000)
-                            break
-                        except Exception:
-                            pass
-                text = (page.inner_text("body", timeout=5000) or "")[:3000].lower()
-                if any(w in text for w in BLOCK_WORDS) or len(text.strip()) < 40:
-                    log("blocked or empty page, no screenshot:", target)
-                    continue
-                page.screenshot(path=photo_path(a), type="jpeg", quality=85)
-                if not looks_useful(photo_path(a)):
-                    os.remove(photo_path(a))
-                    log("screenshot looked empty:", target)
-                else:
+        for a in todo:
+            targets = shot_targets(a)
+            hero_from = None
+            if not os.path.exists(photo_path(a)):
+                for t in targets:
+                    if _shoot(ctx, t, photo_path(a)):
+                        hero_from, made = t, made + 1
+                        log("screenshot:", a["slug"], "<-", t)
+                        break
+                if not os.path.exists(photo_path(a)) and try_og_fallback(a):
                     made += 1
-                    log("screenshot:", a["slug"], "<-", target)
-            except Exception as e:
-                log("screenshot failed:", target, e)
-            finally:
-                page.close()
+            if not os.path.exists(photo2_path(a)):
+                first = hero_from or targets[0]
+                others = [t for t in targets if t.rstrip("/") != first.rstrip("/")]
+                ok = any(_shoot(ctx, t, photo2_path(a)) for t in others[:2])
+                if not ok:
+                    ok = _shoot(ctx, hero_from or targets[0], photo2_path(a), scroll=760)
+                if ok:
+                    made += 1
+                    log("second screenshot:", a["slug"])
+                a["photo2_tried"] = True
         browser.close()
     return made
 
@@ -761,7 +939,7 @@ def shot_targets(a):
     """Pages to try for the article's picture: the tool's page, its home page, an official source page."""
     from urllib.parse import urlsplit
     out = []
-    for u in (a.get("tool_url"), a.get("source_url")):
+    for u in (a.get("tool_url"), a.get("source_url"), *(a.get("extra_pages") or [])):
         if not u or any(n in u for n in NEWS_SITES):
             continue
         p = urlsplit(u)
@@ -790,6 +968,8 @@ def photo_credit(a):
     if not os.path.exists(photo_path(a)):
         return ""
     c = load_credits().get(a["slug"])
+    if c and c.get("kind") == "official":
+        return f'<p class="photo-credit">{T("Image")}: {E(c.get("domain") or "")}</p>'
     if not c:
         dom = urllib.parse.urlparse(a.get("tool_url") or "").netloc.replace("www.", "")
         return f'<p class="photo-credit">{T("Screenshot")}: {E(dom)}</p>' if dom else ""
@@ -1055,6 +1235,8 @@ def write_images(a):
     svg = hero_svg(a)
     write(f"images/{a['slug']}.svg", svg)
     write(f"images/{a['slug']}-plain.svg", hero_svg(a, with_text=False))  # for the big lead card
+    if os.path.exists(photo2_path(a)):
+        shutil.copy(photo2_path(a), os.path.join(OUT, "images", f"{a['slug']}-2.jpg"))
     if os.path.exists(photo_path(a)):
         shutil.copy(photo_path(a), os.path.join(OUT, "images", f"{a['slug']}.jpg"))
         return f"images/{a['slug']}.jpg"
@@ -1105,6 +1287,22 @@ def tool_box(a, root):
             f'{"<span><b>" + T("Works on") + "</b> " + plats + "</span>" if plats else ""}</div></div>{btn}</aside>')
 
 
+def body_with_pictures(a, root):
+    """The article text with its second screenshot placed inside it, before the third section
+    (after "What it does" and "How to use it"), so readers see the tool while they read the steps."""
+    body = L(a, "body") or ""
+    if not os.path.exists(photo2_path(a)):
+        return body
+    dom = urllib.parse.urlparse(a.get("tool_url") or "").netloc.replace("www.", "")
+    name = L(a, "product") or a.get("product") or ""
+    fig = (f'<figure class="shot"><img src="{root}images/{a["slug"]}-2.jpg" alt="{E(name)} - {T("Screenshot")}" '
+           f'loading="lazy" width="1280" height="720"><figcaption>{T("Inside the tool")}: {E(name)} &middot; '
+           f'{T("How it looks on the official website")}{(" (" + E(dom) + ")") if dom else ""}</figcaption></figure>')
+    heads = [m.start() for m in re.finditer(r"<h2", body)]
+    at = heads[2] if len(heads) >= 3 else (heads[-1] if heads else len(body))
+    return body[:at] + fig + body[at:]
+
+
 def render_article(a, articles):
     root = "../"
     related = [x for x in articles if x["category"] == a["category"] and x["slug"] != a["slug"]][:3]
@@ -1134,7 +1332,7 @@ def render_article(a, articles):
 {photo_credit(a)}
 {f'<aside class="takeaways"><h2>{T('Key takeaways')}</h2><ul>{take}</ul></aside>' if take else ''}
 {ad_slot('article-top')}
-<div class="content">{L(a, 'body')}</div>
+<div class="content">{body_with_pictures(a, root)}</div>
 {ad_slot('article-bottom')}
 <div class="source"><span class="src-icon" aria-hidden="true">&#8599;</span><div><strong>{T('Original source')}</strong><br><a href="{E(a['source_url'])}" rel="nofollow noopener" target="_blank">{E(a['source_title'])}</a> <span class="muted">({E(a['source_name'])})</span></div></div>
 {f'<div class="chips">{tags}</div>' if tags else ''}
@@ -1372,7 +1570,10 @@ def render_feeds(articles):
 def build():
     articles = load_articles()
     added = add_new_articles(articles)
+    links = fill_official_links(articles)
     photos = add_photos(articles) if os.environ.get("MAKE_PHOTOS") == "1" else 0
+    if links or photos:
+        save_articles(articles)
     translated = add_translations(articles)
     articles.sort(key=lambda a: a["published"], reverse=True)
     AR_SLUGS.update(a["slug"] for a in articles if a.get("ar"))

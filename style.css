@@ -265,3 +265,17 @@ html,body{overflow-x:hidden;max-width:100%}
 
 /* mobile: keep the language button in view while the section links scroll (Dec 18) */
 @media (max-width:640px){.nav .lang{position:sticky;inset-inline-end:0;flex:none;background:#0b0f1c;box-shadow:0 0 12px 10px #0b0f1c}}
+
+/* pictures inside articles */
+.content figure.shot{margin:2em 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.content figure.shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top}
+.content figure.shot figcaption{padding:10px 16px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
+
+/* numbered steps shown as step cards */
+.content ol{list-style:none;counter-reset:step;padding:0;margin:1.2em 0}
+.content ol>li{counter-increment:step;position:relative;margin:.7em 0;padding:14px 18px 14px 62px;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;line-height:1.6}
+.content ol>li::before{content:counter(step);position:absolute;left:16px;top:13px;width:32px;height:32px;
+  border-radius:50%;background:var(--grad);color:#fff;font-weight:800;font-size:.95rem;display:grid;place-items:center}
+[dir=rtl] .content ol>li{padding:14px 62px 14px 18px}
+[dir=rtl] .content ol>li::before{left:auto;right:16px}
