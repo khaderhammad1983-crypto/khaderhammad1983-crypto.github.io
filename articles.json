@@ -51,7 +51,8 @@
     "برمجة المشاعر"
    ]
   },
-  "url_checked": true
+  "url_checked": true,
+  "photo2_tried": true
  },
  {
   "id": "ff1d0d2ea57e6394",
@@ -105,7 +106,8 @@
     "بروتوكول MCP"
    ]
   },
-  "url_checked": true
+  "url_checked": true,
+  "photo2_tried": true
  },
  {
   "id": "6c0ddd2485f43fe8",
@@ -158,7 +160,8 @@
     "أدوات محمولة"
    ]
   },
-  "url_checked": true
+  "url_checked": true,
+  "photo2_tried": true
  },
  {
   "id": "8100670d07e30f71",
@@ -211,7 +214,8 @@
     "تطبيقات الجوال"
    ]
   },
-  "url_checked": true
+  "url_checked": true,
+  "photo2_tried": true
  },
  {
   "id": "03f0f5320e88ecd8",
@@ -266,7 +270,8 @@
   "extra_pages": [
    "https://www.anthropic.com/news"
   ],
-  "url_checked": true
+  "url_checked": true,
+  "photo2_tried": true
  },
  {
   "id": "8f47520dc9a151f9",
@@ -321,7 +326,8 @@
   "extra_pages": [
    "https://proton.me/blog/proton-translate"
   ],
-  "url_checked": true
+  "url_checked": true,
+  "photo2_tried": true
  },
  {
   "id": "9d5c7c324c85b93f",
@@ -377,7 +383,8 @@
   "extra_pages": [
    "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping"
   ],
-  "url_checked": true
+  "url_checked": true,
+  "photo2_tried": true
  },
  {
   "id": "2eef5e54d0f9770d",
@@ -437,7 +444,8 @@
   "extra_pages": [
    "https://openai.com/index/introducing-gpt-live/"
   ],
-  "url_checked": true
+  "url_checked": true,
+  "photo2_tried": true
  },
  {
   "id": "73dd2a7b8870ab58",
@@ -489,7 +497,8 @@
     "تخطيط الحملات"
    ]
   },
-  "url_checked": true
+  "url_checked": true,
+  "photo2_tried": true
  },
  {
   "id": "c2548b031d4fa200",
@@ -547,7 +556,8 @@
     "الترجمة",
     "الإملاء"
    ]
-  }
+  },
+  "photo2_tried": true
  },
  {
   "id": "0637a82b66cddc53",
@@ -598,7 +608,8 @@
     "اختبار الأداء",
     "لوحة الترتيب"
    ]
-  }
+  },
+  "photo2_tried": true
  },
  {
   "id": "5d241088130ff4cb",
@@ -647,16 +658,17 @@
     "إم سي بي",
     "وكلاء الذكاء الاصطناعي"
    ]
-  }
+  },
+  "photo2_tried": true
  },
  {
   "id": "68b223ca4c39b4c8",
   "slug": "build-private-health-ai-search-with-embeddinggemma",
   "title": "Build private health AI search with EmbeddingGemma",
   "product": "Google EmbeddingGemma for Biomedicine",
-  "tool_url": "",
-  "app_store_url": "",
-  "play_url": "",
+  "tool_url": "https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed/model-card",
+  "app_store_url": "https://apps.apple.com/us/app/google-ai-edge-gallery/id6749645337",
+  "play_url": "https://play.google.com/store/apps/details?id=com.google.ai.edge.gallery",
   "tagline": "Private multimodal search for health AI developers",
   "price": "Price not stated",
   "platforms": [
@@ -705,7 +717,8 @@
     "جوجل",
     "البحث"
    ]
-  }
+  },
+  "url_checked": true
  },
  {
   "id": "c047f4a1b048bebe",
