@@ -931,7 +931,10 @@ def add_photos(articles):
                     made += 1
             if not os.path.exists(photo2_path(a)):
                 first = hero_from or targets[0]
-                others = [t for t in targets if t.rstrip("/") != first.rstrip("/")]
+                # only real pages about the tool (not a bare home page of a big site like github.com)
+                explicit = [u for u in (a.get("tool_url"), a.get("source_url"), *(a.get("extra_pages") or []))
+                            if u and not any(n in u for n in NEWS_SITES)]
+                others = [t for t in explicit if t.rstrip("/") != first.rstrip("/")]
                 ok = any(_shoot(ctx, t, photo2_path(a)) for t in others[:2])
                 if not ok:
                     ok = _shoot(ctx, hero_from or targets[0], photo2_path(a), scroll=760)
