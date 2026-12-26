@@ -63,7 +63,9 @@
    "id": "erZ-M5NM4A8",
    "title": "نقدم لكم نظام rabbit OS3",
    "channel": "rabbit"
-  }
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26"
  },
  {
   "id": "ff1d0d2ea57e6394",
@@ -122,7 +124,11 @@
   "video_terms": [
    "things",
    "mcp"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26"
  },
  {
   "id": "6c0ddd2485f43fe8",
@@ -180,7 +186,11 @@
   "video_terms": [
    "violet",
    "phone"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26"
  },
  {
   "id": "8100670d07e30f71",
@@ -237,7 +247,11 @@
   "photo2_tried": true,
   "video_terms": [
    "devin"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26"
  },
  {
   "id": "03f0f5320e88ecd8",
@@ -304,7 +318,9 @@
    "id": "AHS5Mw-JKYs",
    "title": "كلود Opus 5.6 | Claude Opus 5.6 شرح كامل و6 نصائح من دليل أنثروبيك",
    "channel": "Memory Bridge"
-  }
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26"
  },
  {
   "id": "8f47520dc9a151f9",
@@ -371,7 +387,9 @@
    "id": "FFPjz2LPXyE",
    "title": "مترجم مجاني مش بيحفظ كلامك — بروتون ترانسليت",
    "channel": "تبسيط"
-  }
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26"
  },
  {
   "id": "9d5c7c324c85b93f",
@@ -437,7 +455,9 @@
   "video_ar_last": "2026-12-26",
   "video_ar": {
    "id": ""
-  }
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26"
  },
  {
   "id": "2eef5e54d0f9770d",
@@ -502,7 +522,11 @@
   "video_terms": [
    "chatgpt",
    "video"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26"
  },
  {
   "id": "73dd2a7b8870ab58",
@@ -564,7 +588,9 @@
   "video_ar_last": "2026-12-26",
   "video_ar": {
    "id": ""
-  }
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26"
  },
  {
   "id": "c2548b031d4fa200",
@@ -632,7 +658,9 @@
   "video_ar_last": "2026-12-26",
   "video_ar": {
    "id": ""
-  }
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26"
  },
  {
   "id": "0637a82b66cddc53",
@@ -694,7 +722,9 @@
    "id": "QJzafohlSBo",
    "title": "Arena AI بالمجان: قارن موديلات الذكاء الاصطناعي وبنِي بيهم صفحة كاملة",
    "channel": "I am My BOSS"
-  }
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26"
  },
  {
   "id": "5d241088130ff4cb",
@@ -747,7 +777,11 @@
   "photo2_tried": true,
   "video_terms": [
    "context7"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26"
  },
  {
   "id": "68b223ca4c39b4c8",
@@ -817,7 +851,9 @@
    "id": "aRIFzzr_Mi0",
    "title": "EmbeddingGemma 2: كيف تعمل التضمينات متعددة الوسائط أصلياً",
    "channel": "Google for Developers"
-  }
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26"
  },
  {
   "id": "c047f4a1b048bebe",
@@ -879,7 +915,9 @@
    "id": "gKMlk6rXeiY",
    "title": "صنع كرتون بالذكاء الاصطناعي: استوديو كامل عبر Kidzi",
    "channel": "حسن الحلبي Hasan Alhalabi"
-  }
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26"
  },
  {
   "id": "b86d5bc32b72fe8e",
@@ -941,7 +979,9 @@
    "id": "KwZxL0VLCN8",
    "title": "اصنع فيلمك الأول بالذكاء الاصطناعي: من فكرة في رأسك إلى فيلم متكامل | كورس Pollo AI",
    "channel": "Infology"
-  }
+  },
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26"
  },
  {
   "id": "27911b15c5a96478",
@@ -996,7 +1036,16 @@
   "photo2_tried": true,
   "video_terms": [
    "notegpt"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26",
+  "video_ar": {
+   "id": "trnxCkfClb0",
+   "title": "جربت NoteGPT 🤯 منصة ذكاء اصطناعي تنجز البحث وتصنع الفيديوهات! + مسابقة للفوز🎉",
+   "channel": "MOUHANED ZED"
+  }
  },
  {
   "id": "1fd9096066a5613b",
@@ -1049,7 +1098,16 @@
   "photo2_tried": true,
   "video_terms": [
    "inkling"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26",
+  "video_ar": {
+   "id": "rxIyBglbQNI",
+   "title": "وداعاً للخوادم: كيفية تثبيت Inkling 2 Mini محلياً في 3 خطوات 💻⚡",
+   "channel": "Inteligencia Artificial y Transhumanismo | J. Des"
+  }
  },
  {
   "id": "bd3f7bc849b7ce60",
@@ -1107,7 +1165,16 @@
   "video_terms": [
    "claude",
    "quick write"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26",
+  "video_ar": {
+   "id": "luQUTnOt088",
+   "title": "تكلم والإيميل جاهز! شرح توضيح ميزة Claude Quick Write مع تجربة عملية (بالهندية)",
+   "channel": "FaxLab AI"
+  }
  },
  {
   "id": "c202a2d7eca8cf87",
@@ -1165,7 +1232,11 @@
   "video_terms": [
    "lovable",
    "app"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26"
  },
  {
   "id": "3e457bc6400d79a1",
@@ -1220,7 +1291,16 @@
   "photo2_tried": true,
   "video_terms": [
    "skydive"
-  ]
+  ],
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-26",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-26",
+  "video_ar": {
+   "id": "e6-53i64ONo",
+   "title": "ChatGPT أصبح يتحكم في جهازك بسرعة جنونية! تعرف على Skydive",
+   "channel": "Infotech4you - مروي سليمان"
+  }
  },
  {
   "id": "624cc6e8f0812054",
