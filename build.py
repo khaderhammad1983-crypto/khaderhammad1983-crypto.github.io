@@ -1389,12 +1389,47 @@ def tool_icon(a, root, size=44):
     return f'<span class="t-icon t-icon-logo" aria-hidden="true">{LOGO_SVG}</span>'
 
 
+AFFILIATE_FILE = os.path.join(ROOT, "affiliates.json")  # {"proton.me": "https://...your link", ...}
+
+
+def affiliate_link(a):
+    """Khader's affiliate link for the tool's website, if he has one (matched by domain)."""
+    try:
+        with open(AFFILIATE_FILE, encoding="utf-8") as f:
+            links = {k.lower(): v for k, v in json.load(f).items() if not k.startswith("_") and v}
+    except Exception:
+        return ""
+    host = urllib.parse.urlparse(a.get("tool_url") or "").netloc.lower()
+    for dom, link in links.items():
+        if host == dom or host.endswith("." + dom):
+            return link
+    return ""
+
+
+def tool_link(a):
+    """(href, rel) for buttons that open the tool: the affiliate link when there is one."""
+    aff = affiliate_link(a)
+    if aff:
+        return aff, "sponsored nofollow noopener"
+    return a.get("tool_url") or "", "nofollow noopener"
+
+
+def affiliate_note(a):
+    if not affiliate_link(a):
+        return ""
+    txt = ("قد نحصل على عمولة صغيرة إذا اشتركت عبر هذا الرابط، دون أي تكلفة إضافية عليك. لا يؤثر ذلك على تقييمنا."
+           if LANG == "ar" else
+           "We may earn a small commission if you sign up through this link, at no extra cost to you. It never changes our review.")
+    return f'<p class="aff-note">{txt}</p>'
+
+
 def tool_card(a, root):
     """A compact tool card: icon, name, one-line pitch, picture, section, price, links."""
     url = f'{root}articles/{a["slug"]}.html'
     name = L(a, "product") or a["title"]
     pitch = L(a, "tagline") or L(a, "meta")
-    site = (f'<a class="t-open" href="{E(a["tool_url"])}" target="_blank" rel="nofollow noopener" '
+    href, rel = tool_link(a)
+    site = (f'<a class="t-open" href="{E(href)}" target="_blank" rel="{rel}" '
             f'title="{T("Open website")}" aria-label="{T("Open website")}: {E(name)}">&#8599;</a>') if a.get("tool_url") else ""
     tags = "".join(f'<span class="pill">#{E(t)}</span>' for t in (L(a, "tags") or [])[:2])
     search = E(" ".join([name, a["title"], L(a, "title"), pitch, a["category"], CL(a["category"])]
@@ -1463,8 +1498,9 @@ def tool_box(a, root):
         return ""
     plats = "".join(f'<span class="pill">{E(PLAT_AR.get(x, x) if LANG == "ar" else x)}</span>'
                     for x in a.get("platforms", []))
-    btn = (f'<a class="btn" href="{E(a["tool_url"])}" target="_blank" rel="nofollow noopener">{T("Open")} {E(name)} &#8599;</a>'
-           if a.get("tool_url") else "")
+    href, rel = tool_link(a)
+    btn = (f'<a class="btn" href="{E(href)}" target="_blank" rel="{rel}">{T("Open")} {E(name)} &#8599;</a>'
+           if href else "")
     # app store links for phone apps
     if (a.get("app_store_url") or "").startswith("https://apps.apple.com/"):
         btn += (f'<a class="btn store" href="{E(a["app_store_url"])}" target="_blank" rel="nofollow noopener">'
@@ -1523,7 +1559,7 @@ def render_article(a, articles):
 <p class="dek">{E(L(a, 'meta'))}</p>
 <div class="byline"><span class="avatar" aria-hidden="true">{LOGO_SVG}</span><span><strong>{('فريق تحرير ' + AR_NAME) if LANG == 'ar' else E(SITE_NAME) + ' Editorial'}</strong><br><time datetime="{E(a['published'])}">{fmt_date(a['published'])}</time> &middot; {read_time(a)}</span></div>
 </header>
-{tool_box(a, root)}
+{tool_box(a, root)}{affiliate_note(a)}
 <img class="hero" src="{root}{image_rel(a)}" alt="{E(L(a, 'title'))}" width="1200" height="630">
 {photo_credit(a)}
 {f'<aside class="takeaways"><h2>{T('Key takeaways')}</h2><ul>{take}</ul></aside>' if take else ''}
@@ -1617,6 +1653,9 @@ check the facts yourself. Articles are prepared with the help of AI tools.</p>
 <h2>Information we collect</h2>
 <p>We do not ask you to create an account and we do not collect personal information directly. Our hosting provider
 may keep standard server logs (such as IP address, browser type and pages visited) for security and reliability.</p>
+<h2>Affiliate links</h2>
+<p>Some buttons that open a tool are affiliate links: if you sign up or buy through them, we may earn a small commission
+at no extra cost to you. These pages are marked with a short note. Commissions never decide which tools we cover or what we say about them.</p>
 <h2>Cookies and advertising</h2>
 <p>We may show ads served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on
 your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners
@@ -1680,6 +1719,9 @@ STATIC_AR = {
 <h2>المعلومات التي نجمعها</h2>
 <p>لا نطلب منك إنشاء حساب ولا نجمع معلومات شخصية بشكل مباشر. قد يحتفظ مزوّد الاستضافة بسجلات خادم عادية
 (مثل عنوان IP ونوع المتصفح والصفحات التي زرتها) لأغراض الأمان والتشغيل.</p>
+<h2>روابط العمولة</h2>
+<p>بعض أزرار فتح الأدوات روابط عمولة: إذا اشتركت أو اشتريت من خلالها قد نحصل على عمولة صغيرة دون أي تكلفة إضافية عليك.
+نضع ملاحظة قصيرة في هذه الصفحات. العمولة لا تحدد أي الأدوات نكتب عنها ولا ما نقوله عنها.</p>
 <h2>ملفات تعريف الارتباط والإعلانات</h2>
 <p>قد نعرض إعلانات من Google AdSense. يستخدم مزودو الخدمات الخارجيون، ومنهم Google، ملفات تعريف الارتباط لعرض
 إعلانات بناءً على زياراتك السابقة لهذا الموقع أو لمواقع أخرى. يتيح استخدام Google لملفات تعريف الارتباط الإعلانية

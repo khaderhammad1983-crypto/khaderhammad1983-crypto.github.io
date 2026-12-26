@@ -289,3 +289,6 @@ html,body{overflow-x:hidden;max-width:100%}
 .content figure.video .play::after{content:"";position:absolute;left:29px;top:15px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}
 .content figure.video .yt:hover .play{background:#cc0029}
 .content figure.video figcaption{padding:10px 16px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
+
+/* affiliate disclosure under the tool box */
+.aff-note{margin:-6px 0 18px;font-size:.8rem;color:var(--muted)}
