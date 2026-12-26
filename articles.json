@@ -905,12 +905,10 @@
   "video_terms": [
    "embeddinggemma"
   ],
-  "video_ar_tries": 1,
+  "video_ar_tries": 5,
   "video_ar_last": "2026-12-26",
   "video_ar": {
-   "id": "aRIFzzr_Mi0",
-   "title": "EmbeddingGemma 2: كيف تعمل التضمينات متعددة الوسائط أصلياً",
-   "channel": "Google for Developers"
+   "id": ""
   },
   "video_en_tries": 1,
   "video_en_last": "2026-12-26",
@@ -1174,12 +1172,10 @@
   "video_terms": [
    "inkling"
   ],
-  "video_ar_tries": 1,
+  "video_ar_tries": 5,
   "video_ar_last": "2026-12-26",
   "video_ar": {
-   "id": "rxIyBglbQNI",
-   "title": "وداعاً للخوادم: كيفية تثبيت Inkling 2 Mini محلياً في 3 خطوات 💻⚡",
-   "channel": "Inteligencia Artificial y Transhumanismo | J. Des"
+   "id": ""
   },
   "video_en_tries": 1,
   "video_en_last": "2026-12-26",
