@@ -886,6 +886,17 @@ def _shoot(ctx, target, path, scroll=0):
         page.close()
 
 
+def too_similar(p1, p2):
+    """True when the second picture is (almost) the same as the main one, e.g. a page that did not scroll."""
+    try:
+        from PIL import Image, ImageChops, ImageStat
+        a = Image.open(p1).convert("L").resize((160, 90))
+        b = Image.open(p2).convert("L").resize((160, 90))
+        return ImageStat.Stat(ImageChops.difference(a, b)).mean[0] < 12
+    except Exception:
+        return False
+
+
 def add_photos(articles):
     """Give each article real pictures of the tool, taken with a headless browser (made by us, so no
     copyright problem): a main screenshot of the tool's official page, and a second one for inside the
@@ -924,6 +935,10 @@ def add_photos(articles):
                 ok = any(_shoot(ctx, t, photo2_path(a)) for t in others[:2])
                 if not ok:
                     ok = _shoot(ctx, hero_from or targets[0], photo2_path(a), scroll=760)
+                if ok and os.path.exists(photo_path(a)) and too_similar(photo_path(a), photo2_path(a)):
+                    os.remove(photo2_path(a))
+                    ok = False
+                    log("second screenshot same as the first, dropped:", a["slug"])
                 if ok:
                     made += 1
                     log("second screenshot:", a["slug"])
