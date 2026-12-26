@@ -52,7 +52,11 @@
    ]
   },
   "url_checked": true,
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "rabbit",
+   "os3"
+  ]
  },
  {
   "id": "ff1d0d2ea57e6394",
@@ -107,7 +111,11 @@
    ]
   },
   "url_checked": true,
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "things",
+   "mcp"
+  ]
  },
  {
   "id": "6c0ddd2485f43fe8",
@@ -161,7 +169,11 @@
    ]
   },
   "url_checked": true,
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "violet",
+   "phone"
+  ]
  },
  {
   "id": "8100670d07e30f71",
@@ -215,7 +227,10 @@
    ]
   },
   "url_checked": true,
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "devin"
+  ]
  },
  {
   "id": "03f0f5320e88ecd8",
@@ -271,7 +286,11 @@
    "https://www.anthropic.com/news"
   ],
   "url_checked": true,
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "claude",
+   "5.6"
+  ]
  },
  {
   "id": "8f47520dc9a151f9",
@@ -327,7 +346,11 @@
    "https://proton.me/blog/proton-translate"
   ],
   "url_checked": true,
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "proton",
+   "translate"
+  ]
  },
  {
   "id": "9d5c7c324c85b93f",
@@ -384,7 +407,11 @@
    "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping"
   ],
   "url_checked": true,
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "instinct",
+   "amazon"
+  ]
  },
  {
   "id": "2eef5e54d0f9770d",
@@ -445,7 +472,11 @@
    "https://openai.com/index/introducing-gpt-live/"
   ],
   "url_checked": true,
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "chatgpt",
+   "video"
+  ]
  },
  {
   "id": "73dd2a7b8870ab58",
@@ -498,7 +529,11 @@
    ]
   },
   "url_checked": true,
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "chatgpt",
+   "marketing"
+  ]
  },
  {
   "id": "c2548b031d4fa200",
@@ -557,7 +592,11 @@
     "الإملاء"
    ]
   },
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "claude",
+   "voice"
+  ]
  },
  {
   "id": "0637a82b66cddc53",
@@ -609,7 +648,10 @@
     "لوحة الترتيب"
    ]
   },
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "arena"
+  ]
  },
  {
   "id": "5d241088130ff4cb",
@@ -659,7 +701,10 @@
     "وكلاء الذكاء الاصطناعي"
    ]
   },
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "context7"
+  ]
  },
  {
   "id": "68b223ca4c39b4c8",
@@ -719,7 +764,10 @@
    ]
   },
   "url_checked": true,
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "embeddinggemma"
+  ]
  },
  {
   "id": "c047f4a1b048bebe",
@@ -771,7 +819,10 @@
     "قصص"
    ]
   },
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "kidzi"
+  ]
  },
  {
   "id": "b86d5bc32b72fe8e",
@@ -823,7 +874,10 @@
     "مونتاج"
    ]
   },
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "pollo"
+  ]
  },
  {
   "id": "27911b15c5a96478",
@@ -875,7 +929,10 @@
     "بحث"
    ]
   },
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "notegpt"
+  ]
  },
  {
   "id": "1fd9096066a5613b",
@@ -925,7 +982,10 @@
     "وسائط متعددة"
    ]
   },
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "inkling"
+  ]
  },
  {
   "id": "bd3f7bc849b7ce60",
@@ -979,7 +1039,11 @@
     "تطبيق سطح المكتب"
    ]
   },
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "claude",
+   "quick write"
+  ]
  },
  {
   "id": "c202a2d7eca8cf87",
@@ -1033,7 +1097,11 @@
     "البرمجة بالوصف"
    ]
   },
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "lovable",
+   "app"
+  ]
  },
  {
   "id": "3e457bc6400d79a1",
@@ -1085,7 +1153,10 @@
     "إنتاجية"
    ]
   },
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "skydive"
+  ]
  },
  {
   "id": "624cc6e8f0812054",
@@ -1133,6 +1204,10 @@
     "الذكاء التوليدي"
    ]
   },
-  "photo2_tried": true
+  "photo2_tried": true,
+  "video_terms": [
+   "muse",
+   "meta"
+  ]
  }
 ]

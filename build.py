@@ -1007,6 +1007,170 @@ def image_rel(a):
     return f"images/{a['slug']}.jpg" if os.path.exists(photo_path(a)) else f"images/{a['slug']}.svg"
 
 
+# ---------------------------------------------------------------- videos
+# One explainer video per language from YouTube (embedding is allowed and free): an English video on the
+# English page, an Arabic video on the Arabic page. Found by reading YouTube's public search page (no key),
+# kept only if the title names the tool, the language matches, it is recent and the owner allows embedding.
+YT_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                       "Chrome/131.0 Safari/537.36", "Cookie": "CONSENT=YES+1; SOCS=CAI"}
+GENERIC_WORDS = {"the", "and", "app", "for", "new", "mobile", "integration", "update", "version", "feature",
+                 "features", "tool", "plugin", "agent", "model", "models", "with", "your", "live", "chat", "video"}
+AR_RE = re.compile(r"[\u0600-\u06ff]")
+
+
+def _walk(o, key):
+    if isinstance(o, dict):
+        if key in o:
+            yield o[key]
+        for v in o.values():
+            yield from _walk(v, key)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _walk(v, key)
+
+
+def youtube_search(query, lang):
+    url = ("https://www.youtube.com/results?sp=EgIQAQ%253D%253D&search_query=" + urllib.parse.quote(query)
+           + ("&hl=ar&gl=JO" if lang == "ar" else "&hl=en&gl=US"))
+    raw = fetch(url, headers={**YT_UA, "Accept-Language": "ar,en;q=0.5" if lang == "ar" else "en-US,en;q=0.9"}).decode("utf-8", "ignore")
+    m = re.search(r"var ytInitialData = (\{.*?\});</script>", raw) or re.search(r'ytInitialData"\] = (\{.*?\});', raw)
+    if not m:
+        return []
+    out = []
+    for v in _walk(json.loads(m.group(1)), "videoRenderer"):
+        try:
+            out.append({
+                "id": v["videoId"],
+                "title": "".join(r.get("text", "") for r in v["title"]["runs"]),
+                "channel": "".join(r.get("text", "") for r in (v.get("ownerText") or {}).get("runs", [])),
+                "length": (v.get("lengthText") or {}).get("simpleText", ""),
+                "age": (v.get("publishedTimeText") or {}).get("simpleText", ""),
+            })
+        except Exception:
+            continue
+    return out
+
+
+def _age_days(text):
+    """'3 days ago' / 'منذ 3 أيام' -> days (None when unknown)."""
+    t = (text or "").lower()
+    n = re.search(r"\d+", t)
+    n = int(n.group()) if n else 1
+    for words, days in ((("minute", "hour", "دقيق", "ساع"), 0), (("day", "يوم", "أيام", "ايام"), 1),
+                        (("week", "أسبوع", "أسابيع", "اسبوع"), 7), (("month", "شهر", "أشهر"), 30),
+                        (("year", "سنة", "سنوات", "عام"), 365)):
+        if any(w in t for w in words):
+            return n * days
+    return None
+
+
+def _seconds(length):
+    parts = [int(x) for x in re.findall(r"\d+", length or "")]
+    total = 0
+    for p in parts:
+        total = total * 60 + p
+    return total
+
+
+def _name_ok(title, a, lang):
+    t = title.lower()
+    words = [w for w in re.split(r"[^a-z0-9]+", (a.get("product") or "").lower()) if len(w) > 2]
+    key = a.get("video_terms") or [w for w in words if w not in GENERIC_WORDS] or words
+    if not key:
+        return False
+    if sum(w in t for w in key) >= (len(key) if len(key) <= 2 else 2):
+        return True
+    if lang == "ar":  # the Arabic name, e.g. "بروتون ترانسليت"
+        ar_words = [w for w in re.split(r"\s+", ((a.get("ar") or {}).get("product") or "")) if len(w) > 2]
+        ar_key = [w for w in ar_words if w not in ("تطبيق", "أداة", "ميزة", "في", "من", "تحديث")]
+        return bool(ar_key) and ar_key[0] in title
+    return False
+
+
+def embeddable(vid):
+    try:
+        fetch(f"https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v={vid}", headers=YT_UA)
+        return True
+    except Exception:
+        return False
+
+
+def pick_video(a, lang):
+    product = a.get("product") or ""
+    if lang == "ar":
+        ar_name = (a.get("ar") or {}).get("product") or ""
+        queries = [f"شرح {product}", f"{product} بالعربي"] + ([f"شرح {ar_name}"] if ar_name else [])
+    else:
+        queries = [f"{product} how to use", f"{product}"]
+    seen = set()
+    for q in queries:
+        try:
+            results = youtube_search(q, lang)
+        except Exception as e:
+            log("youtube search failed:", q, e)
+            return None  # try again next run
+        for v in results[:15]:
+            if v["id"] in seen:
+                continue
+            seen.add(v["id"])
+            title = v["title"]
+            arabic = len(AR_RE.findall(title)) >= 4
+            if (lang == "ar") != arabic:
+                continue
+            age, secs = _age_days(v["age"]), _seconds(v["length"])
+            if age is None or age > 90 or not (45 <= secs <= 40 * 60):
+                continue
+            if not _name_ok(title, a, lang):
+                continue
+            if not embeddable(v["id"]):
+                continue
+            return {"id": v["id"], "title": title[:140], "channel": v["channel"][:80]}
+    return {}
+
+
+def add_videos(articles, limit=30):
+    """Look for missing videos; a language with no good video yet is tried again every 2 days, 5 times."""
+    today = dt.date.today()
+    searches = 0
+    for a in articles:
+        for lang in ("en", "ar"):
+            field = f"video_{lang}"
+            if a.get(field) or searches >= limit:
+                continue
+            tries = a.get(f"{field}_tries", 0)
+            last = a.get(f"{field}_last")
+            if tries >= 5 or (last and (today - dt.date.fromisoformat(last)).days < 2):
+                continue
+            searches += 1
+            got = pick_video(a, lang)
+            if got is None:
+                continue
+            a[f"{field}_tries"], a[f"{field}_last"] = tries + 1, today.isoformat()
+            if got:
+                a[field] = got
+                log(f"video {lang}:", a["slug"], "->", got["id"], got["title"], "|", got["channel"])
+            else:
+                log(f"no {lang} video yet:", a["slug"])
+    return searches
+
+
+def video_block(a, root):
+    v = a.get("video_ar" if LANG == "ar" else "video_en")
+    if not v or not isinstance(v, dict) or not v.get("id"):
+        return ""
+    vid = E(v["id"])
+    frame = (f"<iframe src=&quot;https://www.youtube-nocookie.com/embed/{vid}?autoplay=1&amp;rel=0&quot; "
+             f"title=&quot;{E(E(v.get('title', '')))}&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture&quot; "
+             f"allowfullscreen></iframe>")
+    head = "شاهد الشرح بالفيديو" if LANG == "ar" else "Watch it in action"
+    via = "فيديو من يوتيوب" if LANG == "ar" else "Video on YouTube"
+    return (f'<figure class="video"><h3>{head}</h3><a class="yt" href="https://www.youtube.com/watch?v={vid}" '
+            f'target="_blank" rel="noopener" onclick="this.outerHTML=\'{frame}\';return false;">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="{E(v.get("title", ""))}" loading="lazy" '
+            f'width="480" height="360"><span class="play" aria-hidden="true"></span></a>'
+            f'<figcaption>{E(v.get("title", ""))} &middot; {via}: {E(v.get("channel", ""))}</figcaption></figure>')
+
+
 # ---------------------------------------------------------------- rendering
 COLORS = {"Tools": ("#059669", "#0ea5e9"), "Features": ("#7c3aed", "#2563eb"),
           "Guides": ("#ea580c", "#db2777"), "Apps": ("#0f766e", "#1e3a8a")}
@@ -1309,6 +1473,11 @@ def body_with_pictures(a, root):
     """The article text with its second screenshot placed inside it, before the third section
     (after "What it does" and "How to use it"), so readers see the tool while they read the steps."""
     body = L(a, "body") or ""
+    heads = [m.start() for m in re.finditer(r"<h2", body)]
+    at = heads[2] if len(heads) >= 3 else (heads[-1] if heads else len(body))
+    vid = video_block(a, root)
+    if vid:
+        body = body[:at] + vid + body[at:]
     if not os.path.exists(photo2_path(a)):
         return body
     dom = urllib.parse.urlparse(a.get("tool_url") or "").netloc.replace("www.", "")
@@ -1316,9 +1485,7 @@ def body_with_pictures(a, root):
     fig = (f'<figure class="shot"><img src="{root}images/{a["slug"]}-2.jpg" alt="{E(name)} - {T("Screenshot")}" '
            f'loading="lazy" width="1280" height="720"><figcaption>{T("Inside the tool")}: {E(name)} &middot; '
            f'{T("How it looks on the official website")}{(" (" + E(dom) + ")") if dom else ""}</figcaption></figure>')
-    heads = [m.start() for m in re.finditer(r"<h2", body)]
-    at = heads[2] if len(heads) >= 3 else (heads[-1] if heads else len(body))
-    return body[:at] + fig + body[at:]
+    return body[:at] + fig + body[at:]  # the screenshot first, then the video
 
 
 def render_article(a, articles):
@@ -1590,7 +1757,8 @@ def build():
     added = add_new_articles(articles)
     links = fill_official_links(articles)
     photos = add_photos(articles) if os.environ.get("MAKE_PHOTOS") == "1" else 0
-    if links or photos:
+    videos = add_videos(articles) if os.environ.get("MAKE_PHOTOS") == "1" else 0
+    if links or photos or videos:
         save_articles(articles)
     translated = add_translations(articles)
     articles.sort(key=lambda a: a["published"], reverse=True)
