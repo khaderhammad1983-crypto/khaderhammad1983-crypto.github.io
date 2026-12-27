@@ -283,9 +283,9 @@ def gemini(prompt, key):
     last, limited = None, 0
     for model in GEMINI_MODELS:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        for attempt in range(2):
+        for attempt in range(3):
             try:
-                raw = fetch(url, timeout=90, data=body, headers={
+                raw = fetch(url, timeout=120, data=body, headers={
                     "Content-Type": "application/json", "x-goog-api-key": key})
                 data = json.loads(raw)
                 text = data["candidates"][0]["content"]["parts"][0]["text"]
@@ -298,8 +298,8 @@ def gemini(prompt, key):
                 if e.code == 429:  # this model's free quota is used up: try the next model
                     limited += 1
                     break
-                if e.code in (500, 503) and attempt == 0:  # busy for a moment: wait, then try once more
-                    time.sleep(20)
+                if e.code in (500, 503) and attempt < 2:  # busy for a moment: wait, then try again
+                    time.sleep(30)
                     continue
                 if e.code in (400, 404, 500, 503):
                     time.sleep(5)
@@ -308,11 +308,45 @@ def gemini(prompt, key):
             except Exception as e:
                 last = f"{model}: {e}"
                 log("gemini error", last)
-                time.sleep(5)
-                break  # timed out or failed: move to the next model instead of waiting 90s again on a slow one
+                if attempt == 0:  # one more try after a pause, then move to the next model
+                    time.sleep(15)
+                    continue
+                break
     if limited == len(GEMINI_MODELS):  # every model is out of free quota: stop this run, the next run tries again
         raise RuntimeError(f"HTTP 429 (free quota used up) {last}")
     raise RuntimeError(last or "gemini failed")
+
+
+RESEARCH_PROMPT = """Research this newly launched AI product using Google Search and write plain factual notes
+(no marketing, no guessing) for a writer: what it is, who makes it, its official website URL, what it does,
+main features, how to start using it (steps), platforms (web/iOS/Android/desktop), price or free plan, and
+any limits or availability notes. If you cannot find reliable information, reply with exactly: NOT FOUND.
+
+Product: {title}
+Launch blurb: {summary}
+Listing page: {link}
+"""
+
+
+def research(it, key):
+    """Facts about a tool whose feed entry is only a line long, found with Google Search grounding."""
+    body = json.dumps({
+        "contents": [{"parts": [{"text": RESEARCH_PROMPT.format(**it)}]}],
+        "tools": [{"google_search": {}}],
+        "generationConfig": {"temperature": 0.2},
+    }).encode()
+    for model in GEMINI_MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        for attempt in range(2):
+            try:
+                data = json.loads(fetch(url, timeout=120, data=body, headers={
+                    "Content-Type": "application/json", "x-goog-api-key": key}))
+                text = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+                return "" if "NOT FOUND" in text[:40] else text[:6000]
+            except Exception as e:
+                log("research error", model, e)
+                time.sleep(20 if attempt == 0 else 5)
+    return ""
 
 
 # ---------------------------------------------------------------- Arabic translation
@@ -580,8 +614,12 @@ Editor's note (may be empty, use only as a hint, never as a fact): {note}
 def add_one(it, iid, key, articles, used_slugs, now, manual=None):
         page = source_text(it["link"])
         if len(page) < 400 and len(it["summary"]) < 200:
-            log("skip (too little source text):", it["title"])
-            return False
+            found = research(it, key)  # short feed entry (e.g. Product Hunt): look the tool up first
+            if len(found) < 400:
+                log("skip (too little source text, nothing found):", it["title"])
+                return False
+            log("researched with Google Search:", it["title"])
+            page = found
         prompt = PROMPT.format(site=SITE_NAME, cats=", ".join(CATEGORIES), source=it["source"],
                                title=it["title"], summary=it["summary"], page=page)
         if manual is not None:
