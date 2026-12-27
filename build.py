@@ -328,25 +328,56 @@ Listing page: {link}
 """
 
 
+GROUNDING_OK = [True]   # switched off for the rest of the run after the first 429 (no free search quota)
+
+
+def reader(url):
+    """A page's readable text through the free r.jina.ai reader, which also renders script-built pages."""
+    try:
+        txt = fetch("https://r.jina.ai/" + url, timeout=60, headers={"Accept": "text/plain", "X-Return-Format": "text"})
+        return txt if isinstance(txt, str) else txt.decode("utf-8", "ignore")
+    except Exception as e:
+        log("reader error", url, e)
+        return ""
+
+
 def research(it, key):
-    """Facts about a tool whose feed entry is only a line long, found with Google Search grounding."""
+    """Facts about a tool whose feed entry is only a line long: its listing page and its own website,
+    read through a page reader; Google Search grounding only as a last try."""
+    notes = ""
+    listing = reader(it.get("link", "")) if it.get("link") else ""
+    if listing:
+        notes += listing[:4000]
+        site = None
+        for u in re.findall(r"https?://[^\s)\]\"'<>]+", listing):
+            host = urllib.parse.urlparse(u).netloc.lower()
+            if host and not any(x in host for x in ("producthunt", "ph-files", "imgix", "jina.ai", "google",
+                                                    "twitter", "x.com", "linkedin", "facebook", "youtube",
+                                                    "github.com/producthunt", "cloudfront", "apple.com/app")):
+                site = u.split("?")[0]
+                break
+        if site:
+            own = reader(site)
+            if own:
+                notes += "\n\nOFFICIAL WEBSITE (" + site + "):\n" + own[:4000]
+    if len(notes) >= 400 or not GROUNDING_OK[0]:
+        return notes[:8000]
     body = json.dumps({
         "contents": [{"parts": [{"text": RESEARCH_PROMPT.format(**it)}]}],
         "tools": [{"google_search": {}}],
         "generationConfig": {"temperature": 0.2},
     }).encode()
-    for model in GEMINI_MODELS:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        for attempt in range(2):
-            try:
-                data = json.loads(fetch(url, timeout=120, data=body, headers={
-                    "Content-Type": "application/json", "x-goog-api-key": key}))
-                text = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
-                return "" if "NOT FOUND" in text[:40] else text[:6000]
-            except Exception as e:
-                log("research error", model, e)
-                time.sleep(20 if attempt == 0 else 5)
-    return ""
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODELS[0]}:generateContent"
+    try:
+        data = json.loads(fetch(url, timeout=120, data=body, headers={
+            "Content-Type": "application/json", "x-goog-api-key": key}))
+        text = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+        return notes if "NOT FOUND" in text[:40] else text[:6000]
+    except Exception as e:
+        log("research error", e)
+        if "429" in str(e):
+            GROUNDING_OK[0] = False
+    return notes
 
 
 # ---------------------------------------------------------------- Arabic translation
@@ -618,7 +649,7 @@ def add_one(it, iid, key, articles, used_slugs, now, manual=None):
             if len(found) < 400:
                 log("skip (too little source text, nothing found):", it["title"])
                 return False
-            log("researched with Google Search:", it["title"])
+            log("researched (listing + website):", it["title"])
             page = found
         prompt = PROMPT.format(site=SITE_NAME, cats=", ".join(CATEGORIES), source=it["source"],
                                title=it["title"], summary=it["summary"], page=page)
