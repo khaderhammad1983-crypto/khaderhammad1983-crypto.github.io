@@ -79,7 +79,7 @@ CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "")
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", "")  # e.g. ca-pub-123..., empty until approved
 MAX_NEW_PER_RUN = int(os.environ.get("MAX_NEW_PER_RUN", "3") or "3")
 MAX_AGE_DAYS = 4
-TIME_BUDGET = int(os.environ.get("TIME_BUDGET", "540"))  # seconds of news work per run
+TIME_BUDGET = int(os.environ.get("TIME_BUDGET", "900"))  # seconds of news work per run
 START = time.time()
 GEMINI_MODELS = [m for m in os.environ.get("GEMINI_MODEL", "gemini-flash-latest,gemini-flash-lite-latest").split(",") if m]
 CATEGORIES = ["Tools", "Features", "Guides", "Apps"]
@@ -298,8 +298,8 @@ def gemini(prompt, key):
                 if e.code == 429:  # this model's free quota is used up: try the next model
                     limited += 1
                     break
-                if e.code in (500, 503) and attempt < 2:  # busy for a moment: wait, then try again
-                    time.sleep(30)
+                if e.code in (500, 503) and attempt < 1:  # busy for a moment: one short wait, then the next model
+                    time.sleep(10)
                     continue
                 if e.code in (400, 404, 500, 503):
                     time.sleep(5)
@@ -538,7 +538,7 @@ def add_from_sheet(articles, key, used_slugs, now):
         it = {"title": row["name"], "link": row["url"], "summary": row["note"],
               "source": urllib.parse.urlparse(row["url"]).netloc.replace("www.", "")}
         signal.signal(signal.SIGALRM, _alarm)
-        signal.alarm(170)
+        signal.alarm(300)
         try:
             ok = add_one(it, iid, key, articles, used_slugs, now, manual=row)
             done[rkey] = {"name": row["name"], "date": now.date().isoformat(),
@@ -585,7 +585,7 @@ def add_new_articles(articles):
         seen_ids.add(iid)
         seen_titles.append(nt)
         signal.signal(signal.SIGALRM, _alarm)
-        signal.alarm(170)  # hard limit per story, so one slow site or API call can't stall the run
+        signal.alarm(300)  # hard limit per story, so one slow site or API call can't stall the run
         try:
             if add_one(it, iid, key, articles, used_slugs, now):
                 added += 1
