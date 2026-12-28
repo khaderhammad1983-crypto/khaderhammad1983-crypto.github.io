@@ -1632,7 +1632,7 @@ def write_images(a):
 # Drawn from HTML with the headless browser that already takes the screenshots (free, no AI images, no
 # stock photos). Used on the cards, at the top of the article and as the picture shown when a link is shared.
 # Kept in covers/ and redrawn only when the article's name, pitch, price or screenshot changes.
-COVER_VER = "c3"
+COVER_VER = "c4"
 COVER_DIR = os.path.join(ROOT, "covers")
 COVER_INDEX = os.path.join(COVER_DIR, "index.json")
 COVER_KIND = {"Tools": ("NEW AI TOOL", "أداة ذكاء اصطناعي جديدة"), "Features": ("NEW FEATURE", "ميزة جديدة"),
@@ -1718,9 +1718,9 @@ def cover_html(a, icon_uri):
         visual = (f'<div class="rings"><span></span><span></span><span></span></div>'
                   f'<div class="tile big">{icon}</div>' + (f'<div class="dom">{E(dom)}</div>' if dom else ""))
         vis_cls = "vis solo"
-    font = ("https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=block" if ar else
+    font = ("https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=block" if ar else
             "https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=block")
-    family = "'Cairo',sans-serif" if ar else "'Inter',sans-serif"
+    family = "'Tajawal',sans-serif" if ar else "'Inter',sans-serif"
     side, other = ("right", "left") if ar else ("left", "right")
     tilt = "14deg" if ar else "-14deg"
     return f"""<!doctype html><html lang="{LANG}" dir="{'rtl' if ar else 'ltr'}"><head><meta charset="utf-8">
@@ -1739,7 +1739,7 @@ body{{position:relative;background:#060a16;font-family:{family};color:#fff}}
 .kind{{display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:999px;font-size:21px;font-weight:800;
  letter-spacing:{'0' if ar else '.14em'};color:{c1};background:rgba(255,255,255,.06);border:2px solid {c1}88}}
 .kind:before{{content:"";width:11px;height:11px;border-radius:50%;background:{c1};box-shadow:0 0 14px {c1}}}
-h1{{font-size:{size}px;line-height:{'1.25' if ar else '1.04'};font-weight:900;letter-spacing:{'0' if ar else '-.035em'};margin:26px 0 18px;
+h1{{font-size:{size}px;line-height:{'1.2' if ar else '1.04'};font-weight:900;letter-spacing:{'0' if ar else '-.035em'};margin:26px 0 18px;
  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 4px 24px rgba(0,0,0,.45)}}
 p{{font-size:{'27' if ar else '28'}px;line-height:1.4;color:#cdd6e8;font-weight:{'600' if ar else '500'};
  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
