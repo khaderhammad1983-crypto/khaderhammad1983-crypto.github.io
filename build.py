@@ -51,6 +51,10 @@ UI_AR = {
     "No tools in this section yet. New guides arrive twice a day.": "لا توجد أدوات في هذا القسم بعد. تُضاف شروحات جديدة مرتين يومياً.",
     "min read": "دقائق قراءة", "Screenshot": "لقطة شاشة", "Image": "الصورة",
     "Inside the tool": "من داخل الأداة", "How it looks on the official website": "هكذا تبدو على الموقع الرسمي",
+    "Share": "شارك", "Share on": "شارك على", "Copy link": "انسخ الرابط", "Follow us": "تابعنا",
+    "Found it useful? Share it with a friend": "استفدت؟ شاركها مع صديق", "Top story": "أبرز ما نشرناه",
+    "Editor&#39;s picks": "اختيارات المحرر", "Free to try": "جرّبها مجاناً", "Tools with a free plan": "أدوات فيها خطة مجانية",
+    "All tools and features": "كل الأدوات والميزات",
 }
 AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر",
              "أكتوبر", "نوفمبر", "ديسمبر"]
@@ -1136,7 +1140,7 @@ def photo_credit(a):
 
 def image_rel(a):
     """The article's picture as served on the site: its photo if it has one, else the drawn illustration."""
-    return f"images/{a['slug']}.jpg" if os.path.exists(photo_path(a)) else f"images/{a['slug']}.svg"
+    return cover_rel(a) or (f"images/{a['slug']}.jpg" if os.path.exists(photo_path(a)) else f"images/{a['slug']}.svg")
 
 
 # ---------------------------------------------------------------- videos
@@ -1445,6 +1449,12 @@ def page(title, desc, body, root, path, extra_head="", active=""):
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:site_name" content="{E(site_name())}">
 <meta property="og:locale" content="{'ar_AR' if LANG == 'ar' else 'en_US'}">
+{f'<meta property="og:url" content="{E(canonical)}">' if canonical else ''}
+<meta name="twitter:title" content="{E(title)}">
+<meta name="twitter:description" content="{E(desc)}">
+<link rel="manifest" href="{root}{'../' if LANG == 'ar' else ''}manifest.webmanifest">
+<link rel="apple-touch-icon" href="{root}{'../' if LANG == 'ar' else ''}logo-512.png">
+<link rel="preconnect" href="https://www.google.com">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0f1c">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
@@ -1458,6 +1468,7 @@ def page(title, desc, body, root, path, extra_head="", active=""):
 <header class="site-head"><div class="wrap head-row">
 {logo(root)}
 <nav class="nav" aria-label="{T('Sections')}">{nav}{switch}</nav>
+<div class="social" aria-label="{T('Follow us')}">{"".join(f'<a class="so so-{k}" href="{h}" target="_blank" rel="noopener" title="{E(nar if LANG == "ar" else n)}" aria-label="{E(nar if LANG == "ar" else n)}">{icon(k, 20)}</a>' for k, n, nar, h in FOLLOW)}</div>
 </div></header>
 <main class="wrap">
 {body}
@@ -1469,6 +1480,7 @@ def page(title, desc, body, root, path, extra_head="", active=""):
 <div><h4>{T('Site')}</h4><ul><li><a href="{root}about.html">{T('About')}</a></li><li><a href="{root}contact.html">{T('Contact')}</a></li>
 <li><a href="{root}privacy.html">{T('Privacy Policy')}</a></li><li><a href="{root}terms.html">{T('Terms of Use')}</a></li>
 <li><a href="{root}{'../' if LANG == 'ar' else ''}feed.xml">{T('RSS feed')}</a></li></ul></div>
+<div><h4>{T('Follow us')}</h4><ul>{"".join(f'<li><a class="foot-so" href="{h}" target="_blank" rel="noopener">{icon(k, 18)} {nar if LANG == "ar" else n}</a></li>' for k, n, nar, h in FOLLOW)}</ul></div>
 </div>
 <div class="foot-bottom">{"&copy; 2026 الذكاء الاصطناعي العملي. دليلك اليومي لأحدث أدوات الذكاء الاصطناعي وطريقة استخدامها. جميع الحقوق محفوظة." if LANG == "ar" else "&copy; 2026 Practical AI Today. Your daily guide to the newest AI tools and how to use them. All rights reserved."}</div>
 </div></footer>
@@ -1599,6 +1611,10 @@ def write_images(a):
         shutil.copy(photo2_path(a), os.path.join(OUT, "images", f"{a['slug']}-2.jpg"))
     if os.path.exists(photo_path(a)):
         shutil.copy(photo_path(a), os.path.join(OUT, "images", f"{a['slug']}.jpg"))
+    if cover_rel(a):
+        shutil.copy(cover_file(a, LANG), os.path.join(OUT, cover_rel(a)))
+        return cover_rel(a)
+    if os.path.exists(photo_path(a)):
         return f"images/{a['slug']}.jpg"
     if cairosvg:
         try:
@@ -1610,14 +1626,234 @@ def write_images(a):
     return None
 
 
-def share_meta(img_rel, kind="website"):
+# ---------------------------------------------------------------- cover pictures
+# Every article gets a designed cover (1200x630) in each language: the tool's own screenshot in a browser
+# frame, its icon, the tool name, a one-line pitch and the section, on the site's dark brand background.
+# Drawn from HTML with the headless browser that already takes the screenshots (free, no AI images, no
+# stock photos). Used on the cards, at the top of the article and as the picture shown when a link is shared.
+# Kept in covers/ and redrawn only when the article's name, pitch, price or screenshot changes.
+COVER_VER = "c4"
+COVER_DIR = os.path.join(ROOT, "covers")
+COVER_INDEX = os.path.join(COVER_DIR, "index.json")
+COVER_KIND = {"Tools": ("NEW AI TOOL", "أداة ذكاء اصطناعي جديدة"), "Features": ("NEW FEATURE", "ميزة جديدة"),
+              "Guides": ("STEP-BY-STEP GUIDE", "شرح خطوة بخطوة"), "Apps": ("NEW AI APP", "تطبيق ذكاء اصطناعي جديد")}
+COVER_ACC = {"Tools": ("#34d399", "#06b6d4"), "Features": ("#a78bfa", "#6366f1"),
+             "Guides": ("#fb923c", "#ec4899"), "Apps": ("#2dd4bf", "#3b82f6")}
+FREE_RE = re.compile(r"\bfree\b|مجان", re.I)
+
+
+def cover_file(a, lang):
+    return os.path.join(COVER_DIR, lang, f"{a['slug']}.jpg")
+
+
+def cover_rel(a):
+    """The cover as served from the page being written ('' if it has not been drawn yet)."""
+    return f"images/{a['slug']}-cover.jpg" if os.path.exists(cover_file(a, LANG)) else ""
+
+
+def price_badge(a):
+    price = (L(a, "price") or "").strip()
+    if not price or price in ("Price not stated", T("Price not stated")):
+        return ""
+    if FREE_RE.search(price):
+        return "فيها خطة مجانية" if LANG == "ar" else "FREE PLAN"
+    return price if len(price) <= 18 else ""
+
+
+def cover_key(a, lang):
+    global LANG
+    old, LANG = LANG, lang
+    try:
+        parts = [COVER_VER, lang, a["category"], L(a, "product") or "", L(a, "tagline") or L(a, "meta") or "",
+                 L(a, "title") or "", price_badge(a), a.get("tool_url") or ""]
+    finally:
+        LANG = old
+    h = hashlib.md5(json.dumps(parts, ensure_ascii=False).encode("utf-8"))
+    if os.path.exists(photo_path(a)):
+        with open(photo_path(a), "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()[:16]
+
+
+def _data_uri(raw, mime):
+    import base64
+    return f"data:{mime};base64," + base64.b64encode(raw).decode("ascii")
+
+
+def tool_icon_uri(a):
+    dom = urllib.parse.urlparse(a.get("tool_url") or "").netloc
+    if not dom:
+        return ""
+    try:
+        raw = fetch(f"https://www.google.com/s2/favicons?domain={dom}&sz=128", timeout=15)
+        if isinstance(raw, str):
+            raw = raw.encode("latin-1")
+        return _data_uri(raw, "image/png") if raw and len(raw) > 200 else ""
+    except Exception:
+        return ""
+
+
+def cover_html(a, icon_uri):
+    """The cover page for the language being written (LANG)."""
+    ar = LANG == "ar"
+    c1, c2 = COVER_ACC.get(a["category"], COVER_ACC["Tools"])
+    name = L(a, "product") or L(a, "title")
+    pitch = L(a, "tagline") or L(a, "meta") or ""
+    kind = COVER_KIND.get(a["category"], COVER_KIND["Tools"])[1 if ar else 0]
+    n = len(name)
+    size = 86 if n <= 12 else 72 if n <= 20 else 60 if n <= 30 else 50 if n <= 42 else 42
+    dom = urllib.parse.urlparse(a.get("tool_url") or "").netloc.replace("www.", "")
+    badge = price_badge(a)
+    logo = LOGO_SVG.replace('width="30" height="30"', 'width="46" height="46"')
+    brand = (f'<div class="brand">{logo}<b>{E(AR_NAME if ar else SITE_NAME)}</b>'
+             f'<span class="cta">{"طريقة الاستخدام" if ar else "How to use it"} {"&larr;" if ar else "&rarr;"}</span></div>')
+    icon = (f'<img src="{icon_uri}" alt="">' if icon_uri else logo.replace('width="46" height="46"', 'width="100%" height="100%"'))
+    if os.path.exists(photo_path(a)):
+        with open(photo_path(a), "rb") as f:
+            shot = _data_uri(f.read(), "image/jpeg")
+        visual = (f'<div class="win"><div class="bar"><i></i><i></i><i></i><span>{E(dom or name)}</span></div>'
+                  f'<img src="{shot}" alt=""></div><div class="tile">{icon}</div>')
+        vis_cls = "vis"
+    else:
+        visual = (f'<div class="rings"><span></span><span></span><span></span></div>'
+                  f'<div class="tile big">{icon}</div>' + (f'<div class="dom">{E(dom)}</div>' if dom else ""))
+        vis_cls = "vis solo"
+    font = ("https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=block" if ar else
+            "https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=block")
+    family = "'Tajawal',sans-serif" if ar else "'Inter',sans-serif"
+    side, other = ("right", "left") if ar else ("left", "right")
+    tilt = "14deg" if ar else "-14deg"
+    return f"""<!doctype html><html lang="{LANG}" dir="{'rtl' if ar else 'ltr'}"><head><meta charset="utf-8">
+<link rel="stylesheet" href="{font}"><style>
+*{{box-sizing:border-box;margin:0;padding:0}}
+html,body{{width:1200px;height:630px;overflow:hidden}}
+body{{position:relative;background:#060a16;font-family:{family};color:#fff}}
+.bg{{position:absolute;inset:0;background:
+ radial-gradient(620px 520px at {'22%' if ar else '78%'} 52%,{c1}55,transparent 70%),
+ radial-gradient(520px 420px at {'92%' if ar else '8%'} 0%,{c2}40,transparent 70%),
+ linear-gradient(135deg,#0b1224,#060a16 60%)}}
+.grid{{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;
+ -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}}
+.text{{position:absolute;{side}:64px;top:62px;width:540px;z-index:3}}
+.kind{{display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:999px;font-size:21px;font-weight:800;
+ letter-spacing:{'0' if ar else '.14em'};color:{c1};background:rgba(255,255,255,.06);border:2px solid {c1}88}}
+.kind:before{{content:"";width:11px;height:11px;border-radius:50%;background:{c1};box-shadow:0 0 14px {c1}}}
+h1{{font-size:{size}px;line-height:{'1.2' if ar else '1.04'};font-weight:900;letter-spacing:{'0' if ar else '-.035em'};margin:26px 0 18px;
+ display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 4px 24px rgba(0,0,0,.45)}}
+p{{font-size:{'27' if ar else '28'}px;line-height:1.4;color:#cdd6e8;font-weight:{'600' if ar else '500'};
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+.price{{display:inline-block;margin-top:22px;padding:9px 18px;border-radius:12px;font-size:22px;font-weight:800;
+ color:#04121f;background:linear-gradient(135deg,{c1},{c2})}}
+.brand{{position:absolute;{side}:64px;bottom:44px;display:flex;align-items:center;gap:14px;font-size:25px;z-index:3}}
+.brand b{{font-weight:800}}
+.cta{{margin-{'right' if ar else 'left'}:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.1);
+ border:1px solid rgba(255,255,255,.22);font-size:19px;font-weight:700;color:#e6ebf5}}
+.vis{{position:absolute;{other}:-70px;top:64px;width:660px;height:440px;z-index:2;perspective:1500px}}
+.win{{position:absolute;inset:0;border-radius:20px;overflow:hidden;background:#0f172a;transform:rotateY({tilt}) rotateX(4deg);
+ transform-origin:{other} center;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 2px {c1}66,0 0 60px {c1}33}}
+.bar{{height:42px;background:#1e293b;display:flex;align-items:center;gap:8px;padding:0 16px;direction:ltr}}
+.bar i{{width:12px;height:12px;border-radius:50%;background:#ef4444}}.bar i:nth-child(2){{background:#f59e0b}}.bar i:nth-child(3){{background:#22c55e}}
+.bar span{{margin-left:14px;flex:1;max-width:330px;padding:5px 14px;border-radius:8px;background:#0f172a;color:#94a3b8;
+ font:600 15px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.win img{{width:100%;height:calc(100% - 42px);object-fit:cover;object-position:top;display:block}}
+.tile{{position:absolute;{side}:-30px;bottom:-26px;width:124px;height:124px;border-radius:30px;background:#fff;padding:20px;
+ box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.08);z-index:4}}
+.tile img,.tile svg{{width:100%;height:100%;object-fit:contain;display:block;border-radius:10px}}
+.solo{{{other}:70px;width:440px}}
+.tile.big{{{side}:auto;left:50%;top:50%;bottom:auto;width:230px;height:230px;margin:-130px 0 0 -115px;border-radius:52px;padding:38px;
+ box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 90px {c1}66}}
+.rings span{{position:absolute;left:50%;top:50%;border-radius:50%;border:2px solid {c1}55;transform:translate(-50%,-62%)}}
+.rings span:nth-child(1){{width:320px;height:320px}}.rings span:nth-child(2){{width:430px;height:430px;border-color:{c1}33}}
+.rings span:nth-child(3){{width:540px;height:540px;border-color:{c1}1f}}
+.dom{{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:700 24px Inter,sans-serif;color:#cbd5e1;direction:ltr}}
+</style></head><body><div class="bg"></div><div class="grid"></div>
+<div class="text"><span class="kind">{E(kind)}</span><h1>{E(name)}</h1><p>{E(pitch)}</p>
+{f'<span class="price">{E(badge)}</span>' if badge else ''}</div>
+<div class="{vis_cls}">{visual}</div>{brand}</body></html>"""
+
+
+def make_covers(articles):
+    """Draw the missing or out-of-date covers (both languages) with the headless browser."""
+    global LANG
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception:
+        log("covers: no headless browser here; cards keep their current pictures")
+        return 0
+    try:
+        with open(COVER_INDEX, encoding="utf-8") as f:
+            index = json.load(f)
+    except Exception:
+        index = {}
+    todo = []
+    for a in articles:
+        for lang in (["en", "ar"] if a.get("ar") else ["en"]):
+            key = cover_key(a, lang)
+            if index.get(f"{lang}/{a['slug']}") != key or not os.path.exists(cover_file(a, lang)):
+                todo.append((a, lang, key))
+    logo_png = os.path.join(COVER_DIR, "logo-512.png")
+    if not todo and os.path.exists(logo_png):
+        return 0
+    made, icons, old = 0, {}, LANG
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            pg = browser.new_page(viewport={"width": 1200, "height": 630})
+            if not os.path.exists(logo_png):  # app icon and publisher logo (PNG) for phones and search engines
+                os.makedirs(COVER_DIR, exist_ok=True)
+                pg.set_viewport_size({"width": 512, "height": 512})
+                pg.set_content('<html><body style="margin:0;background:transparent">'
+                               + LOGO_SVG.replace('width="30" height="30"', 'width="512" height="512"') + "</body></html>")
+                pg.screenshot(path=logo_png, omit_background=True)
+                pg.set_viewport_size({"width": 1200, "height": 630})
+            for a, lang, key in todo:
+                if time.time() - START > TIME_BUDGET + 600:
+                    log("covers: out of time, the rest next run")
+                    break
+                LANG = lang
+                try:
+                    if a["slug"] not in icons:
+                        icons[a["slug"]] = tool_icon_uri(a)
+                    os.makedirs(os.path.dirname(cover_file(a, lang)), exist_ok=True)
+                    pg.set_content(cover_html(a, icons[a["slug"]]), wait_until="networkidle", timeout=30000)
+                    pg.evaluate("document.fonts.ready.then(() => true)")
+                    pg.wait_for_timeout(150)
+                    pg.screenshot(path=cover_file(a, lang), type="jpeg", quality=84)
+                    index[f"{lang}/{a['slug']}"] = key
+                    made += 1
+                except Exception as e:
+                    log("cover failed:", lang, a["slug"], str(e)[:160])
+            browser.close()
+    except Exception as e:
+        log("covers: browser failed:", str(e)[:200])
+    finally:
+        LANG = old
+    # forget covers of articles that were removed
+    live = {f"{l}/{a['slug']}" for a in articles for l in ("en", "ar")}
+    for k in [k for k in index if k not in live]:
+        index.pop(k, None)
+        try:
+            os.remove(os.path.join(COVER_DIR, k + ".jpg"))
+        except OSError:
+            pass
+    os.makedirs(COVER_DIR, exist_ok=True)
+    with open(COVER_INDEX, "w", encoding="utf-8") as f:
+        json.dump(index, f, ensure_ascii=False, indent=0, sort_keys=True)
+    log(f"covers: {made} drawn")
+    return made
+
+
+def share_meta(img_rel, kind="website", alt=""):
     tags = [f'<meta property="og:type" content="{kind}">']
     if SITE_URL and img_rel:
-        url = E(f"{SITE_URL}/{img_rel}")
+        url = E(f"{SITE_URL}/{'ar/' if LANG == 'ar' else ''}{img_rel}")
         tags += [f'<meta property="og:image" content="{url}">',
                  '<meta name="twitter:card" content="summary_large_image">',
                  f'<meta name="twitter:image" content="{url}">']
-        if img_rel.endswith(".png"):
+        if alt:
+            tags += [f'<meta property="og:image:alt" content="{E(alt)}">', f'<meta name="twitter:image:alt" content="{E(alt)}">']
+        if img_rel.endswith(".png") or img_rel.endswith("-cover.jpg"):
             tags += ['<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">']
     else:
         tags.append('<meta name="twitter:card" content="summary">')
@@ -1657,91 +1893,265 @@ def body_with_pictures(a, root):
     vid = video_block(a, root)
     if vid:
         body = body[:at] + vid + body[at:]
-    if not os.path.exists(photo2_path(a)):
-        return body
     dom = urllib.parse.urlparse(a.get("tool_url") or "").netloc.replace("www.", "")
     name = L(a, "product") or a.get("product") or ""
-    fig = (f'<figure class="shot"><img src="{root}images/{a["slug"]}-2.jpg" alt="{E(name)} - {T("Screenshot")}" '
-           f'loading="lazy" width="1280" height="720"><figcaption>{T("Inside the tool")}: {E(name)} &middot; '
-           f'{T("How it looks on the official website")}{(" (" + E(dom) + ")") if dom else ""}</figcaption></figure>')
-    return body[:at] + fig + body[at:]  # the screenshot first, then the video
+
+    def fig(src):
+        return (f'<figure class="shot"><img src="{root}images/{src}" alt="{E(name)} - {T("Screenshot")}" '
+                f'loading="lazy" width="1280" height="720"><figcaption>{T("Inside the tool")}: {E(name)} &middot; '
+                f'{T("How it looks on the official website")}{(" (" + E(dom) + ")") if dom else ""}</figcaption></figure>')
+    if os.path.exists(photo2_path(a)):
+        body = body[:at] + fig(f'{a["slug"]}-2.jpg') + body[at:]  # the screenshot first, then the video
+    # with a designed cover at the top, the real screenshot goes inside the text, after "What it does"
+    if cover_rel(a) and os.path.exists(photo_path(a)) and len(heads) >= 2:
+        body = body[:heads[1]] + fig(f'{a["slug"]}.jpg') + body[heads[1]:]
+    return body
+
+
+
+# ---------------------------------------------------------------- sharing and following
+# Khader's short-video channel "ومضة AI" (same subject: new AI tools), linked from every page.
+FOLLOW = [("youtube", "YouTube", "يوتيوب", "https://www.youtube.com/@WamdaAI_AR"),
+          ("instagram", "Instagram", "إنستغرام", "https://www.instagram.com/wamdaai_ar/")]
+ICONS = {
+    "whatsapp": '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+                '<path d="M8.8 7.9c.3-.4.8-.4 1 0l.9 1.8c.1.3 0 .6-.2.8l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.8-.2l1.8.9c.4.2.4.7 0 1l-.8.7c-.5.5-1.3.6-2 .3-2.5-1-4.4-2.9-5.4-5.4-.3-.7-.2-1.5.3-2z" fill="currentColor"/>',
+    "telegram": '<path d="M21 4.5 3.2 11.3c-.9.4-.9 1 .1 1.3l4.5 1.4 1.7 5.3c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8L22.6 6c.3-1.3-.5-1.9-1.6-1.5zM9.5 14l8.4-5.3-6.6 6.4-.3 3z" fill="currentColor"/>',
+    "facebook": '<path d="M14 8.2h2.3V5h-2.7C10.9 5 10 6.8 10 9.1V11H7.8v3.1H10V21h3.2v-6.9h2.6l.4-3.1h-3V9.4c0-.8.3-1.2.8-1.2z" fill="currentColor"/>',
+    "x": '<path d="M4 4h4.6l11.4 16h-4.6z" fill="currentColor"/><path d="M19.3 4l-5.9 6.8M10.6 13.2 4.7 20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+    "linkedin": '<path d="M6 9.5h3V19H6zM7.5 5a1.7 1.7 0 1 1 0 3.4A1.7 1.7 0 0 1 7.5 5zM11 9.5h2.9v1.3c.5-.9 1.6-1.6 3-1.6 3 0 3.6 1.9 3.6 4.4V19h-3v-4.8c0-1.1 0-2.5-1.6-2.5s-1.9 1.2-1.9 2.4V19h-3z" fill="currentColor"/>',
+    "link": '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+    "share": '<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+    "youtube": '<rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"/><path d="M10 9v6l5.2-3z" fill="#0b0f1c"/>',
+    "instagram": '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/>'
+                 '<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/>',
+}
+
+
+def icon(name, size=20):
+    return f'<svg viewBox="0 0 24 24" width="{size}" height="{size}" aria-hidden="true">{ICONS[name]}</svg>'
+
+
+def article_url(a):
+    return f"{SITE_URL}/{'ar/' if LANG == 'ar' else ''}articles/{a['slug']}.html" if SITE_URL else ""
+
+
+def share_bar(a, end=False):
+    url = article_url(a)
+    if not url:
+        return ""
+    q = urllib.parse.quote
+    title = L(a, "title")
+    links = [("whatsapp", "WhatsApp", "واتساب", f"https://wa.me/?text={q(title + ' ' + url)}"),
+             ("telegram", "Telegram", "تيليجرام", f"https://t.me/share/url?url={q(url)}&text={q(title)}"),
+             ("facebook", "Facebook", "فيسبوك", f"https://www.facebook.com/sharer/sharer.php?u={q(url)}"),
+             ("x", "X", "إكس", f"https://twitter.com/intent/tweet?url={q(url)}&text={q(title)}"),
+             ("linkedin", "LinkedIn", "لينكدإن", f"https://www.linkedin.com/sharing/share-offsite/?url={q(url)}")]
+    ar = LANG == "ar"
+    btns = "".join(f'<a class="sh sh-{k}" href="{E(h)}" target="_blank" rel="noopener nofollow" '
+                   f'title="{T("Share on")} {E(nar if ar else n)}" aria-label="{T("Share on")} {E(nar if ar else n)}">{icon(k)}</a>'
+                   for k, n, nar, h in links)
+    btns += (f'<button class="sh sh-copy" type="button" data-url="{E(url)}" title="{T("Copy link")}" '
+             f'aria-label="{T("Copy link")}">{icon("link")}<span>{T("Copy link")}</span></button>'
+             f'<button class="sh sh-native" type="button" data-url="{E(url)}" data-title="{E(title)}" hidden '
+             f'aria-label="{T("Share")}">{icon("share")}<span>{T("Share")}</span></button>')
+    label = T("Found it useful? Share it with a friend") if end else T("Share")
+    return f'<div class="sharebar{" end" if end else ""}"><span class="sh-label">{label}</span>{btns}</div>'
+
+
+def follow_box(compact=False):
+    ar = LANG == "ar"
+    head = "تابع «ومضة AI» على السوشال ميديا" if ar else "Follow us for 30-second AI tool videos"
+    txt = ("فيديوهات قصيرة يومية تشرح أحدث أدوات الذكاء الاصطناعي بطريقة بسيطة وسريعة."
+           if ar else "Daily short videos showing the newest AI tools in action, from our Arabic channel Wamda AI.")
+    btns = "".join(f'<a class="fbtn f-{k}" href="{h}" target="_blank" rel="noopener">{icon(k, 22)}'
+                   f'<span>{nar if ar else n}</span></a>' for k, n, nar, h in FOLLOW)
+    return (f'<aside class="follow{" compact" if compact else ""}"><div class="f-text"><strong>{head}</strong>'
+            f'<p>{txt}</p></div><div class="f-btns">{btns}</div></aside>')
+
+
+def related_for(a, articles, n=3):
+    """The closest articles: shared tags and product words count most, then same section, then newest."""
+    def words(x):
+        w = {t.lower() for t in (x.get("tags") or [])}
+        w |= {t for t in re.findall(r"[a-z0-9]{4,}", (x.get("product") or "").lower()) if t not in GENERIC_WORDS}
+        return w
+    mine = words(a)
+    scored = []
+    for i, x in enumerate(articles):
+        if x["slug"] == a["slug"]:
+            continue
+        score = 3 * len(mine & words(x)) + (2 if x["category"] == a["category"] else 0) - i * 0.01
+        scored.append((score, x))
+    scored.sort(key=lambda t: -t[0])
+    return [x for _, x in scored[:n]]
+
+
+PAGE_JS = ("<script>(function(){"
+           "var b=document.getElementById('pg');if(b){var f=function(){var h=document.documentElement;"
+           "var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+'%';};"
+           "addEventListener('scroll',f,{passive:true});f();}"
+           "[].forEach.call(document.querySelectorAll('.sh-copy'),function(el){el.addEventListener('click',function(){"
+           "var u=el.getAttribute('data-url');var done=function(){el.classList.add('ok');setTimeout(function(){el.classList.remove('ok')},1800);};"
+           "if(navigator.clipboard){navigator.clipboard.writeText(u).then(done);}else{var t=document.createElement('input');"
+           "t.value=u;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();done();}});});"
+           "if(navigator.share){[].forEach.call(document.querySelectorAll('.sh-native'),function(el){el.hidden=false;"
+           "el.addEventListener('click',function(){navigator.share({title:el.getAttribute('data-title'),url:el.getAttribute('data-url')}).catch(function(){});});});}"
+           "})();</script>")
 
 
 def render_article(a, articles):
     root = "../"
-    related = [x for x in articles if x["category"] == a["category"] and x["slug"] != a["slug"]][:3]
-    if len(related) < 3:
-        related += [x for x in articles if x["slug"] != a["slug"] and x not in related][:3 - len(related)]
+    related = related_for(a, articles, 3)
     png = write_images(a)
     take = "".join(f"<li>{E(t)}</li>" for t in (L(a, "takeaways") or []))
     tags = "".join(f'<span class="chip">#{E(t)}</span>' for t in (L(a, "tags") or []))
-    ld = json.dumps({
-        "@context": "https://schema.org", "@type": "NewsArticle", "headline": L(a, "title"), "inLanguage": LANG,
-        "description": L(a, "meta"), "datePublished": a["published"], "dateModified": a["published"],
-        "image": [f"{SITE_URL}/{png or 'images/' + a['slug'] + '.svg'}"] if SITE_URL else [],
-        "publisher": {"@type": "Organization", "name": site_name()},
-        "author": {"@type": "Organization", "name": f"{site_name()} {T('Editorial')}"},
-        "mainEntityOfPage": f"{SITE_URL}/{'ar/' if LANG == 'ar' else ''}articles/{a['slug']}.html" if SITE_URL else "",
-    }).replace("</", "<\\/")
-    body = f"""<article class="post">
+    pre = f"{SITE_URL}/{'ar/' if LANG == 'ar' else ''}" if SITE_URL else ""
+    img_url = f"{pre}{png or 'images/' + a['slug'] + '.svg'}"
+    logo_url = f"{SITE_URL}/logo-512.png" if SITE_URL and os.path.exists(os.path.join(COVER_DIR, "logo-512.png")) else ""
+    org = {"@type": "Organization", "name": site_name(), "url": pre or None,
+           "sameAs": [h for *_, h in FOLLOW]}
+    if logo_url:
+        org["logo"] = {"@type": "ImageObject", "url": logo_url, "width": 512, "height": 512}
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "NewsArticle", "headline": L(a, "title")[:110], "inLanguage": LANG,
+         "description": L(a, "meta"), "datePublished": a["published"], "dateModified": a["published"],
+         "image": [img_url] if SITE_URL else [], "articleSection": CL(a["category"]),
+         "keywords": ", ".join(L(a, "tags") or []),
+         "publisher": org, "author": {"@type": "Organization", "name": f"{site_name()} {T('Editorial')}", "url": pre or None},
+         "mainEntityOfPage": article_url(a)},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": T("Home"), "item": f"{pre}index.html"},
+            {"@type": "ListItem", "position": 2, "name": CL(a["category"]), "item": f"{pre}category/{a['category'].lower()}.html"},
+            {"@type": "ListItem", "position": 3, "name": L(a, "title"), "item": article_url(a)}]},
+    ]}, ensure_ascii=False).replace("</", "<\\/")
+    hero_alt = f"{L(a, 'product') or L(a, 'title')} - {L(a, 'tagline') or L(a, 'meta') or ''}"
+    body = f"""<div class="progress" aria-hidden="true"><i id="pg"></i></div>
+<article class="post">
 <header class="post-head">
 <p class="crumbs"><a href="{root}index.html">{T('Home')}</a> <span>/</span> <a href="{root}category/{a['category'].lower()}.html">{E(CL(a['category']))}</a></p>
 {badge(a['category'])}
 <h1>{E(L(a, 'title'))}</h1>
 <p class="dek">{E(L(a, 'meta'))}</p>
 <div class="byline"><span class="avatar" aria-hidden="true">{LOGO_SVG}</span><span><strong>{('فريق تحرير ' + AR_NAME) if LANG == 'ar' else E(SITE_NAME) + ' Editorial'}</strong><br><time datetime="{E(a['published'])}">{fmt_date(a['published'])}</time> &middot; {read_time(a)}</span></div>
+{share_bar(a)}
 </header>
-{tool_box(a, root)}{affiliate_note(a)}
-<img class="hero" src="{root}{image_rel(a)}" alt="{E(L(a, 'title'))}" width="1200" height="630">
+<img class="hero" src="{root}{image_rel(a)}" alt="{E(hero_alt)}" width="1200" height="630" fetchpriority="high">
 {photo_credit(a)}
+{tool_box(a, root)}{affiliate_note(a)}
 {f'<aside class="takeaways"><h2>{T('Key takeaways')}</h2><ul>{take}</ul></aside>' if take else ''}
 {ad_slot('article-top')}
 <div class="content">{body_with_pictures(a, root)}</div>
 {ad_slot('article-bottom')}
+{share_bar(a, end=True)}
 <div class="source"><span class="src-icon" aria-hidden="true">&#8599;</span><div><strong>{T('Original source')}</strong><br><a href="{E(a['source_url'])}" rel="nofollow noopener" target="_blank">{E(a['source_title'])}</a> <span class="muted">({E(a['source_name'])})</span></div></div>
 {f'<div class="chips">{tags}</div>' if tags else ''}
+{follow_box()}
 </article>
-{'<section class="block"><div class="block-head"><h2>' + T('Keep reading') + '</h2></div><div class="tgrid">' + ''.join(card(r, root) for r in related) + '</div></section>' if related else ''}"""
+{'<section class="block"><div class="block-head"><h2>' + T('Keep reading') + '</h2></div><div class="tgrid">' + ''.join(card(r, root) for r in related) + '</div></section>' if related else ''}
+{PAGE_JS}"""
+    head = (share_meta(png, "article", hero_alt)
+            + f'<meta property="article:published_time" content="{E(a["published"])}">'
+            + f'<meta property="article:section" content="{E(CL(a["category"]))}">'
+            + "".join(f'<meta property="article:tag" content="{E(t)}">' for t in (L(a, "tags") or [])[:6])
+            + (f'\n<link rel="preload" as="image" href="{root}{image_rel(a)}" fetchpriority="high">' if png else "")
+            + f'\n<script type="application/ld+json">{ld}</script>\n')
     write(f"articles/{a['slug']}.html",
           page(f"{L(a, 'title')} | {site_name()}", L(a, "meta"), body, root, f"articles/{a['slug']}.html",
-               share_meta(png, "article") + f'<script type="application/ld+json">{ld}</script>\n',
-               active=a["category"]))
+               head, active=a["category"]))
+
+
+def pick_score(a, i):
+    """Editor's picks: articles with a real screenshot, an explainer video and a free plan come first."""
+    v = a.get("video_ar" if LANG == "ar" else "video_en")
+    return ((2 if os.path.exists(photo_path(a)) else 0) + (1.5 if isinstance(v, dict) and v.get("id") else 0)
+            + (1 if FREE_RE.search(L(a, "price") or "") else 0) + (0.5 if os.path.exists(photo2_path(a)) else 0)
+            - i * 0.12)
+
+
+def mini_item(a, root):
+    url = f'{root}articles/{a["slug"]}.html'
+    return (f'<li class="mini"><a class="m-img" href="{url}" tabindex="-1" aria-hidden="true"><img src="{root}{image_rel(a)}" '
+            f'alt="" loading="lazy" width="1200" height="630"></a><div>{badge(a["category"])}'
+            f'<h3><a href="{url}">{E(L(a, "product") or L(a, "title"))}</a></h3>'
+            f'<p>{E(L(a, "tagline") or L(a, "meta") or "")}</p></div></li>')
+
+
+def lead_block(a, root):
+    url = f'{root}articles/{a["slug"]}.html'
+    return (f'<article class="feature b-{a["category"].lower()}"><a class="f-img" href="{url}" tabindex="-1" aria-hidden="true">'
+            f'<img src="{root}{image_rel(a)}" alt="" width="1200" height="630" fetchpriority="high"></a>'
+            f'<div class="f-body">{badge(a["category"])}<h2><a href="{url}">{E(L(a, "title"))}</a></h2>'
+            f'<p>{E(L(a, "meta") or "")}</p><div class="meta"><time datetime="{E(a["published"])}">{fmt_date(a["published"])}</time>'
+            f'<span>{read_time(a)}</span></div><a class="t-read" href="{url}">{T("How to use it")} '
+            f'{"&larr;" if LANG == "ar" else "&rarr;"}</a></div></article>')
 
 
 def render_home(articles):
     root = ""
     counts = {c: sum(1 for a in articles if a["category"] == c) for c in CATEGORIES}
     quick = "".join(f'<a class="qpill" href="category/{c.lower()}.html">{CAT_EMOJI.get(c, "")} {CL(c)} '
-                    f'<span>{counts[c]}</span></a>' for c in CATEGORIES)
-    hero = (f'<section class="hero-x"><p class="kick">{E(SITE_URL.replace("https://", "")) if SITE_URL else ""}</p>'
-            f'<h1>{E(site_name())}</h1>'
+                    f'<span>{counts[c]}</span></a>' for c in CATEGORIES if counts[c])
+    hero = (f'<section class="hero-x"><h1>{E(site_name())}</h1>'
             f'<p class="sub">{E(site_tagline())}</p>'
             f'<div class="search"><input id="q" type="search" placeholder="{T('Search tools, e.g. video, voice, apps...')}" '
             f'aria-label="{T('Search tools')}" autocomplete="off"><span aria-hidden="true">&#9906;</span></div>'
             f'<div class="quick">{quick}</div></section>')
+    featured = ""
+    if len(articles) >= 4:
+        # top story: the newest article with a real screenshot (from the last 3 days), else simply the newest
+        newest = dt.datetime.fromisoformat(articles[0]["published"])
+        lead = next((a for a in articles[:6] if os.path.exists(photo_path(a))
+                     and (newest - dt.datetime.fromisoformat(a["published"])).days <= 3), articles[0])
+        rest = [a for a in articles if a is not lead]
+        picks = [a for _, a in sorted(((pick_score(a, i), a) for i, a in enumerate(rest[:20])), key=lambda t: -t[0])][:4]
+        featured = (f'<section class="top-x"><div class="top-main"><div class="block-head"><h2>{T("Top story")}</h2></div>'
+                    f'{lead_block(lead, root)}</div><aside class="top-side"><div class="block-head"><h2>{T("Editor&#39;s picks")}</h2></div>'
+                    f'<ul class="minis">{"".join(mini_item(a, root) for a in picks)}</ul></aside></section>')
+    free = [a for a in articles if FREE_RE.search(L(a, "price") or "")][:10]
+    free_rail = (f'<section class="block rail-x"><div class="block-head"><h2>{T("Free to try")}</h2>'
+                 f'<span class="muted">{T("Tools with a free plan")}</span></div>'
+                 f'<div class="hscroll">{"".join(tool_card(a, root) for a in free)}</div></section>') if len(free) >= 3 else ""
     today = dt.date.today().isoformat()
     n_today = sum(1 for a in articles if a["published"][:10] == today)
-    tabs = (f'<div class="tabs"><span class="tab on"><i class="dot"></i>{T('Latest')} <b>{len(articles)}</b></span>'
-            f'<span class="tab">{T('Today')} <b>{n_today}</b></span>'
-            + "".join(f'<a class="tab" href="category/{c.lower()}.html">{CL(c)} <b>{counts[c]}</b></a>' for c in CATEGORIES)
+    tabs = (f'<div class="block-head latest-head"><h2>{T("All tools and features")}</h2></div>'
+            f'<div class="tabs"><span class="tab on"><i class="dot"></i>{T('Latest')} <b>{len(articles)}</b></span>'
+            + (f'<span class="tab">{T('Today')} <b>{n_today}</b></span>' if n_today else "")
+            + "".join(f'<a class="tab" href="category/{c.lower()}.html">{CL(c)} <b>{counts[c]}</b></a>' for c in CATEGORIES if counts[c])
             + '</div>')
     grid = (f'<div class="tgrid" id="tools">{"".join(tool_card(a, root) for a in articles[:60])}</div>'
             f'<p class="empty" id="noresults" hidden>{T("No tools match your search yet.")}</p>') if articles else \
         f'<p class="empty">{"أول شروحات الأدوات في الطريق، عُد قريباً." if LANG == "ar" else "Our first AI tool guides are on the way. Check back soon."}</p>'
+    # the search box filters the cards; ?q=word in the address fills it (used by search engines too)
     script = ("<script>(function(){var q=document.getElementById('q');if(!q)return;"
-              "var cards=[].slice.call(document.querySelectorAll('.tcard'));var none=document.getElementById('noresults');"
-              "q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();var shown=0;"
+              "var cards=[].slice.call(document.querySelectorAll('#tools .tcard'));var none=document.getElementById('noresults');"
+              "var hide=[].slice.call(document.querySelectorAll('.top-x,.rail-x,.follow'));"
+              "function run(){var v=q.value.trim().toLowerCase();var shown=0;"
               "cards.forEach(function(c){var ok=!v||c.getAttribute('data-search').indexOf(v)>-1;c.hidden=!ok;if(ok)shown++;});"
-              "if(none)none.hidden=shown>0;});})();</script>")
-    body = hero + ad_slot("home-top") + tabs + grid + script
+              "hide.forEach(function(h){h.hidden=!!v;});if(none)none.hidden=shown>0;}"
+              "q.addEventListener('input',run);var p=new URLSearchParams(location.search).get('q');"
+              "if(p){q.value=p;run();}})();</script>")
+    body = (hero + featured + ad_slot("home-top") + free_rail + follow_box(compact=True) + tabs + grid + script)
     lead_png = None
     if articles:
-        for ext in ("jpg", "png"):
-            if os.path.exists(os.path.join(OUT, "images", f"{articles[0]['slug']}.{ext}")):
-                lead_png = f"images/{articles[0]['slug']}.{ext}"
-                break
+        lead_png = cover_rel(articles[0]) or None
+        if lead_png:
+            shutil.copy(cover_file(articles[0], LANG), os.path.join(OUT, lead_png))
+        else:
+            for ext in ("jpg", "png"):
+                if os.path.exists(os.path.join(OUT, "images", f"{articles[0]['slug']}.{ext}")):
+                    lead_png = f"images/{articles[0]['slug']}.{ext}"
+                    break
+    pre = f"{SITE_URL}/{'ar/' if LANG == 'ar' else ''}" if SITE_URL else ""
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "name": site_name(), "url": pre, "inLanguage": LANG,
+         "potentialAction": {"@type": "SearchAction", "target": f"{pre}index.html?q={{search_term_string}}",
+                             "query-input": "required name=search_term_string"}},
+        {"@type": "Organization", "name": site_name(), "url": pre, "sameAs": [h for *_, h in FOLLOW],
+         **({"logo": f"{SITE_URL}/logo-512.png"} if os.path.exists(os.path.join(COVER_DIR, "logo-512.png")) else {})},
+    ]}, ensure_ascii=False).replace("</", "<\\/")
     write("index.html", page(f"{site_name()} - {site_tagline()}", site_tagline(), body, root, "",
-                             share_meta(lead_png)))
+                             share_meta(lead_png) + f'<script type="application/ld+json">{ld}</script>\n'))
 
 
 CAT_DESC = {"Tools": "Brand-new AI tools and websites, and exactly how to use them.",
@@ -1945,23 +2355,38 @@ def render_feeds(articles):
     urls = ["", "about.html", "contact.html", "privacy.html", "terms.html"]
     urls += [f"category/{c.lower()}.html" for c in CATEGORIES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+          'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+
+    def img(a, lang):
+        if not os.path.exists(cover_file(a, lang)):
+            return ""
+        return f"<image:image><image:loc>{E(base)}/{'ar/' if lang == 'ar' else ''}images/{a['slug']}-cover.jpg</image:loc></image:image>"
     for u in urls:
         sm.append(f"<url><loc>{E(base)}/{u}</loc></url>")
     for a in articles:
-        sm.append(f"<url><loc>{E(base)}/articles/{a['slug']}.html</loc><lastmod>{a['published'][:10]}</lastmod></url>")
+        sm.append(f"<url><loc>{E(base)}/articles/{a['slug']}.html</loc><lastmod>{a['published'][:10]}</lastmod>{img(a, 'en')}</url>")
     if AR_SLUGS:
         for u in urls:
             sm.append(f"<url><loc>{E(base)}/ar/{u}</loc></url>")
         for a in articles:
             if a["slug"] in AR_SLUGS:
-                sm.append(f"<url><loc>{E(base)}/ar/articles/{a['slug']}.html</loc><lastmod>{a['published'][:10]}</lastmod></url>")
+                sm.append(f"<url><loc>{E(base)}/ar/articles/{a['slug']}.html</loc><lastmod>{a['published'][:10]}</lastmod>{img(a, 'ar')}</url>")
     sm.append("</urlset>")
     write("sitemap.xml", "\n".join(sm))
+    write("manifest.webmanifest", json.dumps({
+        "name": SITE_NAME, "short_name": "Practical AI", "start_url": "./", "display": "standalone",
+        "background_color": "#0b0f1c", "theme_color": "#0b0f1c",
+        "icons": [{"src": "logo-512.png", "sizes": "512x512", "type": "image/png"},
+                  {"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml"}]}, indent=1))
+    if os.path.exists(os.path.join(COVER_DIR, "logo-512.png")):
+        shutil.copy(os.path.join(COVER_DIR, "logo-512.png"), os.path.join(OUT, "logo-512.png"))
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
     items = "".join(
         f"<item><title>{E(a['title'])}</title><link>{E(base)}/articles/{a['slug']}.html</link>"
         f"<guid>{E(base)}/articles/{a['slug']}.html</guid><description>{E(a['meta'])}</description>"
+        + (f'<enclosure url="{E(base)}/images/{a["slug"]}-cover.jpg" type="image/jpeg" length="{os.path.getsize(cover_file(a, "en"))}"/>'
+           if os.path.exists(cover_file(a, "en")) else "") +
         f"<pubDate>{dt.datetime.fromisoformat(a['published']).strftime('%a, %d %b %Y %H:%M:%S +0000')}</pubDate></item>"
         for a in articles[:30])
     write("feed.xml", f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
@@ -1981,6 +2406,7 @@ def build():
         save_articles(articles)
     translated = add_translations(articles)
     articles.sort(key=lambda a: a["published"], reverse=True)
+    covers = make_covers(articles) if os.environ.get("MAKE_PHOTOS") == "1" or os.environ.get("MAKE_COVERS") == "1" else 0
     AR_SLUGS.update(a["slug"] for a in articles if a.get("ar"))
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -1995,7 +2421,7 @@ def build():
     render_static()
     render_feeds(articles)
     build_arabic(articles)
-    log(f"done: {len(articles)} articles ({added} new, {photos} new photos, {translated} translated)")
+    log(f"done: {len(articles)} articles ({added} new, {photos} new photos, {covers} covers, {translated} translated)")
 
 
 def build_arabic(articles):
