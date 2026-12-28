@@ -1318,11 +1318,16 @@ def add_own_shorts(articles):
     """Put the channel's own Short about the same tool on the Arabic article (in place of a stranger's video).
     Matched by the article's link, or the tool's official page, written in the Short's description.
     Uses the channel's public feed: no key, no quota. Returns how many articles changed."""
-    try:
-        root = ET.fromstring(fetch(f"https://www.youtube.com/feeds/videos.xml?channel_id={WAMDA_CHANNEL_ID}"))
-    except Exception as exc:  # noqa: BLE001 - a bonus, never a reason to fail the build
-        log("wamda feed:", exc)
-        return 0
+    root = None
+    for attempt, feed in enumerate([f"channel_id={WAMDA_CHANNEL_ID}", f"playlist_id=UU{WAMDA_CHANNEL_ID[2:]}"] * 2):
+        try:
+            root = ET.fromstring(fetch(f"https://www.youtube.com/feeds/videos.xml?{feed}", headers=YT_UA))
+            break
+        except Exception as exc:  # noqa: BLE001 - a bonus, never a reason to fail the build
+            log("wamda feed:", feed, exc)
+            time.sleep(3 + attempt * 3)
+    if root is None:
+        return own_shorts_by_search(articles)
     ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
           "m": "http://search.yahoo.com/mrss/"}
     shorts = []
@@ -1352,6 +1357,33 @@ def add_own_shorts(articles):
                     a["wamda_short"] = got
                     changed += 1
                     log("wamda short:", a["slug"], "->", sh["id"], sh["title"])
+                break
+    return changed
+
+
+def own_shorts_by_search(articles, limit=6):
+    """When the channel feed is down: search YouTube for '<tool> ومضة AI' and keep only our channel's video."""
+    changed = searches = 0
+    today = dt.date.today().isoformat()
+    for a in articles:
+        if not a.get("ar") or a.get("wamda_short") or a.get("wamda_short_last") == today or searches >= limit:
+            continue
+        name = (a.get("product") or "").split(":")[0].strip()
+        if not name:
+            continue
+        searches += 1
+        a["wamda_short_last"] = today
+        try:
+            found = youtube_search(f"{name} ومضة AI", "ar")
+        except Exception as exc:  # noqa: BLE001
+            log("wamda search:", exc)
+            continue
+        words = [w for w in re.findall(r"[a-z0-9]{3,}", name.lower()) if w not in GENERIC_WORDS]
+        for v in found:
+            if "ومضة" in v.get("channel", "") and words and any(w in v["title"].lower() for w in words[:2]):
+                a["wamda_short"] = {"id": v["id"], "title": v["title"], "channel": "ومضة AI"}
+                changed += 1
+                log("wamda short (search):", a["slug"], "->", v["id"], v["title"])
                 break
     return changed
 
