@@ -2516,24 +2516,38 @@ def build_arabic(articles):
 # ---------------------------------------------------------------- ومضة AI home page (/wamda/)
 # Khader's channel page, first made on Manus and moved here. Template: wamda/index.html.
 # Rebuilt with every site build: latest Arabic articles + latest public Shorts from the channel feed.
-WAMDA_CHANNEL_ID = "UCjT3JoGw0iFTzLsmp3FKU9w"
+WAMDA_SHORTS_CACHE = os.path.join(ROOT, "covers", "wamda_shorts.json")  # covers/ is committed by the workflow
 
 
 def wamda_shorts(limit=6):
+    """Latest public Shorts of the channel, from its free public feed (no key). The feed often answers 503
+    to GitHub's servers, so a few tries, then the last list that worked (kept in covers/wamda_shorts.json)."""
+    for attempt, feed in enumerate([f"channel_id={WAMDA_CHANNEL_ID}", f"playlist_id=UU{WAMDA_CHANNEL_ID[2:]}"] * 2):
+        try:
+            raw = fetch(f"https://www.youtube.com/feeds/videos.xml?{feed}", timeout=20, headers=YT_UA)
+            raw = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
+        except Exception as e:  # noqa: BLE001 - a bonus, never a reason to fail the build
+            log(f"wamda page feed: {feed} {e}")
+            time.sleep(3 + attempt * 3)
+            continue
+        out = []
+        for entry in re.findall(r"<entry>(.*?)</entry>", raw, re.S):
+            vid = re.search(r"<yt:videoId>([\w-]{6,20})</yt:videoId>", entry)
+            title = re.search(r"<title>(.*?)</title>", entry, re.S)
+            if vid and title:
+                t = re.sub(r"\s*#\S*", "", html.unescape(title.group(1))).strip()  # titles without hashtags
+                out.append([vid.group(1), t or "ومضة AI"])
+        if out:
+            os.makedirs(os.path.dirname(WAMDA_SHORTS_CACHE), exist_ok=True)
+            with open(WAMDA_SHORTS_CACHE, "w", encoding="utf-8") as f:
+                json.dump(out[:12], f, ensure_ascii=False, indent=1)
+            return out[:limit]
     try:
-        raw = fetch(f"https://www.youtube.com/feeds/videos.xml?channel_id={WAMDA_CHANNEL_ID}", timeout=20)
-        raw = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
-    except Exception as e:
-        log(f"wamda: channel feed not read ({e})")
+        with open(WAMDA_SHORTS_CACHE, encoding="utf-8") as f:
+            log("wamda page: feed not read, using the last saved Shorts")
+            return json.load(f)[:limit]
+    except Exception:  # noqa: BLE001
         return []
-    out = []
-    for entry in re.findall(r"<entry>(.*?)</entry>", raw, re.S):
-        vid = re.search(r"<yt:videoId>([\w-]{6,20})</yt:videoId>", entry)
-        title = re.search(r"<title>(.*?)</title>", entry, re.S)
-        if vid and title:
-            t = re.sub(r"\s*#\S*", "", html.unescape(title.group(1))).strip()  # titles without hashtags
-            out.append((vid.group(1), t or "ومضة AI"))
-    return out[:limit]
 
 
 def build_wamda(articles):
