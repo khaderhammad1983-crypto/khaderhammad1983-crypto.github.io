@@ -2551,6 +2551,32 @@ def wamda_shorts(limit=6):
         return []
 
 
+def wamda_affiliates(page_html):
+    """Tool cards on the ومضة page: use Khader's affiliate link (from affiliates.json) when the tool's
+    website has one, marked rel="sponsored nofollow", plus one short disclosure line under the cards."""
+    used = []
+
+    def swap(m):
+        href = html.unescape(m.group(2))
+        aff = affiliate_link({"tool_url": href})
+        if not aff:
+            return m.group(0)
+        used.append(aff)
+        rest = re.sub(r'\brel="[^"]*"', 'rel="sponsored nofollow noopener"', m.group(3))
+        return f'{m.group(1)}href="{E(aff)}"{rest}'
+
+    page_html = re.sub(r'(<a class="tool"[^>]*?)href="([^"]+)"([^>]*>)', swap, page_html)
+    if used:
+        note = ('<p class="aff-note" style="margin:14px 4px 0;font-size:.85rem;opacity:.75">'
+                'بعض روابط الأدوات هنا روابط عمولة: لو اشتركت من خلالها ممكن ناخد عمولة صغيرة من غير أي تكلفة زيادة عليك، '
+                'وده عمره ما بيغيّر رأينا في الأداة.</p>')
+        start = page_html.find('id="tools"')
+        end = page_html.find('</div></section>', start) if start >= 0 else -1
+        if end >= 0:
+            page_html = page_html[:end] + note + page_html[end:]
+    return page_html
+
+
 def build_wamda(articles):
     tpl_path = os.path.join(ROOT, "wamda", "index.html")
     if not os.path.exists(tpl_path):
@@ -2581,6 +2607,7 @@ def build_wamda(articles):
                     .replace("{{YEAR}}", str(dt.date.today().year))
                     .replace("{{ARTICLES}}", "".join(cards))
                     .replace("{{SHORTS_SECTION}}", shorts_html))
+    page_html = wamda_affiliates(page_html)
     write("wamda/index.html", page_html)
     write("wamda/favicon.svg", LOGO_SVG.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1))
     log(f"wamda: home page written ({len(cards)} articles, {len(shorts)} shorts)")
