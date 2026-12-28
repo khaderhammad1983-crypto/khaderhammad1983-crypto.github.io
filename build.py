@@ -1327,7 +1327,7 @@ def add_own_shorts(articles):
             log("wamda feed:", feed, exc)
             time.sleep(3 + attempt * 3)
     if root is None:
-        return own_shorts_by_search(articles)
+        return 0  # no guessing by search: other channels share the name
     ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
           "m": "http://search.yahoo.com/mrss/"}
     shorts = []
@@ -1360,32 +1360,6 @@ def add_own_shorts(articles):
                 break
     return changed
 
-
-def own_shorts_by_search(articles, limit=6):
-    """When the channel feed is down: search YouTube for '<tool> ومضة AI' and keep only our channel's video."""
-    changed = searches = 0
-    today = dt.date.today().isoformat()
-    for a in articles:
-        if not a.get("ar") or a.get("wamda_short") or a.get("wamda_short_last") == today or searches >= limit:
-            continue
-        name = (a.get("product") or "").split(":")[0].strip()
-        if not name:
-            continue
-        searches += 1
-        a["wamda_short_last"] = today
-        try:
-            found = youtube_search(f"{name} ومضة AI", "ar")
-        except Exception as exc:  # noqa: BLE001
-            log("wamda search:", exc)
-            continue
-        words = [w for w in re.findall(r"[a-z0-9]{3,}", name.lower()) if w not in GENERIC_WORDS]
-        for v in found:
-            if "ومضة" in v.get("channel", "") and words and any(w in v["title"].lower() for w in words[:2]):
-                a["wamda_short"] = {"id": v["id"], "title": v["title"], "channel": "ومضة AI"}
-                changed += 1
-                log("wamda short (search):", a["slug"], "->", v["id"], v["title"])
-                break
-    return changed
 
 
 def video_block(a, root):
