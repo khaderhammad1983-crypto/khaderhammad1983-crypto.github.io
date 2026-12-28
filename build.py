@@ -2412,7 +2412,7 @@ def render_static():
 
 def render_feeds(articles):
     base = SITE_URL or ""
-    urls = ["", "about.html", "contact.html", "privacy.html", "terms.html"]
+    urls = ["", "about.html", "contact.html", "privacy.html", "terms.html", "wamda/"]
     urls += [f"category/{c.lower()}.html" for c in CATEGORIES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -2427,7 +2427,7 @@ def render_feeds(articles):
     for a in articles:
         sm.append(f"<url><loc>{E(base)}/articles/{a['slug']}.html</loc><lastmod>{a['published'][:10]}</lastmod>{img(a, 'en')}</url>")
     if AR_SLUGS:
-        for u in urls:
+        for u in [x for x in urls if x != "wamda/"]:
             sm.append(f"<url><loc>{E(base)}/ar/{u}</loc></url>")
         for a in articles:
             if a["slug"] in AR_SLUGS:
@@ -2482,6 +2482,7 @@ def build():
     render_static()
     render_feeds(articles)
     build_arabic(articles)
+    build_wamda(articles)
     log(f"done: {len(articles)} articles ({added} new, {photos} new photos, {covers} covers, {translated} translated)")
 
 
@@ -2504,6 +2505,63 @@ def build_arabic(articles):
         render_static()
     finally:
         LANG, OUT = "en", en_out
+
+
+# ---------------------------------------------------------------- ومضة AI home page (/wamda/)
+# Khader's channel page, first made on Manus and moved here. Template: wamda/index.html.
+# Rebuilt with every site build: latest Arabic articles + latest public Shorts from the channel feed.
+WAMDA_CHANNEL_ID = "UCjT3JoGw0iFTzLsmp3FKU9w"
+
+
+def wamda_shorts(limit=8):
+    try:
+        raw = fetch(f"https://www.youtube.com/feeds/videos.xml?channel_id={WAMDA_CHANNEL_ID}", timeout=20)
+        raw = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
+    except Exception as e:
+        log(f"wamda: channel feed not read ({e})")
+        return []
+    out = []
+    for entry in re.findall(r"<entry>(.*?)</entry>", raw, re.S):
+        vid = re.search(r"<yt:videoId>([\w-]{6,20})</yt:videoId>", entry)
+        title = re.search(r"<title>(.*?)</title>", entry, re.S)
+        if vid and title:
+            out.append((vid.group(1), html.unescape(title.group(1)).strip()))
+    return out[:limit]
+
+
+def build_wamda(articles):
+    tpl_path = os.path.join(ROOT, "wamda", "index.html")
+    if not os.path.exists(tpl_path):
+        return
+    tpl = open(tpl_path, encoding="utf-8").read()
+    cards = []
+    for a in [a for a in articles if a.get("ar")][:6]:
+        ar = a["ar"]
+        has_cover = os.path.exists(cover_file(a, "ar"))
+        img = (f'<img src="../ar/images/{E(a["slug"])}-cover.jpg" alt="" loading="lazy" width="1200" height="630">'
+               if has_cover else "")
+        cards.append(f'<a class="art" href="../ar/articles/{E(a["slug"])}.html">{img}<div>'
+                     f'<small>{E(CAT_AR.get(a.get("category", ""), ""))}</small>'
+                     f'<h3>{E(ar.get("title", a["title"]))}</h3><p>{E(ar.get("tagline") or ar.get("meta", ""))}</p></div></a>')
+    shorts = wamda_shorts()
+    shorts_html = ""
+    if shorts:
+        items = "".join(
+            f'<a class="short" href="https://www.youtube.com/shorts/{v}" target="_blank" rel="noopener">'
+            f'<img src="https://i.ytimg.com/vi/{v}/oardefault.jpg" '
+            f'onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/{v}/hqdefault.jpg\'" alt="" loading="lazy">'
+            f'<span>{E(t)}</span></a>' for v, t in shorts)
+        shorts_html = ('<section id="shorts"><div class="head"><div><p class="kicker">من القناة ✦</p>'
+                       '<h2>آخر الومضات</h2></div><p class="sub">أحدث فيديوهات القناة القصيرة، دوس على أي فيديو وشوفه على يوتيوب.</p></div>'
+                       f'<div class="shorts">{items}</div>'
+                       '<div class="more"><a class="btn ghost" href="https://www.youtube.com/@WamdaAI_AR/shorts" target="_blank" rel="noopener">كل الفيديوهات ←</a></div></section>')
+    page_html = (tpl.replace("{{SITE_URL}}", E(SITE_URL or ""))
+                    .replace("{{YEAR}}", str(dt.date.today().year))
+                    .replace("{{ARTICLES}}", "".join(cards))
+                    .replace("{{SHORTS_SECTION}}", shorts_html))
+    write("wamda/index.html", page_html)
+    write("wamda/favicon.svg", LOGO_SVG.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1))
+    log(f"wamda: home page written ({len(cards)} articles, {len(shorts)} shorts)")
 
 
 if __name__ == "__main__":
