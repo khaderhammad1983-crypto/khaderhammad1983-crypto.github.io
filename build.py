@@ -82,6 +82,47 @@ MAX_AGE_DAYS = 4
 TIME_BUDGET = int(os.environ.get("TIME_BUDGET", "900"))  # seconds of news work per run
 START = time.time()
 GEMINI_MODELS = [m for m in os.environ.get("GEMINI_MODEL", "gemini-flash-latest,gemini-flash-lite-latest").split(",") if m]
+# Extra free models tried after the two above when their daily free quota is used up. Each model has its own
+# free quota; the open Gemma models have a much larger daily allowance. Only models this key can see are used.
+EXTRA_MODELS = ["gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-2.0-flash-lite",
+                "gemma-4-31b-it", "gemma-4-26b-a4b-it", "gemma-3-27b-it", "gemma-3-12b-it"]
+EXHAUSTED = set()   # models that answered 429 in this run: not asked again until the next run
+MODELS_READY = [False]
+
+
+def setup_models(key):
+    """Build the model list once per run from the models this key can use (free list call, no quota used)."""
+    if MODELS_READY[0]:
+        return
+    MODELS_READY[0] = True
+    try:
+        names, token = set(), ""
+        for _ in range(5):
+            url = "https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000" + (f"&pageToken={token}" if token else "")
+            data = json.loads(fetch(url, timeout=30, headers={"x-goog-api-key": key}))
+            for m in data.get("models", []):
+                if "generateContent" in m.get("supportedGenerationMethods", []):
+                    names.add(m["name"].split("/", 1)[-1])
+            token = data.get("nextPageToken", "")
+            if not token:
+                break
+    except Exception as e:
+        log("model list error (keeping the default list):", e)
+        names = None
+    chain = list(GEMINI_MODELS)
+    for m in EXTRA_MODELS:
+        if m not in chain and (names is None or m in names):
+            chain.append(m)
+    if names:  # any newer Gemma model the key offers, largest first, as a last resort
+        def size(n):
+            g = re.search(r"-(\d+)b", n)
+            return int(g.group(1)) if g else 0
+        for m in sorted((n for n in names if n.startswith("gemma-") and n.endswith("-it") and n not in chain),
+                        key=size, reverse=True):
+            if size(m) >= 12:
+                chain.append(m)
+    GEMINI_MODELS[:] = chain
+    log("models in use:", ", ".join(GEMINI_MODELS))
 CATEGORIES = ["Tools", "Features", "Guides", "Apps"]
 
 FEEDS = [
@@ -276,12 +317,22 @@ Page text: {page}
 
 
 def gemini(prompt, key):
-    body = json.dumps({
+    setup_models(key)
+    json_body = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.6, "responseMimeType": "application/json"},
     }).encode()
+    # Gemma models have no JSON mode: ask for JSON in words and read the first JSON object of the answer
+    plain_body = json.dumps({
+        "contents": [{"parts": [{"text": prompt + "\n\nReply with ONE valid JSON object only, no other text."}]}],
+        "generationConfig": {"temperature": 0.6},
+    }).encode()
     last, limited = None, 0
     for model in GEMINI_MODELS:
+        if model in EXHAUSTED:
+            limited += 1
+            continue
+        body = plain_body if model.startswith("gemma") else json_body
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         for attempt in range(3):
             try:
@@ -297,6 +348,7 @@ def gemini(prompt, key):
                 log("gemini error", last)
                 if e.code == 429:  # this model's free quota is used up: try the next model
                     limited += 1
+                    EXHAUSTED.add(model)
                     break
                 if e.code in (500, 503) and attempt < 1:  # busy for a moment: one short wait, then the next model
                     time.sleep(10)
@@ -308,10 +360,7 @@ def gemini(prompt, key):
             except Exception as e:
                 last = f"{model}: {e}"
                 log("gemini error", last)
-                if attempt == 0:  # one more try after a pause, then move to the next model
-                    time.sleep(15)
-                    continue
-                break
+                break  # slow or broken answer: move to the next model at once (a retry costs minutes)
     if limited == len(GEMINI_MODELS):  # every model is out of free quota: stop this run, the next run tries again
         raise RuntimeError(f"HTTP 429 (free quota used up) {last}")
     raise RuntimeError(last or "gemini failed")
@@ -367,16 +416,19 @@ def research(it, key):
         "tools": [{"google_search": {}}],
         "generationConfig": {"temperature": 0.2},
     }).encode()
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODELS[0]}:generateContent"
-    try:
-        data = json.loads(fetch(url, timeout=120, data=body, headers={
-            "Content-Type": "application/json", "x-goog-api-key": key}))
-        text = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
-        return notes if "NOT FOUND" in text[:40] else text[:6000]
-    except Exception as e:
-        log("research error", e)
-        if "429" in str(e):
-            GROUNDING_OK[0] = False
+    setup_models(key)
+    for model in [m for m in GEMINI_MODELS if m.startswith("gemini") and m not in EXHAUSTED]:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        try:
+            data = json.loads(fetch(url, timeout=120, data=body, headers={
+                "Content-Type": "application/json", "x-goog-api-key": key}))
+            text = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+            return notes if "NOT FOUND" in text[:40] else text[:6000]
+        except Exception as e:
+            log("research error", model, e)
+            if "429" not in str(e):
+                break
+    GROUNDING_OK[0] = False  # no search quota left today: skip search for the rest of the run
     return notes
 
 
@@ -559,6 +611,14 @@ def add_from_sheet(articles, key, used_slugs, now):
     return added
 
 
+# Headline words of company, money, legal, security and opinion stories. The site only covers new tools and
+# features, so these are skipped without spending the free model quota on them.
+NEWS_WORDS = re.compile(r"\b(acquir\w*|acquisition|lawsuit|sues?|sued|court|judge|funding|raises?|valuation|ipo|"
+                        r"investors?|layoffs?|ceo|founder|hack\w*|breach|attack\w*|cyber\w*|scam\w*|study|"
+                        r"researchers?|report(s|ed|edly)?|says|warns?|federal|government|regulat\w*|policy|"
+                        r"election|why|opinion|year in review|employees|stocks?|shares|earnings|poet\w*)\b", re.I)
+
+
 def add_new_articles(articles):
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
@@ -584,6 +644,9 @@ def add_new_articles(articles):
             continue
         seen_ids.add(iid)
         seen_titles.append(nt)
+        if it["source"] != "Product Hunt" and NEWS_WORDS.search(it["title"]):
+            log("skip (company or general news, no model call):", it["title"])
+            continue
         signal.signal(signal.SIGALRM, _alarm)
         signal.alarm(300)  # hard limit per story, so one slow site or API call can't stall the run
         try:
