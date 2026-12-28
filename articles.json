@@ -58,7 +58,8 @@
     "عتاد",
     "رفيق"
    ]
-  }
+  },
+  "wamda_short_last": "2026-12-28"
  },
  {
   "id": "dd87d41dc2fa5cdd",
@@ -131,7 +132,8 @@
    "id": "erZ-M5NM4A8",
    "title": "introducing rabbit OS3",
    "channel": "rabbit"
-  }
+  },
+  "wamda_short_last": "2026-12-28"
  },
  {
   "id": "ff1d0d2ea57e6394",
@@ -204,7 +206,8 @@
    "id": "E_rtJYav0vU",
    "title": "كيفية استخدام تكامل الذكاء الاصطناعي (MCP) في برمجيات Vectric | جديد الإصدار 13",
    "channel": "Vectric Ltd"
-  }
+  },
+  "wamda_short_last": "2026-12-28"
  },
  {
   "id": "6c0ddd2485f43fe8",
@@ -271,7 +274,8 @@
    "id": "PzALcVi-SAo",
    "title": "I Read the Docs for the $99 Violet Phone. Here's What the Website Leaves Out",
    "channel": "Mr and Mrs Linux"
-  }
+  },
+  "wamda_short_last": "2026-12-28"
  },
  {
   "id": "8100670d07e30f71",
@@ -337,7 +341,8 @@
    "id": "-MNeJRt5-SU",
    "title": "I got Devin Bots early. Here's why they feel different.",
    "channel": "Josh Cirre"
-  }
+  },
+  "wamda_short_last": "2026-12-28"
  },
  {
   "id": "03f0f5320e88ecd8",
@@ -411,6 +416,12 @@
    "id": "4dgCIiKzS8Q",
    "title": "Claude Just Revealed How They ACTUALLY Use Opus 5.6",
    "channel": "Nate Herk | AI Automation"
+  },
+  "wamda_short_last": "2026-12-28",
+  "wamda_short": {
+   "id": "42nUwVzv0GQ",
+   "title": "أخيراً Claude 5.6 صار بالمجان 🤯 (3 أشياء مجنونة تسويها اليوم)",
+   "channel": "ومضة AI"
   }
  },
  {
