@@ -156,6 +156,8 @@ try:  # changes whenever style.css changes, so browsers never keep an old copy
 except OSError:
     CSS_VER = "1"
 UA = "Mozilla/5.0 (compatible; PracticalAITodayBot/1.0)"
+# Google Search Console "HTML tag" code (only the content="..." part); empty until Khader verifies the site.
+GSC_TOKEN = os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip()
 
 
 class ItemTimeout(BaseException):
@@ -1301,8 +1303,62 @@ def add_videos(articles, limit=30):
     return searches
 
 
+# ---------------------------------------------------------------- our own Shorts (Wamda AI)
+WAMDA_CHANNEL_ID = "UCjT3JoGw0iFTzLsmp3FKU9w"
+WAMDA_URL = "https://www.youtube.com/@WamdaAI_AR"
+
+
+def _host_path(url):
+    u = urllib.parse.urlparse(url or "")
+    h = (u.netloc or "").lower().split(":")[0]
+    return (h[4:] if h.startswith("www.") else h), (u.path or "/").rstrip("/")
+
+
+def add_own_shorts(articles):
+    """Put the channel's own Short about the same tool on the Arabic article (in place of a stranger's video).
+    Matched by the article's link, or the tool's official page, written in the Short's description.
+    Uses the channel's public feed: no key, no quota. Returns how many articles changed."""
+    try:
+        root = ET.fromstring(fetch(f"https://www.youtube.com/feeds/videos.xml?channel_id={WAMDA_CHANNEL_ID}"))
+    except Exception as exc:  # noqa: BLE001 - a bonus, never a reason to fail the build
+        log("wamda feed:", exc)
+        return 0
+    ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
+          "m": "http://search.yahoo.com/mrss/"}
+    shorts = []
+    for e in root.findall("a:entry", ns):
+        vid = e.findtext("yt:videoId", "", ns)
+        desc = e.findtext("m:group/m:description", "", ns) or ""
+        if vid:
+            shorts.append({"id": vid, "title": e.findtext("a:title", "", ns), "desc": desc,
+                           "links": re.findall(r"https?://\S+", desc)})
+    changed = 0
+    for a in articles:
+        if not a.get("ar"):
+            continue
+        th, tp = _host_path(a.get("tool_url", ""))
+        for sh in shorts:  # newest first
+            hit = f"/articles/{a['slug']}.html" in sh["desc"]
+            if not hit and th:
+                for link in sh["links"]:
+                    lh, lp = _host_path(link)
+                    if lh and (lh == th or lh.endswith("." + th) or th.endswith("." + lh)) and (lp == tp or not lp or not tp):
+                        if "khaderhammad1983-crypto.github.io" not in lh:
+                            hit = True
+                            break
+            if hit:
+                got = {"id": sh["id"], "title": sh["title"], "channel": "ومضة AI"}
+                if (a.get("wamda_short") or {}).get("id") != sh["id"]:
+                    a["wamda_short"] = got
+                    changed += 1
+                    log("wamda short:", a["slug"], "->", sh["id"], sh["title"])
+                break
+    return changed
+
+
 def video_block(a, root):
-    v = a.get("video_ar" if LANG == "ar" else "video_en")
+    own = LANG == "ar" and isinstance(a.get("wamda_short"), dict) and a["wamda_short"].get("id")
+    v = a["wamda_short"] if own else a.get("video_ar" if LANG == "ar" else "video_en")
     if not v or not isinstance(v, dict) or not v.get("id"):
         return ""
     vid = E(v["id"])
@@ -1315,7 +1371,10 @@ def video_block(a, root):
             f'target="_blank" rel="noopener" onclick="this.outerHTML=\'{frame}\';return false;">'
             f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="{E(v.get("title", ""))}" loading="lazy" '
             f'width="480" height="360"><span class="play" aria-hidden="true"></span></a>'
-            f'<figcaption>{E(v.get("title", ""))} &middot; {via}: {E(v.get("channel", ""))}</figcaption></figure>')
+            + (f'<figcaption>{E(v.get("title", ""))} &middot; فيديو قصير من قناتنا '
+               f'<a href="{WAMDA_URL}?sub_confirmation=1" target="_blank" rel="noopener">ومضة AI &ndash; اشترك</a></figcaption></figure>'
+               if own else
+               f'<figcaption>{E(v.get("title", ""))} &middot; {via}: {E(v.get("channel", ""))}</figcaption></figure>'))
 
 
 # ---------------------------------------------------------------- rendering
@@ -1442,6 +1501,7 @@ def page(title, desc, body, root, path, extra_head="", active=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{f'<meta name="google-site-verification" content="{E(GSC_TOKEN)}">' if GSC_TOKEN and not path.startswith(("articles/", "ar/")) else ''}
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 {f'<link rel="canonical" href="{E(canonical)}">' if canonical else ''}
@@ -2402,6 +2462,7 @@ def build():
     links = fill_official_links(articles)
     photos = add_photos(articles) if os.environ.get("MAKE_PHOTOS") == "1" else 0
     videos = add_videos(articles) if os.environ.get("MAKE_PHOTOS") == "1" else 0
+    videos += add_own_shorts(articles)
     if links or photos or videos:
         save_articles(articles)
     translated = add_translations(articles)

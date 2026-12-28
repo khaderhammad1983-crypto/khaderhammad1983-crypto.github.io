@@ -51,7 +51,10 @@ jobs:
           MAKE_PHOTOS: "1"
           CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL || 'practicalaitodaycontact@gmail.com' }}
           ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
         run: python build.py
+      - name: IndexNow key file (Bing, Yandex, Seznam, Naver read it to accept our URL pings)
+        run: echo "0ecef1ecdb7c23cf91cf37d5ed86310a" > "_site/0ecef1ecdb7c23cf91cf37d5ed86310a.txt"
       - name: Save new articles
         run: |
           git config user.name "github-actions[bot]"
@@ -74,3 +77,36 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    # Tell Bing (and the other IndexNow engines) about new and changed pages right after each publish.
+    # Free, no account. Google does not use IndexNow; it reads the sitemap once the site is in Search Console.
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Ping IndexNow
+        env:
+          KEY: "0ecef1ecdb7c23cf91cf37d5ed86310a"
+          ALL: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+        run: |
+          sleep 20
+          base="https://${{ github.repository_owner }}.github.io"
+          curl -fsSL "$base/sitemap.xml" -o sm.xml || exit 0
+          python3 - "$base" > body.json <<'PY'
+          import datetime as dt, json, os, re, sys
+          base = sys.argv[1]; xml = open("sm.xml", encoding="utf-8").read()
+          since = (dt.date.today() - dt.timedelta(days=3)).isoformat()
+          urls = []
+          for block in re.findall(r"<url>(.*?)</url>", xml, re.S):
+              loc = re.search(r"<loc>(.*?)</loc>", block).group(1)
+              mod = re.search(r"<lastmod>(.*?)</lastmod>", block)
+              if os.environ["ALL"] == "1" or not mod or mod.group(1)[:10] >= since:
+                  urls.append(loc)
+          host = base.split("//", 1)[1].lower()
+          print(json.dumps({"host": host, "key": os.environ["KEY"],
+                            "keyLocation": f"{base}/{os.environ['KEY']}.txt", "urlList": urls[:10000]}))
+          PY
+          echo "URLs: $(python3 -c 'import json;print(len(json.load(open("body.json"))["urlList"]))')"
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" --data @body.json
