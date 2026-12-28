@@ -1,0 +1,54 @@
+name: Preview covers (temporary)
+on:
+  push:
+    branches: [covers-preview]
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Build with covers
+        env:
+          SITE_URL: https://khaderhammad1983-crypto.github.io
+          MAX_NEW_PER_RUN: "0"
+          MAKE_COVERS: "1"
+        run: python build.py
+      - name: Screenshots
+        run: |
+          cd _site && (python -m http.server 8000 >/dev/null 2>&1 &) && cd ..
+          sleep 2
+          mkdir -p preview
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json
+          a = json.load(open("articles.json"))
+          slug = a[2]["slug"]
+          pages = {"home-en": "/index.html", "home-ar": "/ar/index.html",
+                   "art-en": f"/articles/{slug}.html", "art-ar": f"/ar/articles/{slug}.html"}
+          with sync_playwright() as p:
+              b = p.chromium.launch()
+              for vp, w, h in (("d", 1366, 900), ("m", 390, 844)):
+                  pg = b.new_page(viewport={"width": w, "height": h}, device_scale_factor=1)
+                  for name, url in pages.items():
+                      pg.goto("http://localhost:8000" + url, wait_until="networkidle")
+                      pg.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                      pg.wait_for_timeout(1200)
+                      pg.evaluate("window.scrollTo(0, 0)")
+                      pg.screenshot(path=f"preview/{name}-{vp}.jpg", full_page=True, type="jpeg", quality=70)
+                  pg.close()
+              b.close()
+          PY
+          cp covers/en/*.jpg preview/ 2>/dev/null | head -1; mkdir -p preview/ar && cp covers/ar/*.jpg preview/ar/ || true
+      - name: Save preview
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f preview covers
+          git commit -m "preview" && git push

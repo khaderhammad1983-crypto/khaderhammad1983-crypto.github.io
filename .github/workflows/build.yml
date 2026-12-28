@@ -59,6 +59,7 @@ jobs:
           git add articles.json
           if [ -f sheet_done.json ]; then git add sheet_done.json; fi
           if [ -n "$(ls -A photos 2>/dev/null)" ]; then git add photos; fi
+          if [ -d covers ]; then git add covers; fi
           git diff --cached --quiet || (git commit -m "Add new articles" && git pull --rebase && git push)
       - uses: actions/upload-pages-artifact@v3
         with:
