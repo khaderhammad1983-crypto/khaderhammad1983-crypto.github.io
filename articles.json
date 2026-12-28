@@ -130,14 +130,19 @@
    "things",
    "mcp"
   ],
-  "video_ar_tries": 1,
-  "video_ar_last": "2026-12-26",
+  "video_ar_tries": 2,
+  "video_ar_last": "2026-12-28",
   "video_en_tries": 1,
   "video_en_last": "2026-12-26",
   "video_en": {
    "id": "7jFZTyCI6mc",
    "title": "Things 3.26 MCP: Mac Reads, Cloud Adds",
    "channel": "AI Varsity"
+  },
+  "video_ar": {
+   "id": "E_rtJYav0vU",
+   "title": "كيفية استخدام تكامل الذكاء الاصطناعي (MCP) في برمجيات Vectric | جديد الإصدار 13",
+   "channel": "Vectric Ltd"
   }
  },
  {
@@ -197,8 +202,8 @@
    "violet",
    "phone"
   ],
-  "video_ar_tries": 1,
-  "video_ar_last": "2026-12-26",
+  "video_ar_tries": 2,
+  "video_ar_last": "2026-12-28",
   "video_en_tries": 1,
   "video_en_last": "2026-12-26",
   "video_en": {
@@ -263,8 +268,8 @@
   "video_terms": [
    "devin"
   ],
-  "video_ar_tries": 1,
-  "video_ar_last": "2026-12-26",
+  "video_ar_tries": 2,
+  "video_ar_last": "2026-12-28",
   "video_en_tries": 1,
   "video_en_last": "2026-12-26",
   "video_en": {
@@ -558,8 +563,8 @@
    "chatgpt",
    "video"
   ],
-  "video_ar_tries": 1,
-  "video_ar_last": "2026-12-26",
+  "video_ar_tries": 2,
+  "video_ar_last": "2026-12-28",
   "video_en_tries": 1,
   "video_en_last": "2026-12-26",
   "video_en": {
@@ -833,8 +838,8 @@
   "video_terms": [
    "context7"
   ],
-  "video_ar_tries": 1,
-  "video_ar_last": "2026-12-26",
+  "video_ar_tries": 2,
+  "video_ar_last": "2026-12-28",
   "video_en_tries": 1,
   "video_en_last": "2026-12-26",
   "video_en": {
@@ -979,8 +984,8 @@
    "title": "صنع كرتون بالذكاء الاصطناعي: استوديو كامل عبر Kidzi",
    "channel": "حسن الحلبي Hasan Alhalabi"
   },
-  "video_en_tries": 1,
-  "video_en_last": "2026-12-26"
+  "video_en_tries": 2,
+  "video_en_last": "2026-12-28"
  },
  {
   "id": "b86d5bc32b72fe8e",
@@ -1314,8 +1319,8 @@
    "lovable",
    "app"
   ],
-  "video_ar_tries": 1,
-  "video_ar_last": "2026-12-26",
+  "video_ar_tries": 2,
+  "video_ar_last": "2026-12-28",
   "video_en_tries": 1,
   "video_en_last": "2026-12-26",
   "video_en": {
