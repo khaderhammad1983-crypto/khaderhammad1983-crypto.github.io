@@ -2545,7 +2545,7 @@ def build_arabic(articles):
 WAMDA_CHANNEL_ID = "UCjT3JoGw0iFTzLsmp3FKU9w"
 
 
-def wamda_shorts(limit=8):
+def wamda_shorts(limit=6):
     try:
         raw = fetch(f"https://www.youtube.com/feeds/videos.xml?channel_id={WAMDA_CHANNEL_ID}", timeout=20)
         raw = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
@@ -2557,7 +2557,8 @@ def wamda_shorts(limit=8):
         vid = re.search(r"<yt:videoId>([\w-]{6,20})</yt:videoId>", entry)
         title = re.search(r"<title>(.*?)</title>", entry, re.S)
         if vid and title:
-            out.append((vid.group(1), html.unescape(title.group(1)).strip()))
+            t = re.sub(r"\s*#\S*", "", html.unescape(title.group(1))).strip()  # titles without hashtags
+            out.append((vid.group(1), t or "ومضة AI"))
     return out[:limit]
 
 
