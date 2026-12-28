@@ -1706,6 +1706,26 @@ def render_categories(articles):
 
 
 STATIC = {
+    "wamda-privacy": ("Wamda AI Shorts Privacy Policy", f"""<h1>Wamda AI Shorts – Privacy Policy</h1>
+<p>Last updated: {dt.date.today().strftime('%B %d, %Y')}</p>
+<p>"Wamda AI Shorts" is a private publishing tool used only by the team behind the Arabic channel Wamda AI (ومضة AI).
+It posts the channel's own short videos about AI tools to the channel's own Instagram account (@wamdaai_ar) and its own
+Facebook Page "ومضة AI". It is not offered to the public and has no other users.</p>
+<h2>What the app accesses</h2>
+<ul><li>The list of Facebook Pages the owner manages, to find the Page "ومضة AI".</li>
+<li>Basic information about the Instagram business account linked to that Page (its ID and username).</li>
+<li>Permission to publish videos (Reels) to that Instagram account and that Facebook Page.</li></ul>
+<h2>What the app does not do</h2>
+<p>It does not read, collect, sell or share information about any other person. It does not read messages, comments,
+followers or insights, and it does not run ads.</p>
+<h2>How data is stored</h2>
+<p>The only data kept is the access key needed to publish, stored encrypted in a private repository and never shown in logs.</p>
+<h2 id="deletion">Data deletion</h2>
+<p>To remove the app's access, open Facebook Settings &rarr; Business integrations and remove "Wamda AI Shorts".
+The stored key then stops working. You can also ask us to delete any stored data by writing to
+<a href="mailto:practicalaitodaycontact@gmail.com">practicalaitodaycontact@gmail.com</a>; we delete it within 30 days.</p>
+<h2>Contact</h2>
+<p><a href="mailto:practicalaitodaycontact@gmail.com">practicalaitodaycontact@gmail.com</a></p>"""),
     "about": ("About", f"""<h1>About {E(SITE_NAME)}</h1>
 <p>{E(SITE_NAME)} finds new AI tools, apps and features as they launch, and shows you exactly how to use
 them. Every article answers the same questions: <strong>what does it do</strong>, <strong>how do you use it,
@@ -1772,6 +1792,20 @@ def ar_today():
 
 
 STATIC_AR = {
+    "wamda-privacy": ("سياسة خصوصية تطبيق ومضة", f"""<h1>سياسة خصوصية تطبيق «Wamda AI Shorts»</h1>
+<p>«Wamda AI Shorts» أداة نشر خاصة يستخدمها فريق قناة ومضة AI فقط، لنشر فيديوهات القناة القصيرة عن أدوات الذكاء الاصطناعي
+على حساب إنستغرام القناة (@wamdaai_ar) وصفحة فيسبوك «ومضة AI». الأداة غير متاحة للعامة وليس لها مستخدمون آخرون.</p>
+<h2>ما يصل إليه التطبيق</h2>
+<ul><li>قائمة صفحات فيسبوك التي يديرها صاحب التطبيق، للوصول إلى صفحة «ومضة AI».</li>
+<li>معلومات أساسية عن حساب إنستغرام المربوط بالصفحة (رقمه واسمه).</li>
+<li>صلاحية نشر الفيديوهات (الريلز) على هذا الحساب وهذه الصفحة.</li></ul>
+<h2>ما لا يفعله التطبيق</h2>
+<p>لا يقرأ ولا يجمع ولا يبيع ولا يشارك أي معلومات عن أي شخص آخر، ولا يقرأ الرسائل أو التعليقات أو المتابعين، ولا يشغّل إعلانات.</p>
+<h2>تخزين البيانات</h2>
+<p>البيانات الوحيدة المحفوظة هي مفتاح النشر، محفوظ مشفّراً في مستودع خاص ولا يظهر في أي سجل.</p>
+<h2 id="deletion">حذف البيانات</h2>
+<p>لإلغاء صلاحية التطبيق: افتح إعدادات فيسبوك ثم «تكاملات الأعمال» واحذف «Wamda AI Shorts»، فيتوقف المفتاح عن العمل.
+ويمكنك طلب حذف أي بيانات محفوظة بالكتابة إلى <a href="mailto:practicalaitodaycontact@gmail.com">practicalaitodaycontact@gmail.com</a>، ونحذفها خلال ٣٠ يوماً.</p>"""),
     "about": ("من نحن", f"""<h1>عن موقع {AR_NAME}</h1>
 <p>يتابع موقع {AR_NAME} أدوات وتطبيقات وميزات الذكاء الاصطناعي الجديدة لحظة إطلاقها، ويشرح لك بالضبط كيف تستخدمها.
 كل مقالة تجيب عن الأسئلة نفسها: <strong>ماذا تفعل الأداة</strong>، و<strong>كيف تستخدمها خطوة بخطوة</strong>،
