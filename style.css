@@ -300,6 +300,7 @@ html,body{overflow-x:hidden;max-width:100%}
 .so{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);color:var(--muted);transition:color .15s,border-color .15s,background .15s}
 .so-youtube:hover{color:#ff3b3b;border-color:#ff3b3b55;background:#ff3b3b14}
 .so-instagram:hover{color:#f472b6;border-color:#f472b655;background:#f472b614}
+.so-facebook:hover{color:#3b82f6;border-color:#3b82f655;background:#3b82f614}
 .foot-so{display:inline-flex;align-items:center;gap:8px}
 .foot-grid{grid-template-columns:2fr 1fr 1fr 1fr}
 
@@ -348,6 +349,7 @@ html,body{overflow-x:hidden;max-width:100%}
 .fbtn:hover{filter:brightness(1.1);transform:translateY(-1px)}
 .f-youtube{background:#e11d2a}
 .f-instagram{background:linear-gradient(45deg,#f59e0b,#ec4899 50%,#8b5cf6)}
+.f-facebook{background:#1877f2}
 
 /* share buttons */
 .sharebar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
