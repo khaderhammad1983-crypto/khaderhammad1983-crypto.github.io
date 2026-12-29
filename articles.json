@@ -1,5 +1,70 @@
 [
  {
+  "id": "a996544897333d40",
+  "slug": "gmail-ai-inbox-filters-email-clutter-into-a-simple-to-do-list",
+  "title": "Gmail AI Inbox filters email clutter into a simple to-do list",
+  "product": "Gmail AI Inbox",
+  "tool_url": "",
+  "app_store_url": "",
+  "play_url": "",
+  "tagline": "Filter email clutter into a simple to-do list",
+  "price": "Price not stated",
+  "platforms": [
+   "Web",
+   "iPhone",
+   "Android"
+  ],
+  "meta": "Discover Gmail's AI Inbox feature, which filters out email clutter, turns your inbox into a simple to-do list, and drafts quick AI responses.",
+  "category": "Features",
+  "tags": [
+   "gmail",
+   "email",
+   "productivity",
+   "ai",
+   "feature"
+  ],
+  "takeaways": [
+   "Filters out unwanted email noise so you only see what matters.",
+   "Turns your inbox into a streamlined to-do list with action links.",
+   "Provides buttons to quickly generate AI reply drafts for messages."
+  ],
+  "body": "<p>Managing an email inbox is often a frustrating, endless chore. If you are tired of deleting unwanted messages, fighting spam, and feeling overwhelmed by noisy subject lines, a new feature aims to take the pain out of your daily routine. Gmail's AI Inbox is designed to filter out the clutter so you never even have to look at it, transforming your traditional inbox into a clean, manageable to-do list.</p>\n\n<h2>What it does</h2>\n<p>The Gmail AI Inbox feature acts as a smart filter for your personal and work emails. Instead of leaving you to sort through a crowded interface, it performs the following tasks:</p>\n<ul>\n<li><strong>Filters out clutter:</strong> Removes unwanted messages and noise so you do not see them.</li>\n<li><strong>Creates a to-do list:</strong> Organizes pertinent emails into a simple list view, complete with direct links to read the original messages if needed.</li>\n<li><strong>Manages tasks:</strong> Allows you to snooze items or mark them as complete directly from your list.</li>\n<li><strong>Drafts AI responses:</strong> Generates AI-written response starters when you tap a button to jump into an email thread, giving you a quick head start on transactional replies before you hit send.</li>\n</ul>\n\n<h2>How to use it</h2>\n<ol>\n<li>Open your Gmail account on your personal or work email where the feature has started appearing as an option.</li>\n<li>Locate the AI Inbox interface, which replaces the standard crowded view with a simplified to-do list of important items.</li>\n<li>Review the filtered list of pertinent emails that require your attention.</li>\n<li>Tap the action button inside an email thread if you want the system to help draft an AI-written response.</li>\n<li>Review the AI-generated text, make any necessary edits, and keep your finger on the send button to reply.</li>\n<li>Use the built-in controls to snooze items or mark them as complete as you clear out your daily tasks.</li>\n</ol>\n\n<h2>3 ways to use it</h2>\n<ul>\n<li><strong>For creators:</strong> Quickly separate important brand partnership inquiries from everyday spam newsletters so you never miss a real opportunity.</li>\n<li><strong>For small business owners:</strong> Handle tedious, transactional customer service emails faster by using AI-generated response drafts to quickly clear your daily queue.</li>\n<li><strong>For busy individuals:</strong> Turn a chaotic personal inbox into a straightforward to-do list, letting you snooze bills and reminders until you actually have the time and energy to deal with them.</li>\n</ul>\n\n<h2>Price and availability</h2>\n<p>Price and specific platform availability details are not stated in the source text, other than the feature appearing as an option on personal and work email accounts.</p>\n\n<h2>Good to know</h2>\n<p>While utilizing AI for your inbox helps streamline communication, it is important to remember that you always maintain final say over what gets sent. The system relies on its ability to judge what needs your attention, offering a helpful starting point for routine messages without taking away your ultimate control over the final reply.</p>",
+  "source_title": "I’m ready to hand my inbox over to AI",
+  "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+  "source_name": "The Verge",
+  "published": "2026-12-29T22:45:01+00:00",
+  "url_checked": true,
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-29",
+  "video_en": {
+   "id": "Ce9sLIdHaGQ",
+   "title": "Gmail AI Inbox Is Here For Workspace: How To Turn It On #AI",
+   "channel": "Fynl"
+  },
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-29",
+  "ar": {
+   "title": "صندوق بريد Gmail المدعوم بالذكاء الاصطناعي يحول رسائلك إلى قائمة مهام بسيطة",
+   "meta": "اكتشف ميزة صندوق بريد Gmail الذكي التي تصفي الفوضى، وتحول بريدك إلى قائمة مهام بسيطة، وتنشئ مسودات ردود سريعة بالذكاء الاصطناعي.",
+   "tagline": "تصفية فوضى البريد وتحويله إلى قائمة مهام بسيطة",
+   "price": "السعر غير مذكور",
+   "takeaways": [
+    "يصفي ضوضاء البريد غير المرغوب فيه لترى ما يهمك فقط.",
+    "يحول صندوق بريدك إلى قائمة مهام منظمة مع روابط للإجراءات.",
+    "يوفر أزراراً لإنشاء مسودات ردود سريعة بالذكاء الاصطناعي للرسائل."
+   ],
+   "body": "<p>غالباً ما يكون إدارتك لصندوق البريد الإلكتروني مهمة محبطة لا تنتهي. إذا كنت مللت من حذف الرسائل غير المرغوب فيها، ومحاربة الرسائل المزعجة، والشعور بالإرهاق من عناوين البريد المشتتة، فإن ميزة جديدة تهدف إلى إزالة العناء من روتينك اليومي. صندوق بريد Gmail المدعوم بالذكاء الاصطناعي مصمم لتصفية الفوضى حتى لا تحتاج إلى رؤيتها أبداً، محولاً صندوق بريدك التقليدي إلى قائمة مهام نظيفة وقابلة للإدارة.</p>\n\n<h2>ما الذي تفعله</h2>\n<p>تعمل ميزة صندوق بريد Gmail الذكي كمرشح ذكي لبريدك الشخصي والعملي. بدلاً من تركك لتفرز واجهة مزدحمة، فإنها تأتي بالمهام التالية:</p>\n<ul>\n<li><strong>تصفية الفوضى:</strong> تزيد الرسائل غير المرغوب فيها والضوضاء لكي لا تراها.</li>\n<li><strong>إنشاء قائمة مهام:</strong> تنظم البريد الإلكتروني ذي الصلة في عرض قائمة بسيطة، كاملة بروابط مباشرة لقراءة الرسائل الأصلية إذا لزم الأمر.</li>\n<li><strong>إدارة المهام:</strong> تتيح لك تأجيل العناصر أو وضع علامة اكتمال عليها مباشرة من قائمتك.</li>\n<li><strong>صياغة ردود بالذكاء الاصطناعي:</strong> تنشئ بدايات ردود مكتوبة بالذكاء الاصطناعي عند النقر على زر للانتقال إلى سلسلة رسائل البريد، مما يمنحك بداية سريعة للردود التبادلية قبل الضغط على زر الإرسال.</li>\n</ul>\n\n<h2>كيفية استخدامها</h2>\n<ol>\n<li>افتح حساب Gmail الخاص بك على بريدك الشخصي أو العملي حيث بدأت الميزة تظهر كخيار.</li>\n<li>حدد واجهة صندوق البريد الذكي، والتي تحل محل العرض المزدحم المعتاد بقائمة مهام مبسطة للعناصر المهمة.</li>\n<li>راجع قائمة الرسائل ذات الصلة التي تمت تصفيتها والتي تتطلب اهتمامك.</li>\n<li>انقر على زر الإجراء داخل سلسلة رسائل البريد إذا كنت تريد أن يساعد النظام في صياغة رد مكتوب بالذكاء الاصطناعي.</li>\n<li>راجع النص الذي أنشأه الذكاء الاصطناعي، وأجرِ أي تعديلات ضرورية، واحتفظ بإصبعك على زر الإرسال للرد.</li>\n<li>استخدم عناصر التحكم المدمجة لتأجيل العناصر أو وضع علامة اكتمال عليها أثناء إنهاء مهامك اليومية.</li>\n</ol>\n\n<h2>3 طرق لاستخدامها</h2>\n<ul>\n<li><strong>لصناع المحتوى:</strong> افصل بسرعة استفسارات الشراكات التجارية المهمة عن رسائل النشرات الإخبارية المزعجة اليومية لكي لا تفوتك أي فرصة حقيقية.</li>\n<li><strong>لأصحاب الشركات الصغيرة:</strong> تعامل مع رسائل خدمة العملاء التبادلية والمملة بشكل أسرع عبر استخدام مسودات الردود التي أنشأها الذكاء الاصطناعي لإخلاء طابورك اليومي بسرعة.</li>\n<li><strong>للأفراد المشغولين:</strong> حول صندوق بريد شخصي فوضوي إلى قائمة مهام مباشرة، مما يتيح لك تأجيل الفواتير والتذكيرات حتى تجد الوقت والطاقة الفعليين للتعامل معها.</li>\n</ul>\n\n<h2>السعر والتوافر</h2>\n<p>تفاصيل السعر وتوافر المنصة المحددة غير مذكورة في النص المصدر، بخلاف ظهور الميزة كخيار في حسابات البريد الشخصية والعملية.</p>\n\n<h2>جيد أن تعرف</h2>\n<p>بينما يساعد استخدام الذكاء الاصطناعي لبريدك الوارد في تبسيط التواصل، من المهم أن تتذكر أنك تحتفظ دائماً بالكلمة الأخيرة فيما يتم إرساله. يعتمد النظام على قدرته في تقييم ما يحتاج إلى انتباهك، مقدماً نقطة بداية مفيدة للرسائل الروتينية دون سلبك سيطرتك المطلقة على الرد النهائي.</p>",
+   "product": "صندوق بريد Gmail الذكي",
+   "tags": [
+    "جيمايل",
+    "بريد إلكتروني",
+    "إنتاجية",
+    "ذكاء اصطناعي",
+    "ميزة"
+   ]
+  }
+ },
+ {
   "id": "4489be778a72fadf",
   "slug": "use-google-search-ai-mode-to-tackle-your-2027-resolutions",
   "title": "Use Google Search AI Mode to tackle your 2027 resolutions",
