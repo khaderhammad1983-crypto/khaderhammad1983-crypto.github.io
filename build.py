@@ -609,10 +609,6 @@ def read_sheet():
     except Exception as e:
         log("sheet not readable; using tools_queue.csv only:", e)
     rows, seen = [], set()
-    for w in wamda_short_rows():  # Shorts first: their viewers land on the article from the description
-        if w["url"] not in seen:
-            seen.add(w["url"])
-            rows.append(w)
     for r in [r for t in texts for r in list(csv.reader(io.StringIO(t)))[1:]]:
         r = (r + [""] * 6)[:6]
         name, url = r[0].strip(), clean_url(r[1].strip())
@@ -624,6 +620,11 @@ def read_sheet():
             continue
         seen.add(url)
         rows.append({"name": name[:80], "url": url, "app_store": app, "play": play, "note": r[4].strip()})
+    # Khader's own picks come first; then the tools from our Shorts (their viewers land on the article)
+    for w in wamda_short_rows():
+        if w["url"] not in seen:
+            seen.add(w["url"])
+            rows.append(w)
     return rows
 
 
