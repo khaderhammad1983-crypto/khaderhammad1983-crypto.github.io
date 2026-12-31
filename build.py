@@ -774,6 +774,11 @@ def add_one(it, iid, key, articles, used_slugs, now, manual=None):
             if len(shown) > len(page):
                 log("read with the browser:", it["title"], len(shown), "chars")
                 page = shown
+        if len(page) < 400 and manual is not None and len(it["summary"]) >= 300:
+            # the site blocks automatic readers; the editor read the official page in a browser and wrote down its facts
+            log("using the editor's notes from the official page:", it["title"])
+            page = "EDITOR'S NOTES, WRITTEN WHILE READING THE OFFICIAL PAGE IN A BROWSER: " + it["summary"]
+            it = dict(it, summary="")
         if len(page) < 400 and len(it["summary"]) < 200:
             found = research(it, key)  # short feed entry (e.g. Product Hunt): look the tool up first
             if len(found) < 400:
