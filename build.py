@@ -2240,6 +2240,16 @@ def lead_block(a, root):
             f'{"&larr;" if LANG == "ar" else "&rarr;"}</a></div></article>')
 
 
+def wamda_strip():
+    """YouTube links in Shorts can't be clicked, only the channel's profile link, which opens this site:
+    so both home pages lead ومضة viewers straight to the tools page (Dec 31)."""
+    if LANG == "ar":
+        return ('<a class="w-strip" href="../wamda/#tools"><b>جاي من ومضة AI؟</b> '
+                '<span>أدوات تقدر تجربها ببلاش، من هنا &larr;</span></a>')
+    return ('<a class="w-strip" href="wamda/#tools" lang="ar" dir="rtl"><b>جاي من ومضة AI؟</b> '
+            '<span>الأدوات بالعربي من هنا &larr;</span></a>')
+
+
 def render_home(articles):
     root = ""
     counts = {c: sum(1 for a in articles if a["category"] == c) for c in CATEGORIES}
@@ -2249,7 +2259,7 @@ def render_home(articles):
             f'<p class="sub">{E(site_tagline())}</p>'
             f'<div class="search"><input id="q" type="search" placeholder="{T('Search tools, e.g. video, voice, apps...')}" '
             f'aria-label="{T('Search tools')}" autocomplete="off"><span aria-hidden="true">&#9906;</span></div>'
-            f'<div class="quick">{quick}</div></section>')
+            f'<div class="quick">{quick}</div>{wamda_strip()}</section>')
     featured = ""
     if len(articles) >= 4:
         # top story: the newest article with a real screenshot (from the last 3 days), else simply the newest
@@ -2654,6 +2664,8 @@ def wamda_affiliates(page_html):
         return f'{m.group(1)}href="{E(aff)}"{rest}'
 
     page_html = re.sub(r'(<a class="tool"[^>]*?)href="([^"]+)"([^>]*>)', swap, page_html)
+    # say it on the card itself too, not only in the line under the grid
+    page_html = re.sub(r'(<a class="tool"[^>]*rel="sponsored[^>]*>.*?)</a>', r'\1<span class="aff">رابط عمولة</span></a>', page_html)
     if used:
         note = ('<p class="aff-note" style="margin:14px 4px 0;font-size:.85rem;opacity:.75">'
                 'بعض روابط الأدوات هنا روابط عمولة: لو اشتركت من خلالها ممكن ناخد عمولة صغيرة من غير أي تكلفة زيادة عليك، '

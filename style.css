@@ -393,3 +393,8 @@ html,body{overflow-x:hidden;max-width:100%}
   .sh-copy.ok span{display:inline}
   .hscroll{grid-auto-columns:82%}
 }
+
+/* strip under the home search: ومضة viewers -> tools page */
+.w-strip{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin-top:18px;padding:11px 20px;border-radius:999px;background:var(--grad);color:#fff;font-size:15px;line-height:1.5}
+.w-strip:hover{filter:brightness(1.1)}
+@media(max-width:600px){.w-strip{border-radius:16px;font-size:14px}}
