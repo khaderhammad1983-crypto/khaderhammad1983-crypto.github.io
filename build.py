@@ -2617,6 +2617,8 @@ def build():
     os.makedirs(OUT)
     shutil.copy(os.path.join(ROOT, "style.css"), os.path.join(OUT, "style.css"))
     write(".nojekyll", "")
+    # Google Search Console ownership file (Dec 31, growth plan; added for Khader's Google account)
+    write("google9e1defb4479c73c8.html", "google-site-verification: google9e1defb4479c73c8.html")
     write("favicon.svg", LOGO_SVG.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1))
     for a in articles:
         render_article(a, articles)
