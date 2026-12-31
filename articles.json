@@ -1,5 +1,52 @@
 [
  {
+  "id": "6577ca1e06b83efc",
+  "slug": "claude-office-suite-turn-chats-into-docs-and-slides",
+  "title": "Claude Office Suite: Turn chats into docs and slides",
+  "product": "Claude office suite",
+  "tool_url": "",
+  "app_store_url": "",
+  "play_url": "",
+  "tagline": "Build docs, sheets, and slides directly inside Claude",
+  "price": "Price not stated",
+  "platforms": [
+   "Web"
+  ],
+  "meta": "Discover Claude's built-in office suite. Learn how to turn your chatbot conversations into documents, sheets, and slide decks using simple prompts.",
+  "category": "Features",
+  "tags": [
+   "claude",
+   "ai tools",
+   "productivity",
+   "office suite"
+  ],
+  "takeaways": [
+   "Claude now includes built-in productivity tools like docs, sheets, and slides directly inside the chatbot interface.",
+   "You can generate documents and presentations automatically from text instructions or convert existing chat logs into structured files.",
+   "Standard formatting tools are available so you can manually type or edit your content alongside AI generation."
+  ],
+  "body": "<p>Claude has introduced a built-in office suite that brings productivity tools directly inside the AI chatbot interface. If you spend your workday collaborating with a chatbot, this feature solves the problem of where to store, organize, and reference all the information you generate by letting you build shareable documents, spreadsheets, and presentations right alongside your active conversations.</p>\n\n<h2>What it does</h2>\n<p>The new office suite lives right inside the chatbot environment, giving users access to a familiar set of productivity tools including docs, sheets, and slides. Unlike traditional enterprise software, Claude's version is deeply malleable and integrated with your chat history. You can open a blank page and type manually using all of the familiar formatting tools, or you can give Claude instructions to fill the page for you. Key capabilities include:</p>\n<ul>\n  <li><strong>Chat-to-doc conversion:</strong> Transform an ongoing AI conversation into a shareable document so you can easily reference the information later.</li>\n  <li><strong>Prompt-based creation:</strong> Give Claude instructions or rambling notes to generate business-y documents organized under structured pillars with linked sources.</li>\n  <li><strong>Instant slide decks:</strong> Turn a text document or chat thread into a formal PowerPoint slide deck with the click of a button or a simple prompt.</li>\n</ul>\n\n<h2>How to use it</h2>\n<ol>\n  <li>Open Claude and navigate to the library tab or the \"Artifacts\" tab to find the built-in productivity apps.</li>\n  <li>Open a new document to start typing your own text manually, or give Claude instructions to draft and fill the blank page for you based on your prompts.</li>\n  <li>Review the generated output and engage in a back-and-forth conversation with Claude to remove unwanted parts, add new ideas, or refine the content.</li>\n  <li>Use the drop-down menu options or prompts to convert your finalized document into a slide deck when you need a presentation.</li>\n</ol>\n\n<h2>3 ways to use it</h2>\n<ul>\n  <li><strong>Meeting preparation:</strong> Feed Claude a bunch of rambling instructions and sources to organize your thoughts for a content planning meeting into a clean document with structured pillars.</li>\n  <li><strong>Project tracking:</strong> Create a document to track ongoing tasks, such as monitoring Christmas gift purchases, shipping information for items in transit, and items still left to buy.</li>\n  <li><strong>Quick presentations:</strong> Turn your text-based notes, logs, or brainstorming threads into a complete slide deck using drop-down menu options or prompt commands.</li>\n</ul>\n\n<h2>Price and availability</h2>\n<p>Price is not stated. The feature is available within the Claude interface.</p>\n\n<h2>Good to know</h2>\n<p>Using AI to generate documents and slide decks can make it difficult to distinguish between your own original contributions and the AI's output. While standard formatting tools are included and you can type without involving AI, relying heavily on automated creation can blur the lines of who contributed what idea. Additionally, tools like Claude can easily create confident-looking presentations or documents that may require critical thinking to ensure they actually convey what you want to say.</p>",
+  "source_title": "Claude’s office suite is a logical step toward workplace slopification",
+  "source_url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+  "source_name": "The Verge",
+  "published": "2026-12-31T10:45:35+00:00",
+  "url_checked": true,
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-31",
+  "video_en": {
+   "id": "7kbDosV5qaU",
+   "title": "Anthropic Just Shipped Claude Office (Master it in 24 Minutes)",
+   "channel": "Jack Roberts"
+  },
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-31",
+  "video_ar": {
+   "id": "7kbDosV5qaU",
+   "title": "أطلقت Anthropic للتو Claude Office (أتقنه في 24 دقيقة)",
+   "channel": "Jack Roberts"
+  }
+ },
+ {
   "id": "a996544897333d40",
   "slug": "gmail-ai-inbox-filters-email-clutter-into-a-simple-to-do-list",
   "title": "Gmail AI Inbox filters email clutter into a simple to-do list",
