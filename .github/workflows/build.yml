@@ -14,7 +14,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  # Code pushes get their own queue, so a push never cancels a waiting news run (GitHub keeps one waiting run per group)
+  group: pages-${{ github.event_name == 'push' && 'push' || 'news' }}
   cancel-in-progress: false
 
 jobs:
@@ -72,6 +73,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
