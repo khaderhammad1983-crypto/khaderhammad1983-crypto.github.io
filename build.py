@@ -352,7 +352,10 @@ def gemini(prompt, key):
                 raw = fetch(url, timeout=120, data=body, headers={
                     "Content-Type": "application/json", "x-goog-api-key": key})
                 data = json.loads(raw)
-                text = data["candidates"][0]["content"]["parts"][0]["text"]
+                # some models (Gemma) send their thinking as separate parts first: keep only the answer
+                parts = data["candidates"][0]["content"].get("parts", [])
+                text = "".join(p.get("text", "") for p in parts if not p.get("thought")) or \
+                    (parts[-1].get("text", "") if parts else "")
                 text = re.sub(r"^```(?:json)?|```$", "", text.strip()).strip()
                 # the model sometimes adds text after the JSON: read only the first JSON object
                 out = json.JSONDecoder().raw_decode(text[text.find("{"):])[0]
@@ -368,15 +371,18 @@ def gemini(prompt, key):
                 if e.code in (500, 503):  # overloaded: go to the next model at once; skip it after a few
                     BUSY[model] = BUSY.get(model, 0) + 1
                     break
-                if e.code in (400, 404):
+                if e.code == 404:  # this model was retired or is not offered to this key: drop it for the run
+                    limited += 1
+                    EXHAUSTED.add(model)
+                    break
+                if e.code == 400:
                     time.sleep(5)
                     break  # try the next model
                 time.sleep(15)
             except Exception as e:
                 last = f"{model}: {e}"
                 log("gemini error", last)
-                if "timed out" in str(e):
-                    BUSY[model] = BUSY.get(model, 0) + 1
+                BUSY[model] = BUSY.get(model, 0) + 1
                 break  # slow or broken answer: move to the next model at once (a retry costs minutes)
     if limited == len(GEMINI_MODELS):  # every model is out of free quota: stop this run, the next run tries again
         raise RuntimeError(f"HTTP 429 (free quota used up) {last}")
@@ -2503,6 +2509,8 @@ def render_feeds(articles):
 
 def build():
     articles = load_articles()
+    # Arabic versions of articles still waiting for one come first, before the news uses up the free quota
+    translated = add_translations(articles)
     added = add_new_articles(articles)
     links = fill_official_links(articles)
     photos = add_photos(articles) if os.environ.get("MAKE_PHOTOS") == "1" else 0
@@ -2510,7 +2518,7 @@ def build():
     videos += add_own_shorts(articles)
     if links or photos or videos:
         save_articles(articles)
-    translated = add_translations(articles)
+    translated += add_translations(articles)
     articles.sort(key=lambda a: a["published"], reverse=True)
     covers = make_covers(articles) if os.environ.get("MAKE_PHOTOS") == "1" or os.environ.get("MAKE_COVERS") == "1" else 0
     AR_SLUGS.update(a["slug"] for a in articles if a.get("ar"))
