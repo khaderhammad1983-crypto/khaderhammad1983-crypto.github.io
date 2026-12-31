@@ -58,5 +58,15 @@
   "name": "Clipchamp",
   "date": "2026-12-31",
   "result": "added"
+ },
+ "https://infology-skills.pages.dev": {
+  "name": "Infology Skills",
+  "date": "2026-12-31",
+  "result": "skipped: the page did not show a usable AI tool"
+ },
+ "https://anthropic.skilljar.com": {
+  "name": "Anthropic",
+  "date": "2026-12-31",
+  "result": "skipped: the page did not show a usable AI tool"
  }
 }
