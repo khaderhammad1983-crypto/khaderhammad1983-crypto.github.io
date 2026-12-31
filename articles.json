@@ -1,5 +1,92 @@
 [
  {
+  "id": "31b6a9eaee5bdaa4",
+  "slug": "infology-skills-104-video-and-motion-graphics-prompts",
+  "title": "Infology Skills: 104 Video and Motion Graphics Prompts",
+  "product": "Infology Skills",
+  "tool_url": "https://infology-skills.pages.dev/",
+  "app_store_url": "",
+  "play_url": "",
+  "tagline": "Find 104 video and motion graphics skills for AI",
+  "price": "Price not stated",
+  "platforms": [
+   "Web"
+  ],
+  "meta": "Explore Infology Skills, a library of 104 motion graphics and video editing skills with an Arabic interface, AI prompts, and downloadable files.",
+  "category": "Tools",
+  "tags": [
+   "video editing",
+   "motion graphics",
+   "ai prompts",
+   "arabic interface"
+  ],
+  "takeaways": [
+   "Access 104 motion graphics and video editing skills with an Arabic interface.",
+   "Copy AI prompts instantly or download markdown files without needing to sign in.",
+   "Explore categories like captions, explainers, ads, data, and stories."
+  ],
+  "body": "<p>Creating videos and motion graphics often requires specific techniques that can be time-consuming to figure out from scratch. Infology Skills is a web-based library that gathers 104 motion graphics and video editing skills in one place, featuring an Arabic interface. It provides moving previews, downloadable markdown files, and copyable prompts designed to help you work with your AI assistant to produce video content.</p><h2>What it does</h2><p>The platform organizes 104 skills across several categories, including motion graphics, editing, captions and typography, explainers and teaching, stories and animation, ads and products, data and maps, and tools/audio/planning. Each entry features a moving preview that you can hover over or open in full size. You also get a download button for the skill's markdown file, a copy button for your AI assistant's prompt, and source attribution. Examples of available skills include Kinetic Type, Active-Word Captions, Silence Cutter, Vertical Reframe, Punch-in Zoom, Beat Cut, Cinematic Grade, Logo Reveal, Bar Chart Race, Route Map, Islamic Geometry, Ink Calligraphy, Chat Story, and UI Cursor Demo. The site also includes a search function and a saved list feature.</p><h2>How to use it</h2><ol><li>Open the website in your web browser. No sign-in is required to browse or use the resources.</li><li>Search for a skill or browse through categories such as editing, captions, or ads to find what you need.</li><li>Hover over a skill to see its moving preview, or open it to view the full details.</li><li>Click the <strong>copy the prompt</strong> button to copy the text for your AI assistant, or click the <strong>download the skill</strong> link to get the markdown file.</li></ol><h2>3 ways to use it</h2><ul><li><strong>For video creators:</strong> Use skills like Vertical Reframe to quickly adapt horizontal videos into 9:16 formats for social media, or apply Cinematic Grade looks to polish your footage.</li><li><strong>For educators and explainer creators:</strong> Utilize features like Bar Chart Race and Route Map to turn complex data or locations into engaging visual graphics with the help of AI prompts.</li><li><strong>For social media managers:</strong> Implement Active-Word Captions to highlight spoken Arabic words accurately, or use Kinetic Type for impactful text animations.</li></ul><h2>Price and availability</h2><p>The price for accessing the library is not stated on the page. The tool is available on the Web.</p><h2>Good to know</h2><p>The platform features an Arabic interface and does not require any user sign-in to view previews, copy prompts, or download markdown files. Each skill clearly indicates its source, which may include ready files on the site, open resources on GitHub, or the GRD Skills library.</p>",
+  "source_title": "Infology Skills",
+  "source_url": "https://infology-skills.pages.dev/",
+  "source_name": "infology-skills.pages.dev",
+  "published": "2026-12-31T11:44:43+00:00",
+  "photo2_tried": true,
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-31",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-31"
+ },
+ {
+  "id": "d790ec403df2c2ce",
+  "slug": "how-to-hide-gemini-ai-pop-ups-and-smart-features-in-google-docs",
+  "title": "How to hide Gemini AI pop-ups and smart features in Google Docs",
+  "product": "Google Workspace & Chrome Extension Gemini Hider",
+  "tool_url": "https://chromewebstore.google.com/detail/hide-google-ai-bye-bye-ge/gbeddlehlaadbddmbjbllnobooffbcfn",
+  "app_store_url": "",
+  "play_url": "",
+  "tagline": "Hide unwanted AI pop-ups and features in Google Docs",
+  "price": "Free (with a paid pro version for the br",
+  "platforms": [
+   "Web",
+   "Chrome"
+  ],
+  "meta": "Learn how to remove annoying Gemini AI prompts from Google Docs, turn off workspace smart features, and clean up your browser view today.",
+  "category": "Guides",
+  "tags": [
+   "google docs",
+   "gemini",
+   "productivity",
+   "chrome extension",
+   "workspace"
+  ],
+  "takeaways": [
+   "Remove the bottom AI bar directly inside Google Docs via menu preferences.",
+   "Disable workspace-wide smart features through your Gmail settings menu.",
+   "Use a free Chrome browser extension to hide AI elements across Google apps."
+  ],
+  "body": "<p>Opening a Google Doc to write can sometimes mean immediately facing an intrusive text box inviting you to \"write with Gemini.\" If you want a clean writing space without constant AI prompts cluttering your workspace, you can follow simple steps to clear them from your screen, manage your broader workspace preferences, or install a specialized tool to keep your browser view free of unwanted elements.</p>\n\n<h2>What it does</h2>\n<p>These settings and tools allow everyday users to hide or disable built-in AI prompts and smart features across Google apps. By updating your configurations, you can remove the persistent bottom bar in Google Docs, turn off broader Google Workspace smart features via Gmail, or use a browser extension that relies on CSS to hide AI elements in products like Google Search, Gmail, YouTube, Drive, Docs, Sheets, Meet, and Maps.</p>\n\n<h2>How to use it</h2>\n<ol>\n<li><strong>Remove the Docs bottom bar:</strong> Click \"Gemini\" on the top menu bar above your document. On the drop-down menu, select \"bottom bar preferences\" and choose to turn off the bottom bar to get rid of that AI box at the bottom of your screen.</li>\n<li><strong>Disable workspace smart features:</strong> Open Gmail, click the gear icon for Settings, and then click \"See all settings\" at the top of the menu. Scroll about halfway down the page to find \"Google Workspace smart features,\" and click \"Manage Workspace smart feature settings\" to toggle off smart features across your apps.</li>\n<li><strong>Use a browser extension:</strong> In the Google Chrome web browser, download a free browser extension that uses CSS to hide AI elements in products like Google Search, Gmail, YouTube, Drive, Docs, Sheets, Meet, and Maps. You can also upgrade to the pro version if you want to toggle specific features within these apps on and off.</li>\n</ol>\n\n<h2>3 ways to use it</h2>\n<ul>\n<li><strong>For writers and content creators:</strong> Keep your Google Docs writing environment completely free of distracting AI text boxes while drafting blog posts, articles, or scripts.</li>\n<li><strong>For small business owners:</strong> Declutter your workspace tools to maintain a focused, streamlined interface when managing daily business documents and customer emails.</li>\n<li><strong>For everyday web users:</strong> Clean up your broader Google ecosystem—including Search, YouTube, and Gmail—by hiding unwanted AI elements entirely from your browser view.</li>\n</ul>\n\n<h2>Price and availability</h2>\n<p>Adjusting the built-in settings within Google Docs and Gmail is completely free. The Chrome browser extension is free, with an optional pro version available for purchase if you want to toggle specific features on and off. Platform availability includes the Web and the Google Chrome browser.</p>\n\n<h2>Good to know</h2>\n<p>Keep in mind that turning off Google Workspace smart features globally will also disable other automated convenience features, such as Gmail automatically making calendar events based on flight confirmation emails found in your inbox. Because Google is always testing new features, you may occasionally encounter new AI elements that require additional adjustments or browser tools to keep hidden.</p>",
+  "source_title": "How to get the AI pop-ups in your Google Docs to go away",
+  "source_url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+  "source_name": "TechCrunch",
+  "published": "2026-12-31T11:44:43+00:00",
+  "url_checked": true,
+  "photo2_tried": true,
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-31",
+  "video_en": {
+   "id": "TopZuwAYyD0",
+   "title": "How to Use Google Gemini Extensions Easily 2027",
+   "channel": "PMN Online"
+  },
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-31",
+  "video_ar": {
+   "id": "a5E5hAIbgpw",
+   "title": "كيفية الدردشة مع Google Gemini AI في متصفح Chrome بسهولة 2026",
+   "channel": "PMN Online"
+  }
+ },
+ {
   "id": "d0d82aad8f23bcae",
   "slug": "gemini-notebook-turn-your-documents-into-accurate-ai-insights",
   "title": "Gemini Notebook: Turn Your Documents Into Accurate AI Insights",
