@@ -587,6 +587,10 @@ def read_sheet():
     except Exception as e:
         log("sheet not readable; using tools_queue.csv only:", e)
     rows, seen = [], set()
+    for w in wamda_short_rows():  # Shorts first: their viewers land on the article from the description
+        if w["url"] not in seen:
+            seen.add(w["url"])
+            rows.append(w)
     for r in [r for t in texts for r in list(csv.reader(io.StringIO(t)))[1:]]:
         r = (r + [""] * 6)[:6]
         name, url = r[0].strip(), clean_url(r[1].strip())
@@ -1358,10 +1362,13 @@ def _host_path(url):
     return (h[4:] if h.startswith("www.") else h), (u.path or "/").rstrip("/")
 
 
-def add_own_shorts(articles):
-    """Put the channel's own Short about the same tool on the Arabic article (in place of a stranger's video).
-    Matched by the article's link, or the tool's official page, written in the Short's description.
-    Uses the channel's public feed: no key, no quota. Returns how many articles changed."""
+_WAMDA_ROOT = []
+
+
+def _wamda_feed():
+    """The ومضة channel's public feed (no key, no quota), fetched once per build."""
+    if _WAMDA_ROOT:
+        return _WAMDA_ROOT[0]
     root = None
     for attempt, feed in enumerate([f"channel_id={WAMDA_CHANNEL_ID}", f"playlist_id=UU{WAMDA_CHANNEL_ID[2:]}"] * 2):
         try:
@@ -1370,6 +1377,41 @@ def add_own_shorts(articles):
         except Exception as exc:  # noqa: BLE001 - a bonus, never a reason to fail the build
             log("wamda feed:", feed, exc)
             time.sleep(3 + attempt * 3)
+    _WAMDA_ROOT.append(root)
+    return root
+
+
+def wamda_short_rows():
+    """Growth plan (Dec 31, Khader approved): every ومضة Short gets a companion how-to article.
+    Rows in the same shape as read_sheet(), from the official link each Short's description gives."""
+    try:
+        root = _wamda_feed()
+    except Exception as exc:  # noqa: BLE001
+        log("wamda rows:", exc)
+        return []
+    if root is None:
+        return []
+    ns = {"a": "http://www.w3.org/2005/Atom", "m": "http://search.yahoo.com/mrss/"}
+    rows = []
+    for e in root.findall("a:entry", ns):
+        desc = e.findtext("m:group/m:description", "", ns) or ""
+        m = re.search(r"المصدر الرسمي[^\n]*?(https?://\S+)", desc)
+        if not m:
+            continue
+        url = clean_url(m.group(1).rstrip(").,،").split("?")[0].split("#")[0])
+        host = urllib.parse.urlparse(url).netloc.replace("www.", "")
+        if not host or any(h in host for h in ("youtube.", "youtu.be", "github.io", "instagram.", "tiktok.")):
+            continue
+        rows.append({"name": host.split(".")[0].capitalize()[:80], "url": url, "app_store": "", "play": "",
+                     "note": "From the ومضة AI Short: " + (e.findtext("a:title", "", ns) or "")[:120]})
+    return rows
+
+
+def add_own_shorts(articles):
+    """Put the channel's own Short about the same tool on the Arabic article (in place of a stranger's video).
+    Matched by the article's link, or the tool's official page, written in the Short's description.
+    Uses the channel's public feed: no key, no quota. Returns how many articles changed."""
+    root = _wamda_feed()
     if root is None:
         return 0  # no guessing by search: other channels share the name
     ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
