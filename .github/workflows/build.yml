@@ -50,6 +50,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # New articles only on the schedule or a manual run; a code push just rebuilds the site.
           MAX_NEW_PER_RUN: ${{ github.event_name == 'push' && '0' || '3' }}
+          # A code push only rebuilds the pages: it writes nothing back, so it never clashes with a news run
+          MAX_TRANSLATIONS_PER_RUN: ${{ github.event_name == 'push' && '0' || '10' }}
           MAKE_PHOTOS: "1"
           CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL || 'practicalaitodaycontact@gmail.com' }}
           ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
@@ -58,6 +60,7 @@ jobs:
       - name: IndexNow key file (Bing, Yandex, Seznam, Naver read it to accept our URL pings)
         run: echo "0ecef1ecdb7c23cf91cf37d5ed86310a" > "_site/0ecef1ecdb7c23cf91cf37d5ed86310a.txt"
       - name: Save new articles
+        if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
