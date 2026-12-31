@@ -2555,6 +2555,10 @@ def render_feeds(articles):
         return f"<image:image><image:loc>{E(base)}/{'ar/' if lang == 'ar' else ''}images/{a['slug']}-cover.jpg</image:loc></image:image>"
     for u in urls:
         sm.append(f"<url><loc>{E(base)}/{u}</loc></url>")
+    pl = os.path.join(ROOT, "paperlight")
+    for f in sorted(os.listdir(pl)) if os.path.isdir(pl) else []:
+        if f.endswith(".html"):
+            sm.append(f"<url><loc>{E(base)}/paperlight/{'' if f == 'index.html' else f}</loc></url>")
     for a in articles:
         sm.append(f"<url><loc>{E(base)}/articles/{a['slug']}.html</loc><lastmod>{a['published'][:10]}</lastmod>{img(a, 'en')}</url>")
     if AR_SLUGS:
@@ -2616,6 +2620,9 @@ def build():
     render_feeds(articles)
     build_arabic(articles)
     build_wamda(articles)
+    if os.path.isdir(os.path.join(ROOT, "paperlight")):  # Paperlight Studio: Ramadan printables pages (paperlight/make.py)
+        shutil.copytree(os.path.join(ROOT, "paperlight"), os.path.join(OUT, "paperlight"),
+                        ignore=shutil.ignore_patterns("*.py", "__pycache__"))
     log(f"done: {len(articles)} articles ({added} new, {photos} new photos, {covers} covers, {translated} translated)")
 
 
