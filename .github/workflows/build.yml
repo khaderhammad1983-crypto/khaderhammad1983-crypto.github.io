@@ -2,13 +2,14 @@ name: Build and publish site
 
 on:
   schedule:
-    - cron: "23 5,17 * * *"  # new articles twice a day (about 08:23 and 20:23 Amman)
+    - cron: "23 5,11,17,23 * * *"  # four tries a day (GitHub often starts these late or drops one)
   workflow_dispatch:
   push:
     branches: [main]
 
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 
@@ -110,3 +111,23 @@ jobs:
           echo "URLs: $(python3 -c 'import json;print(len(json.load(open("body.json"))["urlList"]))')"
           curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
             -H "Content-Type: application/json; charset=utf-8" --data @body.json
+
+  alert:
+    # If building or publishing fails, open (or add to) a GitHub issue: GitHub emails it to the owner.
+    needs: [build, deploy]
+    if: failure() && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open a publishing alert
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create publish-alert --color B60205 --description "Automatic publishing problem" --force || true
+          body="تشغيل النشر التلقائي للموقع فشل.
+          Run: $RUN_URL
+          @${{ github.repository_owner }}"
+          n=$(gh issue list --label publish-alert --state open --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"
+          else gh issue create --title "تنبيه: مشكلة بالنشر التلقائي للموقع" --label publish-alert --body "$body"; fi

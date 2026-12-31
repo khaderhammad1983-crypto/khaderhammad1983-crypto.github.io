@@ -1,0 +1,61 @@
+name: Publishing health check
+
+# Runs on its own, apart from the build, so it still notices if the build's schedule stops firing.
+# If no new article has been published for too long: start a build, and open a GitHub issue
+# (GitHub emails it to the owner). When articles flow again, the issue is closed by itself.
+on:
+  schedule:
+    - cron: "41 2,10,18 * * *"
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: "Send a test alert (yes/no)"
+        default: "no"
+
+permissions:
+  contents: read
+  issues: write
+  actions: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check the newest article
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MAX_HOURS: "36"
+          TEST: ${{ github.event.inputs.test_alert || 'no' }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          read -r hours newest <<< "$(python3 - <<'PY'
+          import datetime as dt, json
+          a = json.load(open("articles.json", encoding="utf-8"))
+          ts = [dt.datetime.fromisoformat(x["published"]) for x in a if x.get("published")]
+          ts = [t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc) for t in ts]
+          newest = max(ts)
+          print(int((dt.datetime.now(dt.timezone.utc) - newest).total_seconds() // 3600), newest.isoformat())
+          PY
+          )"
+          echo "newest article: $newest ($hours hours ago)"
+          gh label create publish-alert --color B60205 --description "Automatic publishing problem" --force || true
+          open=$(gh issue list --label publish-alert --state open --json number --jq '.[0].number')
+          if [ "$TEST" = "yes" ]; then
+            gh issue create --title "تجربة: تنبيه النشر التلقائي يعمل" --label publish-alert --body "هذا تنبيه تجريبي فقط، النشر شغال. آخر مقالة: $newest
+          @$OWNER"
+            exit 0
+          fi
+          if [ "$hours" -ge "$MAX_HOURS" ]; then
+            gh workflow run build.yml --ref main || true   # try to publish right away
+            body="ما نزلت مقالة جديدة على الموقع من $hours ساعة (آخر مقالة: $newest). بدأت تشغيل نشر جديد تلقائياً.
+          Runs: ${{ github.server_url }}/${{ github.repository }}/actions
+          @$OWNER"
+            if [ -n "$open" ]; then gh issue comment "$open" --body "$body"
+            else gh issue create --title "تنبيه: مشكلة بالنشر التلقائي للموقع" --label publish-alert --body "$body"; fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "رجع النشر: آخر مقالة $newest." || true
+          fi
