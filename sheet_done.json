@@ -29,11 +29,6 @@
   "date": "2026-12-18",
   "result": "added"
  },
- "https://infology-skills.pages.dev": {
-  "name": "Infology Skills",
-  "date": "2026-12-31",
-  "result": "skipped: the page did not show a usable AI tool"
- },
  "https://antigravity.google": {
   "name": "Google Antigravity",
   "date": "2026-12-31",

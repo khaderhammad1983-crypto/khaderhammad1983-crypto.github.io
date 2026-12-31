@@ -276,6 +276,28 @@ def source_text(url):
     return text[:7000]
 
 
+
+def browser_text(url):
+    """The visible text of a page that builds itself with scripts (a plain fetch sees almost nothing).
+    Uses the headless browser the workflow already installs; returns "" when it is not there."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception:
+        return ""
+    try:
+        with sync_playwright() as pw:
+            b = pw.chromium.launch()
+            pg = b.new_page(viewport={"width": 1280, "height": 900})
+            pg.goto(url, wait_until="networkidle", timeout=45000)
+            pg.wait_for_timeout(2000)
+            text = pg.inner_text("body")
+            b.close()
+        text = re.sub(r"\s+", " ", text).strip()
+        return text[:7000]
+    except Exception as e:
+        log("browser text error", url, e)
+        return ""
+
 # ---------------------------------------------------------------- gemini
 PROMPT = """You are the editor of "{site}", an English website that shows readers NEW AI tools,
 NEW AI apps and NEW features in AI products, and exactly how to use them - like a practical
@@ -746,6 +768,11 @@ First draft (for reference):
 
 def add_one(it, iid, key, articles, used_slugs, now, manual=None):
         page = source_text(it["link"])
+        if len(page) < 400 and manual is not None:  # an editor's pick: read the page in the browser too
+            shown = browser_text(it["link"])
+            if len(shown) > len(page):
+                log("read with the browser:", it["title"], len(shown), "chars")
+                page = shown
         if len(page) < 400 and len(it["summary"]) < 200:
             found = research(it, key)  # short feed entry (e.g. Product Hunt): look the tool up first
             if len(found) < 400:
