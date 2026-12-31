@@ -1,5 +1,103 @@
 [
  {
+  "id": "ffc7126d57956421",
+  "slug": "google-antigravity-run-autonomous-ai-agents-from-desktop-to-mobile",
+  "title": "Google Antigravity: Run Autonomous AI Agents From Desktop to Mobile",
+  "product": "Google Antigravity",
+  "tool_url": "https://antigravity.google/",
+  "app_store_url": "",
+  "play_url": "",
+  "tagline": "Run autonomous AI agents for coding and digital tasks",
+  "price": "Free tier available; pay-as-you-go optio",
+  "platforms": [
+   "Android",
+   "iPhone"
+  ],
+  "meta": "Google Antigravity lets you launch autonomous AI agents for coding and complex tasks on your desktop and steer them directly from your smartphone.",
+  "category": "Tools",
+  "tags": [
+   "ai agents",
+   "google",
+   "coding",
+   "productivity"
+  ],
+  "takeaways": [
+   "Deploy autonomous background agents, subagents, and scheduled automations across your terminal and code editors.",
+   "Monitor progress and approve tool calls on the go with dedicated Android and iOS apps.",
+   "Get started without a subscription plan using quotas that refresh every 5 hours."
+  ],
+  "body": "<p>Managing multi-step technical tasks usually requires constant context switching, manual terminal commands, and waiting around while automated scripts finish running. Google Antigravity is an AI agent platform designed to run autonomous agents and subagents in the background across your development environment while giving you mobile control. It solves the friction of managing long-running tasks by letting you initiate complex workflows on your computer and monitor or steer them directly from your mobile device.</p><h2>What it does</h2><p>Google Antigravity operates as an agentic command center for complex digital work and software development. Key features include:</p><ul><li><strong>Parallel autonomous agents:</strong> Run multiple background agents and subagents capable of planning tasks, browsing the web, and executing multi-step automations.</li><li><strong>Development environment integration:</strong> Bring agent plans and inline diffs straight into code editors such as Visual Studio Code, Visual Studio, JetBrains, Android Studio, Zed, Xcode, and Eclipse.</li><li><strong>Command-line interface and Python harness:</strong> Run agents directly inside your terminal using the Antigravity CLI, or script custom workflows and evaluations in Python.</li><li><strong>Remote control via mobile:</strong> Keep track of background tasks, review plans, and approve pending tool calls on Android, iOS, or iPadOS while away from your primary computer.</li><li><strong>Deep reasoning and orchestration:</strong> Leverage advanced reasoning using the <code>/boost</code> command, orchestrate team workflows, and power tasks using Gemini Carbon, Gemini Neon, or third-party partner models.</li></ul><h2>How to use it</h2><ol><li><strong>Set up the platform:</strong> Download and install the Antigravity app, terminal CLI, or the extension for your preferred code editor (such as Visual Studio Code or JetBrains).</li><li><strong>Install mobile companion apps:</strong> Get the Google Antigravity app on your Android or iOS device to enable remote monitoring and tool approvals.</li><li><strong>Authenticate your account:</strong> Sign in without a subscription to use the baseline allocation, or connect your Gemini API key for token-based usage.</li><li><strong>Trigger an agent task:</strong> Launch a project from your desktop app, terminal, or IDE. You can assign autonomous tasks, enable parallel background agents, or schedule recurring jobs.</li><li><strong>Monitor and guide execution:</strong> Use the <code>/boost</code> prompt for complex reasoning. If an agent requests permission for external tool actions, approve or redirect the call from your desktop or phone.</li></ol><h2>3 ways to use it</h2><h3>1. Independent software developers</h3><p>A solo developer working across multiple repositories can launch autonomous coding agents in the terminal to inspect codebases and propose optimizations. The agents generate inline diffs directly inside editors like Xcode or VS Code, allowing the developer to review and apply code refactoring without manually writing boilerplate.</p><h3>2. Technical project leads</h3><p>A project lead managing background automated jobs can initiate multi-agent workflows from their primary workstation in the morning. When heading out to meetings, they can track parallel task progression and accept critical tool permissions right from the Antigravity mobile app on iOS or Android.</p><h3>3. Data and automation builders</h3><p>Power users scripting automated web workflows or system checks can build custom routines using the Antigravity Python SDK. By scheduling background runs, the system handles multi-step browsing actions and deep reasoning tasks automatically using scheduled cloud automations.</p><h2>Price and availability</h2><p>Google Antigravity can be accessed without a paid subscription plan. Free usage comes with an agent quota that refreshes every five hours alongside set weekly limits. Users needing higher limits or access to flagship models like Gemini Carbon and Gemini Neon can purchase optional pay-as-you-go credit overages or connect a Gemini API key. For larger engineering organizations, Antigravity integrates with Google Cloud billing and enterprise compliance controls. Mobile control is available on Android, iOS, and iPadOS, while desktop integrations span major code editors and the command-line interface.</p><h2>Good to know</h2><p>Data privacy is configured with business usage in mind: by default, company data processed through Antigravity is not used to train AI models. While agents can automate extensive browser and command-line steps, you retain remote control to approve significant tool calls before they run. Well-known alternatives for agentic workflows and automated coding assistants include GitHub Copilot Workspace, Devin, and Cursor.</p>",
+  "source_title": "Google Antigravity",
+  "source_url": "https://antigravity.google/",
+  "source_name": "antigravity.google",
+  "published": "2026-12-31T11:09:15+00:00",
+  "photo2_tried": true,
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-31",
+  "video_en": {
+   "id": "z2AGZd0ydtg",
+   "title": "Is Google Antigravity Better Than Ever? 10 Features You Didn't Know About",
+   "channel": "AI with Surya"
+  },
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-31",
+  "video_ar": {
+   "id": "bNOyUmCQCnc",
+   "title": "الفيديو ده اتعمل بالكامل بأداة واحدة من جوجل! | شرح Google Antigravity",
+   "channel": "أحمد السيسي | Ahmed Sysy"
+  }
+ },
+ {
+  "id": "8f5e311dbe3680de",
+  "slug": "gemini-helium-fast-and-efficient-ai-for-everyday-workflows",
+  "title": "Gemini Helium: Fast and Efficient AI for Everyday Workflows",
+  "product": "Gemini Helium",
+  "tool_url": "",
+  "app_store_url": "",
+  "play_url": "",
+  "tagline": "Fast, efficient AI model for multi-step workflows",
+  "price": "Price not stated",
+  "platforms": [
+   "Web",
+   "Android",
+   "iOS"
+  ],
+  "meta": "Discover Google's Gemini Helium, a high-intelligence AI model built to cut token usage, reduce live coding costs, and speed up business tasks.",
+  "category": "Tools",
+  "tags": [
+   "ai models",
+   "google gemini",
+   "productivity",
+   "workflow automation"
+  ],
+  "takeaways": [
+   "Gemini Helium matches top intelligence scores while using over 40% fewer output tokens.",
+   "It cuts estimated live coding costs by 20% to 30% in internal tests.",
+   "It is rolling out across Google AI Studio, the Gemini API, Google Antigravity, and other channels."
+  ],
+  "body": "<p>Google has launched <strong>Gemini Helium</strong>, a specialized and highly practical new AI model designed to solve the problem of high latency and expensive overhead in digital workflows. For small business owners, developers, and everyday users who rely on artificial intelligence for complex tasks, Helium delivers elite-level intelligence while dramatically reducing the resources needed to get answers and generate code.</p>\n\n<h2>What it does</h2>\n<p>Gemini Helium combines best-in-class intelligence with speed and efficiency. Building upon the strengths of previous systems like Gemini Hydrogen, Helium delivers stronger performance while operating at a lower latency and cost. According to internal testing, it matches top intelligence scores while utilizing over 40% fewer output tokens. Furthermore, it cuts estimated live coding costs by 20% to 30%, making it exceptionally reliable for handling multi-step business workflows and technical requirements.</p>\n\n<h2>How to use it</h2>\n<ol>\n  <li>Navigate to one of the supported Google channels where Gemini Helium is rolling out, such as the Gemini API, Google AI Studio, Google Antigravity, Gemini for business, the Gemini app via Auto, or AI Mode in Search (for Google AI Pro and Ultra subscribers).</li>\n  <li>Type or paste your prompt, coding challenge, or multi-step business question into the input box of your chosen interface.</li>\n  <li>Submit your request and receive a fast, highly intelligent response that consumes significantly fewer output tokens than comparable models.</li>\n</ol>\n\n<h2>3 ways to use it</h2>\n<ul>\n  <li><strong>For small business owners:</strong> Run complex, multi-step business workflows—such as drafting multi-part operational procedures or analyzing operational data—with reduced token usage and faster processing times.</li>\n  <li><strong>For developers and technical creators:</strong> Write and troubleshoot software code more efficiently, taking advantage of a model that reduces live coding costs by 20% to 30% in testing environments.</li>\n  <li><strong>For everyday users and researchers:</strong> Access high-level intelligence for complex inquiries via AI Mode in Search (if subscribed to Google AI Pro or Ultra) or through the Gemini app to get quick solutions without long waiting periods.</li>\n</ul>\n\n<h2>Price and availability</h2>\n<p>Price not stated. Gemini Helium is currently rolling out across the Gemini API, Google AI Studio, Google Antigravity, Gemini for business, the Gemini app (for everyone via Auto), and AI Mode in Search for Google AI Pro and Ultra subscribers.</p>\n\n<h2>Good to know</h2>\n<p>Gemini Helium is built specifically to maximize real-world reliability by keeping latency and costs low while maintaining high intelligence benchmarks. Because availability depends on the specific Google channel or subscription tier you use—such as Google AI Pro and Ultra for Search or standard app access—features and access methods may vary.</p>",
+  "source_title": "The latest AI news we announced in December 2026",
+  "source_url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+  "source_name": "Google",
+  "published": "2026-12-31T11:09:15+00:00",
+  "url_checked": true,
+  "photo2_tried": true,
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-31",
+  "video_en": {
+   "id": "OT2ugAyFD3c",
+   "title": "New Gemini Helium is INSANE!",
+   "channel": "Julian Goldie SEO"
+  },
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-31",
+  "video_ar": {
+   "id": "4lDa2vAH020",
+   "title": "نموذج جوجل الجديد جيميناي هيليوم (Gemini Helium) | هل يستحق فعلاً ولا تحديث عادي؟",
+   "channel": "عبداللطيف سعيد Abdellatif Said"
+  }
+ },
+ {
   "id": "6577ca1e06b83efc",
   "slug": "claude-office-suite-turn-chats-into-docs-and-slides",
   "title": "Claude Office Suite: Turn chats into docs and slides",
