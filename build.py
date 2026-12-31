@@ -91,6 +91,9 @@ GEMINI_MODELS = [m for m in os.environ.get("GEMINI_MODEL", "gemini-flash-latest,
 EXTRA_MODELS = ["gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-2.0-flash-lite",
                 "gemma-4-31b-it", "gemma-4-26b-a4b-it", "gemma-3-27b-it", "gemma-3-12b-it"]
 EXHAUSTED = set()   # models that answered 429 in this run: not asked again until the next run
+BUSY = {}          # model -> how many times it was overloaded (503) or too slow in this run
+BUSY_LIMIT = 2     # after this many, the model is skipped for the rest of the run (saves the time budget)
+LAST_MODEL = [""]  # the model that wrote the last answer (for the log)
 MODELS_READY = [False]
 
 
@@ -334,9 +337,13 @@ def gemini(prompt, key):
         "generationConfig": {"temperature": 0.6},
     }).encode()
     last, limited = None, 0
+    skipped = 0
     for model in GEMINI_MODELS:
         if model in EXHAUSTED:
             limited += 1
+            continue
+        if BUSY.get(model, 0) >= BUSY_LIMIT:
+            skipped += 1
             continue
         body = plain_body if model.startswith("gemma") else json_body
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -348,7 +355,9 @@ def gemini(prompt, key):
                 text = data["candidates"][0]["content"]["parts"][0]["text"]
                 text = re.sub(r"^```(?:json)?|```$", "", text.strip()).strip()
                 # the model sometimes adds text after the JSON: read only the first JSON object
-                return json.JSONDecoder().raw_decode(text[text.find("{"):])[0]
+                out = json.JSONDecoder().raw_decode(text[text.find("{"):])[0]
+                LAST_MODEL[0] = model
+                return out
             except urllib.error.HTTPError as e:
                 last = f"{model}: HTTP {e.code}"
                 log("gemini error", last)
@@ -356,19 +365,23 @@ def gemini(prompt, key):
                     limited += 1
                     EXHAUSTED.add(model)
                     break
-                if e.code in (500, 503) and attempt < 1:  # busy for a moment: one short wait, then the next model
-                    time.sleep(10)
-                    continue
-                if e.code in (400, 404, 500, 503):
+                if e.code in (500, 503):  # overloaded: go to the next model at once; skip it after a few
+                    BUSY[model] = BUSY.get(model, 0) + 1
+                    break
+                if e.code in (400, 404):
                     time.sleep(5)
                     break  # try the next model
                 time.sleep(15)
             except Exception as e:
                 last = f"{model}: {e}"
                 log("gemini error", last)
+                if "timed out" in str(e):
+                    BUSY[model] = BUSY.get(model, 0) + 1
                 break  # slow or broken answer: move to the next model at once (a retry costs minutes)
     if limited == len(GEMINI_MODELS):  # every model is out of free quota: stop this run, the next run tries again
         raise RuntimeError(f"HTTP 429 (free quota used up) {last}")
+    if limited + skipped == len(GEMINI_MODELS):  # nothing left that answers today: stop, the next run tries again
+        raise RuntimeError(f"HTTP 429 (every model busy or out of quota) {last}")
     raise RuntimeError(last or "gemini failed")
 
 
@@ -711,6 +724,16 @@ Editor's note (may be empty, use only as a hint, never as a fact): {note}
 """
 
 
+EXPAND_NOTE = """
+
+YOUR FIRST DRAFT WAS TOO SHORT ({words} words). Write the whole JSON again with article_html of 550 to 850
+words: explain each step and each feature from the source in more detail, add the three concrete examples,
+and fill every section. Still use ONLY facts from the source above, never invent anything.
+First draft (for reference):
+{draft}
+"""
+
+
 def add_one(it, iid, key, articles, used_slugs, now, manual=None):
         page = source_text(it["link"])
         if len(page) < 400 and len(it["summary"]) < 200:
@@ -732,8 +755,23 @@ def add_one(it, iid, key, articles, used_slugs, now, manual=None):
                 raise RuntimeError("HTTP 429")
             return False
         body = sanitize(res.get("article_html", ""))
-        if not res.get("relevant") or len(strip_tags(body).split()) < 400:
-            log("skip (not relevant / too short):", it["title"])
+        relevant = res.get("relevant") is True or str(res.get("relevant")).strip().lower() == "true"
+        words = len(strip_tags(body).split())
+        if relevant and 150 <= words < 400:
+            # the smaller free models often write too short: ask once for a fuller version from the same facts
+            log(f"short draft ({words} words by {LAST_MODEL[0]}), asking for a fuller version:", it["title"])
+            try:
+                more = gemini(prompt + EXPAND_NOTE.format(words=words, draft=body[:6000]), key)
+                body2 = sanitize(more.get("article_html", ""))
+                if len(strip_tags(body2).split()) > words:
+                    res.update({k: v for k, v in more.items() if v})
+                    body, words = body2, len(strip_tags(body2).split())
+            except Exception as e:
+                log("expand error:", e)
+                if "HTTP 429" in str(e):
+                    raise RuntimeError("HTTP 429")
+        if not relevant or words < 400:
+            log(f"skip (not relevant / too short: relevant={res.get('relevant')!r}, {words} words, by {LAST_MODEL[0]}):", it["title"])
             return False
         product = strip_tags(res.get("product") or "")[:80]
         if already_covered(product, articles):
