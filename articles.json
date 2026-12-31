@@ -1,5 +1,193 @@
 [
  {
+  "id": "d0d82aad8f23bcae",
+  "slug": "gemini-notebook-turn-your-documents-into-accurate-ai-insights",
+  "title": "Gemini Notebook: Turn Your Documents Into Accurate AI Insights",
+  "product": "Gemini Notebook",
+  "tool_url": "https://notebooklm.google/",
+  "app_store_url": "",
+  "play_url": "",
+  "tagline": "Turn your notes and documents into accurate AI insights",
+  "price": "Price not stated",
+  "platforms": [
+   "Web",
+   "iPhone",
+   "Android"
+  ],
+  "meta": "Discover Gemini Notebook, an AI research assistant that answers questions and summarizes your trusted documents to help you work and study more efficiently.",
+  "category": "Tools",
+  "tags": [
+   "ai research",
+   "note taking",
+   "summaries",
+   "productivity"
+  ],
+  "takeaways": [
+   "Gemini Notebook is the new name for NotebookLM as of July 2026.",
+   "It answers questions and creates summaries grounded strictly in the information you provide.",
+   "You can use it across web and mobile as a standalone tool."
+  ],
+  "body": "<p>Managing large volumes of notes, research, and documents can quickly become overwhelming. <strong>Gemini Notebook</strong> is an AI research tool and thinking partner designed to help you use your notes more efficiently. By grounding its responses strictly in the information and documents you provide, it solves the problem of digging through endless files while helping you extract insights and summaries quickly.</p>\n\n<h2>What it does</h2>\n<p>Gemini Notebook acts as a personalized research assistant built with the latest Gemini models. Its core capabilities include:</p>\n<ul>\n  <li><strong>Grounded Responses:</strong> Answers your questions using only your uploaded sources to reduce the likelihood of AI errors and hallucinations.</li>\n  <li><strong>Audio Overviews:</strong> Lets you hear summaries of your sources read aloud with interactive audio.</li>\n  <li><strong>Content Synthesis:</strong> Summarizes documents, identifies connections across different texts, and helps you brainstorm, draft, and refine creative projects or scripts.</li>\n  <li><strong>Study and Planning Aids:</strong> Generates dynamic reporting features, flashcards, and quizzes to help you prepare for exams or meetings.</li>\n</ul>\n\n<h2>How to use it</h2>\n<p>While specific sign-up links are not stated, you can access and use Gemini Notebook by following these general steps supported by the tool:</p>\n<ol>\n  <li>Navigate to Gemini Notebook on the web or mobile app.</li>\n  <li>Choose a starting point by trying out one of the public notebooks or by uploading your own documents, meeting notes, and reports.</li>\n  <li>Ask questions about your uploaded material to get grounded answers, or generate summaries.</li>\n  <li>Listen to interactive Audio Overviews to hear your sources read aloud, or create study aids like quizzes and flashcards.</li>\n</ol>\n\n<h2>3 ways to use it</h2>\n<ul>\n  <li><strong>For a small business owner:</strong> Upload your daily meeting notes and reports at the start of the day to have the tool analyze them and help you prepare for upcoming proposals or tasks.</li>\n  <li><strong>For a creator:</strong> Organize your research and draft a podcast-style Audio Overview or script using AI suggestions based securely on your source materials.</li>\n  <li><strong>For a student:</strong> Prepare for exams by uploading your study texts to generate dynamic study aids, flashcards, and quizzes that test your understanding.</li>\n</ul>\n\n<h2>Price and availability</h2>\n<p>Price not stated. Gemini Notebook is available to use across web and mobile as a standalone tool.</p>\n\n<h2>Good to know</h2>\n<p>Gemini Notebook maintains strict privacy standards: Google does not use your organization or individual content to train generative AI foundational models unless you share feedback. If you are a Workspace user, your uploads, queries, and responses are never used for training even if you submit feedback. Note that there is currently no recovery option for deleted notes. If you encounter an unsafe or inaccurate response, you can report it by clicking the thumbs-down icon next to the answer or by using the \"Send feedback\" option in the settings menu.</p>",
+  "source_title": "Notebooklm",
+  "source_url": "https://notebooklm.google/",
+  "source_name": "notebooklm.google",
+  "published": "2026-12-31T11:28:04+00:00",
+  "photo2_tried": true,
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-31",
+  "video_en": {
+   "id": "sdqD3syITUc",
+   "title": "Gemini Notebook (Formerly NotebookLM) – Complete Beginner’s Guide",
+   "channel": "Kevin Stratvert"
+  },
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-31",
+  "video_ar": {
+   "id": "58-NIedQg7I",
+   "title": "إزاي تعمل مصنع مهارات بالذكاء الاصطناعي.. Gemini Notebook",
+   "channel": "كل يوم موقع جديد"
+  },
+  "ar": {
+   "title": "دفتري جيميناي: حول مستنداتك إلى رؤى دقيقة بالذكاء الاصطناعي",
+   "meta": "اكتشف Gemini Notebook، مساعد بحث ذكي يجيب عن الأسئلة ويلخص وثائقك الموثوقة لمساعدتك في العمل والدراسة بكفاءة أكبر.",
+   "tagline": "حول ملاحظاتك ومستنداتك إلى رؤى دقيقة بالذكاء الاصطناعي",
+   "price": "السعر غير مذكور",
+   "takeaways": [
+    "Gemini Notebook هو الاسم الجديد لـ NotebookLM اعتباراً من يوليو 2026.",
+    "يجيب عن الأسئلة وينشئ ملخصات مستندة حصرياً إلى المعلومات التي تقدمها.",
+    "يمكنك استخدامه عبر الويب والجوال كأداة مستقلة."
+   ],
+   "body": "<p>يمكن أن تصبح إدارة حجم كبير من الملاحظات والأبحاث والمستندات أمراً مرهقاً بسرعة. يُعد <strong>Gemini Notebook</strong> أداة بحث تعتمد على الذكاء الاصطناعي وشريك تفكير مصمماً لمساعدتك على استخدام ملاحظاتك بكفاءة أكبر. من خلال بناء إجاباته حصرياً على المعلومات والمستندات التي توفرها، فإنه يحل مشكلة البحث في ملفات لا تنتهي بينما يساعدك في استخلاص الرؤى والملخصات بسرعة.</p>\n\n<h2>ما الذي يفعله</h2>\n<p>يعمل Gemini Notebook كَمساعد بحث شخصي مُصمم بأحدث نماذج Gemini. وتشمل إمكانياته الأساسية ما يلي:</p>\n<ul>\n  <li><strong>إجابات مدعومة بالمصادر:</strong> يجيب عن أسئلتك باستخدام مصادرك المرفوعة فقط لتقليل احتمالية أخطاء الذكاء الاصطناعي والهلوسة.</li>\n  <li><strong>نظرات عامة صوتية:</strong> يتيح لك سماع ملخصات مصادرك مقروءة بصوت عالٍ مع مقاطع صوتية تفاعلية.</li>\n  <li><strong>توليف المحتوى:</strong> يلخص المستندات، ويحدد الروابط بين النصوص المختلفة، ويساعدك في العصف الذهني وصياغة وتنقيب المشاريع الإبداعية أو النصوص.</li>\n  <li><strong>مساعدات الدراسة والتخطيط:</strong> يولّد ميزات تقارير ديناميكية، وبطاقات تعليمية، واختبارات لمساعدتك في الاستعداد للامتحانات أو الاجتماعات.</li>\n</ul>\n\n<h2>كيفية استخدامه</h2>\n<p>على الرغم من عدم ذكر روابط تسجيل محددة، يمكنك الوصول إلى Gemini Notebook واستخدامه باتباع هذه الخطوات العامة التي تدعمها الأداة:</p>\n<ol>\n  <li>انتقل إلى Gemini Notebook على الويب أو تطبيق الهاتف المحمول.</li>\n  <li>اختر نقطة بداية من خلال تجربة إحدى الدفاتر العامة أو عن طريق رفع مستنداتك وملاحظات الاجتماعات والتقارير الخاصة بك.</li>\n  <li>اطرح أسئلة حول المواد التي رفعتها للحصول على إجابات مدعومة بالمصادر، أو قم بتوليد الملخصات.</li>\n  <li>استمع إلى النظرات العامة الصوتية التفاعلية لسماع مصادرك مقروءة بصوت عالٍ، أو أنشئ أدوات دراسية مثل الاختبارات والبطاقات التعليمية.</li>\n</ol>\n\n<h2>3 طرق لاستخدامه</h2>\n<ul>\n  <li><strong>لصاحب عمل صغير:</strong> ارفع ملاحظات واجتماعاتك اليومية وتقاريرك في بداية اليوم لتقوم الأداة بتحليلها ومساعدتك في الاستعداد للمقترحات أو المهام القادمة.</li>\n  <li><strong>صانع المحتوى:</strong> نظم أبحاثك واكتب نظرة عامة صوتية على شكل بودكاست أو نص باستخدام اقتراحات الذكاء الاصطناعي المستندة بأمان إلى مواد المصدر الخاصة بك.</li>\n  <li><strong>للطالب:</strong> استعد للاختبارات عن طريق رفع نصوصك الدراسية لتوليد أدوات دراسية ديناميكية وبطاقات تعليمية واختبارات تقيم فهمك.</li>\n</ul>\n\n<h2>السعر والتوافر</h2>\n<p>السعر غير مذكور. يتوفر Gemini Notebook للاستخدام عبر الويب والهاتف المحمول كأداة مستقلة.</p>\n\n<h2>جيد معرفته</h2>\n<p>يحافظ Gemini Notebook على معايير خصوصية صارمة: لا تستخدم جوجل محتوى مؤسستك أو محتواك الفردي لتدريب النماذج الأساسية للذكاء الاصطناعي التوليدي إلا إذا شاركت ملاحظاتك. إذا كنت مستخدماً لـ Workspace، فلن يتم استخدام عمليات الرفع والاستعلامات والإجابات الخاصة بك أبداً للتدريب حتى إذا قمت بتقديم تعليقات. لاحظ أنه لا يوجد حالياً خيار استعادة للملاحظات المحذوفة. إذا واجهت استجابة غير آمنة أو غير دقيقة، يمكنك الإبلاغ عنها بالنقر فوق أيقونة الإبهام الأسفل بجوار الإجابة أو باستخدام خيار \"إرسال تعليق\" في قائمة الإعدادات.</p>",
+   "product": "دفتر جيميناي",
+   "tags": [
+    "بحث الذكاء الاصطناعي",
+    "تدوين الملاحظات",
+    "الملخصات",
+    "الإنتاجية"
+   ]
+  }
+ },
+ {
+  "id": "2a0c7cf2ac325633",
+  "slug": "media-io-ai-studios-create-videos-ads-and-images-with-ai",
+  "title": "Media.io AI Studios: Create Videos, Ads, and Images with AI",
+  "product": "Media.io AI Studios",
+  "tool_url": "https://www.media.io/",
+  "app_store_url": "",
+  "play_url": "",
+  "tagline": "Create AI videos, images, ads, and music in one place",
+  "price": "Price not stated",
+  "platforms": [
+   "Web"
+  ],
+  "meta": "Discover Media.io AI Studios, an all-in-one platform to generate AI videos, images, music, and product ads without logging in or daily caps.",
+  "category": "Tools",
+  "tags": [
+   "ai video",
+   "image generator",
+   "content creation",
+   "ai ads",
+   "creator tools"
+  ],
+  "takeaways": [
+   "Generate high-quality AI images without signing in or hitting a daily cap.",
+   "Access connected workflows for videos, ads, stories, and music visuals.",
+   "Upload your own photos, products, audio, or video to start creating."
+  ],
+  "body": "<p>Creating videos, marketing ads, social media content, and music visuals often requires juggling multiple complex programs. Media.io solves this challenge by combining AI generation, video editing, effects, and templates into a single platform. Whether you want to turn a rough concept into a cinematic sequence, transform a product photo into a video ad, or generate images without creating an account, this all-in-one platform connects your workflow from an initial idea to finished content.</p>\n\n<h2>What it does</h2>\n<p>Media.io allows creators, marketers, and learners to produce various forms of digital media using built-in AI tools. Its main capabilities include:</p>\n<ul>\n<li><strong>AI Image Generation:</strong> Create high-quality images from any idea with a free generator that requires no sign-in and has no daily cap.</li>\n<li><strong>Connected AI Workflows:</strong> Move from an idea or asset to finished content by combining AI generation, editing, and enhancement in one place.</li>\n<li><strong>Specialized Studios:</strong> Use Viral Studio for short-form content, AI Ad Generator for product marketing, AI Story Studio for visual storytelling, and Music Video Agent for music creation.</li>\n<li><strong>Asset Integration:</strong> Upload your own portraits, product assets, audio, or video clips to use as the starting point for your creative projects.</li>\n<li><strong>Special Effects and Trends:</strong> Turn regular photos into animated scenes, such as a New Year celebration in a white studio, or bring internet video trends to life.</li>\n</ul>\n\n<h2>How to use it</h2>\n<ol>\n<li>Navigate to the Media.io platform online.</li>\n<li>Choose your starting goal or tool, such as the free AI Image Generator, Viral Studio, AI Ad Generator, AI Story Studio, or Music Video Agent.</li>\n<li>Upload your own assets if desired, such as a portrait photo, product image, audio track, or video clip.</li>\n<li>Type your prompt or instructions to let the AI handle the generation, editing, and workflow.</li>\n<li>Review your generated video, image, or ad, and use the built-in editing tools to refine the final output.</li>\n</ol>\n\n<h2>3 ways to use it</h2>\n<ul>\n<li><strong>Social Media Creator:</strong> Produce short-form video clips and podcast highlights with a consistent cast and visual style, cutting down editing time from days to a few hours.</li>\n<li><strong>Small Business Owner:</strong> Build campaign-ready product videos and creator-style ads starting from a simple product image or URL.</li>\n<li><strong>Music Creator:</strong> Generate music videos and visualizers tied to your own tracks and cover art without needing a traditional production crew.</li>\n</ul>\n\n<h2>Price and availability</h2>\n<p>Price not stated. The platform offers a free AI image generator that requires no sign-in and has no daily cap.</p>\n\n<h2>Good to know</h2>\n<p>You can upload your own images, products, portraits, audio, or video to serve as the baseline for your projects. Specific limits on video generation lengths or advanced tiers are not stated in the source.</p>",
+  "source_title": "Media",
+  "source_url": "https://www.media.io/",
+  "source_name": "media.io",
+  "published": "2026-12-31T11:28:04+00:00",
+  "photo2_tried": true,
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-31",
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-31",
+  "ar": {
+   "title": "استوديوهات Media.io للذكاء الاصطناعي: أنشئ فيديوهات وإعلانات وصوراً",
+   "meta": "اكتشف استوديوهات Media.io للذكاء الاصطناعي، وهي منصة شاملة لإنشاء الفيديوهات والصور والموسيقى وإعلانات المنتجات دون تسجيل دخول أو قيود يومية.",
+   "tagline": "أنشئ فيديوهات، صوراً، إعلانات وموسيقى بالذكاء الاصطناعي في مكان واحد",
+   "price": "السعر غير مذكور",
+   "takeaways": [
+    "أنشئ صوراً عالية الجودة بالذكاء الاصطناعي دون الحاجة لتسجيل الدخول أو مواجهة حدود يومية.",
+    "استفد من سير عمل متصل للفيديوهات والإعلانات والقصص والمرئيات الموسيقية.",
+    "قم برفع صورك أو منتجاتك أو ملفات الصوت أو الفيديو الخاصة بك لبدء الإبداع."
+   ],
+   "body": "<p>غالباً ما يتطلب إنشاء الفيديوهات والإعلانات التسويقية ومحتوى وسائل التواصل الاجتماعي والمرئيات الموسيقية التعامل مع برامج معقدة متعددة. تحل منصة Media.io هذا التحدي عبر الجمع بين التوليد بالذكاء الاصطناعي، وتحرير الفيديو، المؤثرات، والقوالب في منصة واحدة. وسواء كنت ترغب في تحويل فكرة بسيطة إلى مشهد سينمائي، أو تحويل صورة منتج إلى إعلان فيديو، أو توليد صور بدون إنشاء حساب، فإن هذه المنصة الشاملة تربط سير عملك من الفكرة الأولية إلى المحتوى النهائي.</p>\n\n<h2>ما الذي تفعله</h2>\n<p>تتيح منصة Media.io للمبدعين، والمسوقين، والمتعلمين إنتاج أشكال متنوعة من الوسائط الرقمية باستخدام أدوات الذكاء الاصطناعي المدمجة. وتشمل قدراتها الرئيسية ما يلي:</p>\n<ul>\n<li><strong>توليد الصور بالذكاء الاصطناعي:</strong> أنشئ صوراً عالية الجودة من أي فكرة باستخدام مولد مجاني لا يتطلب تسجيل الدخول وليس له حد يومي.</li>\n<li><strong>سير عمل متصل بالذكاء الاصطناعي:</strong> انتقل من فكرة أو أصل إلى محتوى جاهز من خلال الجمع بين التوليد بالذكاء الاصطناعي، والتحرير، والتحسين في مكان واحد.</li>\n<li><strong>استوديوهات متخصصة:</strong> استخدم Viral Studio للمحتوى القصير، وAI Ad Generator لتسويق المنتجات، وAI Story Studio سرد القصص البصري، وMusic Video Agent لإنشاء الموسيقى.</li>\n<li><strong>دمج الأصول:</strong> ارفع صورك الشخصية، أو أصول منتجاتك، أو مقاطع الصوت أو الفيديو لاستخدامها نقطة بداية لمشاريعك الإبداعية.</li>\n<li><strong>المؤثرات الخاصة والاتجاهات:</strong> حول الصور العادية إلى مشاهد متحركة، مثل احتفال رأس السنة في استوديو أبيض، أو اجعل اتجاهات فيديو الإنترنت تنبض بالحياة.</li>\n</ul>\n\n<h2>كيفية استخدامها</h2>\n<ol>\n<li>انتقل إلى منصة Media.io على الإنترنت.</li>\n<li>اختر هدفك أو أداتك الأولية، مثل مولد الصور المجاني بالذكاء الاصطناعي، أو Viral Studio، أو AI Ad Generator، أو AI Story Studio، أو Music Video Agent.</li>\n<li>ارفع أصولك الخاصة إذا رغبت في ذلك، مثل صورة شخصية، أو صورة منتج، أو مقطع صوتي، أو مقطع فيديو.</li>\n<li>اكتب توجيهك أو تعليماتك لتدع الذكاء الاصطناعي يتولى مهام التوليد والتحرير وسير العمل.</li>\n<li>راجع الفيديو أو الصورة أو الإعلان الذي تم توليده، واستخدم أدوات التحرير المدمجة لتحسين النتيجة النهائية.</li>\n</ol>\n\n<h2>3 طرق لاستخدامها</h2>\n<ul>\n<li><strong>صانع محتوى وسائل التواصل الاجتماعي:</strong> أنتج مقاطع فيديو قصيرة وأبرز حلقات البودكاست بطاقم عمل متسق وأسلوب بصري موحد، مما يختصر وقت التحرير من أيام إلى بضع ساعات.</li>\n<li><strong>صاحب مشروع صغير:</strong> ابنِ فيديوهات منتجات جاهزة للحملات وإعلانات بأسلوب صناع المحتوى بدءاً من صورة منتج بسيطة أو رابط إلكتروني.</li>\n<li><strong>صانع محتوى موسيقي:</strong> أنشئ فيديوهات موسيقية ومؤثرات بصرية مرتبطة بمساراتك الصوتية وغلاف ألبوماتك دون الحاجة إلى طاقم إنتاج تقليدي.</li>\n</ul>\n\n<h2>السعر والتوافر</h2>\n<p>السعر غير مذكور. توفر المنصة مولد صور مجاني بالذكاء الاصطناعي لا يتطلب تسجيل الدخول وليس له أي حد يومي.</p>\n\n<h2>جيد أن تعرف</h2>\n<p>يمكنك رفع صورك أو منتجاتك أو صورك الشخصية أو ملفات الصوت أو الفيديو لتكون أساساً لمشاريعك. لا توجد حدود محددة لطول توليد الفيديو أو المستويات المتقدمة مذكورة في المصدر.</p>",
+   "product": "استوديوهات ميديا آي أو للذكاء الاصطناعي",
+   "tags": [
+    "فيديو ذكاء اصطناعي",
+    "مولد صور",
+    "صناعة محتوى",
+    "إعلانات ذكاء اصطناعي",
+    "أدوات المبدعين"
+   ]
+  }
+ },
+ {
+  "id": "661fba6c858fbbe0",
+  "slug": "microsoft-clipchamp-free-ai-video-editing-voiceovers",
+  "title": "Microsoft Clipchamp: Free AI Video Editing & Voiceovers",
+  "product": "Microsoft Clipchamp AI Video Editor",
+  "tool_url": "https://clipchamp.com/",
+  "app_store_url": "",
+  "play_url": "",
+  "tagline": "Edit videos and generate AI voiceovers for free",
+  "price": "Free + paid plans",
+  "platforms": [
+   "Web",
+   "Windows"
+  ],
+  "meta": "Discover Microsoft Clipchamp, a free online AI video editor. Learn how to create AI voiceovers, generate auto-captions, and export HD videos easily.",
+  "category": "Tools",
+  "tags": [
+   "video editing",
+   "ai voiceover",
+   "microsoft",
+   "content creation"
+  ],
+  "takeaways": [
+   "Turn written text into realistic AI voiceovers with customizable pitch and pace.",
+   "Generate accurate AI captions in over 80 global languages to improve accessibility.",
+   "Record, edit, and export HD videos without watermarks for free."
+  ],
+  "body": "<p>Creating professional-looking videos often requires expensive software and technical editing skills, making it a challenge for creators, students, and small business owners. Microsoft Clipchamp is an online video editor designed to solve this problem by offering a range of AI-powered tools that simplify recording, editing, and sharing HD videos without requiring prior expertise.</p>\n\n<h2>What it does</h2>\n<p>Clipchamp provides a suite of features to help users produce polished video content directly from a web browser or Windows device:</p>\n<ul>\n  <li><strong>AI Text-to-Speech:</strong> Converts written scripts into lifelike voiceovers using a variety of global languages, unique voices, and adjustable pitch and pace.</li>\n  <li><strong>AI Captions:</strong> Automatically transcribes video audio in seconds to generate accurate captions in over 80 global languages, with customizable styles, fonts, and colors.</li>\n  <li><strong>Audio Enhancement:</strong> Improves voice clarity by removing background noise, unwanted pauses, silences, and filler words.</li>\n  <li><strong>Recording Tools:</strong> Securely records webcam, screen, and audio with unlimited retakes on Windows and Mac devices.</li>\n  <li><strong>Stock Library:</strong> Offers royalty-free stock videos, images, music, stickers, GIFs, and sound effects for work, school, or social media projects.</li>\n</ul>\n\n<h2>How to use it</h2>\n<ol>\n  <li>Access the editor through your web browser, find it in the Start menu on Windows 11, or download it for Windows 10.</li>\n  <li>Record your screen, webcam, or audio directly, or upload your existing media files.</li>\n  <li>Use the content library on the toolbar to add stock clips, templates, or background music to your timeline.</li>\n  <li>Apply AI tools to generate automated captions, convert a script to a voiceover, or remove background noise and filler words from your audio.</li>\n  <li>Edit the subtitles, fonts, and styles to fit your preferences, then export your completed video in high definition.</li>\n</ol>\n\n<h2>3 ways to use it</h2>\n<ul>\n  <li><strong>For social media creators:</strong> Quickly assemble vlogs and short-form videos using stock assets, then use AI voiceovers and custom captions to engage viewers.</li>\n  <li><strong>For small business owners:</strong> Record and polish product presentations or meeting recordings by cleaning up audio and removing background noise to impress clients.</li>\n  <li><strong>For educators and students:</strong> Create accessible instructional videos for school assignments by generating accurate subtitles in multiple languages.</li>\n</ul>\n\n<h2>Price and availability</h2>\n<p>Clipchamp is available as a free online video editor with unlimited HD exports and no watermarks. Premium video editing features are also available through paid plans.</p>\n\n<h2>Good to know</h2>\n<p>Users can export an unlimited number of video and audio files in HD quality without dealing with annoying watermarks. The platform allows you to create professional content straight from your web browser without downloading heavy software, though a Windows app is also available.</p>",
+  "source_title": "Clipchamp",
+  "source_url": "https://clipchamp.com/",
+  "source_name": "clipchamp.com",
+  "published": "2026-12-31T11:28:04+00:00",
+  "photo2_tried": true,
+  "video_en_tries": 1,
+  "video_en_last": "2026-12-31",
+  "video_en": {
+   "id": "pe_VDDz7zDo",
+   "title": "Clipchamp video editor crash course (2027) | How to edit videos like a pro",
+   "channel": "Microsoft Clipchamp"
+  },
+  "video_ar_tries": 1,
+  "video_ar_last": "2026-12-31",
+  "ar": {
+   "title": "Microsoft Clipchamp: تحرير فيديو وتعليق صوتي مجاني بالذكاء الاصطناعي",
+   "meta": "اكتشف Microsoft Clipchamp، محرر فيديو مجاني عبر الإنترنت يعمل بالذكاء الاصطناعي. تعلم كيفية إنشاء تعليقات صوتية، وتوليد ترجمات تلقائية، وتصدير فيديوهات HD بسهولة.",
+   "tagline": "حرر الفيديوهات وأنشئ تعليقات صوتية بالذكاء الاصطناعي مجاناً",
+   "price": "مجاني + خطط مدفوعة",
+   "takeaways": [
+    "حول النصوص المكتوبة إلى تعليقات صوتية واقعية بالذكاء الاصطناعي مع إمكانية تخصيص طبقة الصوت والسرعة.",
+    "أنشئ ترجمات دقيقة بالذكاء الاصطناعي بأكثر من 80 لغة عالمية لتحسين إمكانية الوصول.",
+    "سجل وحرر وصدر فيديوهات HD مجاناً بدون علامات مائية."
+   ],
+   "body": "<p>يتطلب إنشاء فيديوهات ذات مظهر احترافي غالباً برامج باهظة الثمن ومهارات تحرير تقنية، مما يمثل تحدياً لصناع المحتوى والطلاب وأصحاب المشاريع الصغيرة. Microsoft Clipchamp هو محرر فيديو عبر الإنترنت مصمم لحل هذه المشكلة من خلال تقديم مجموعة من الأدوات المدعومة بالذكاء الاصطناعي التي تبسط عملية تسجيل وتحرير ومشاركة فيديوهات HD دون الحاجة إلى خبرة سابقة.</p>\n\n<h2>ماذا يقدم</h2>\n<p>يوفر Clipchamp مجموعة من الميزات لمساعدة المستخدمين على إنتاج محتوى فيديو مصقول مباشرة من متصفح الويب أو أجهزة Windows:</p>\n<ul>\n  <li><strong>تحويل النص إلى كلام بالذكاء الاصطناعي:</strong> يحول النصوص المكتوبة إلى تعليقات صوتية نابضة بالحياة باستخدام مجموعة متنوعة من اللغات العالمية، وأصوات فريدة، مع إمكانية ضبط طبقة الصوت والسرعة.</li>\n  <li><strong>الترجمة التلقائية بالذكاء الاصطناعي:</strong> يقوم بتحويل الصوت في الفيديو إلى نصوص تلقائياً في ثوانٍ لإنشاء ترجمات دقيقة بأكثر من 80 لغة عالمية، مع أنماط وخطوط وألوان قابلة للتخصيص.</li>\n  <li><strong>تحسين الصوت:</strong> يعمل على تحسين وضوح الصوت عن طريق إزالة ضوضاء الخلفية، والتوقفات غير المرغوب فيها، والصمت، والكلمات الحشوية.</li>\n  <li><strong>أدوات التسجيل:</strong> يسجل كاميرا الويب والشاشة والصوت بشكل آمن مع إمكانية إعادة التسجيل غير المحدودة على أجهزة Windows و Mac.</li>\n  <li><strong>مكتبة الوسائط:</strong> توفر فيديوهات وصوراً وموسيقى وملصقات وصور GIFs وتأثيرات صوتية مجانية الاستخدام لمشاريع العمل أو المدرسة أو وسائل التواصل الاجتماعي.</li>\n</ul>\n\n<h2>كيفية الاستخدام</h2>\n<ol>\n  <li>افتح المحرر عبر متصفح الويب الخاص بك، أو ابحث عنه في قائمة Start على Windows 11، أو قم بتنزيله لنظام Windows 10.</li>\n  <li>سجل شاشتك أو كاميرا الويب أو الصوت مباشرة، أو ارفع ملفات الوسائط الموجودة لديك.</li>\n  <li>استخدم مكتبة المحتوى الموجودة في شريط الأدوات لإضافة مقاطع جاهزة أو قوالب أو موسيقى خلفية إلى الجدول الزمني الخاص بك.</li>\n  <li>استخدم أدوات الذكاء الاصطناعي لإنشاء ترجمات تلقائية، أو تحويل نص إلى تعليق صوتي، أو إزالة ضوضاء الخلفية والكلمات الحشوية من صوتك.</li>\n  <li>قم بتحرير الترجمة والخطوط والأنماط لتناسب تفضيلاتك، ثم قم بتصدير الفيديو المكتمل بدقة عالية.</li>\n</ol>\n\n<h2>3 طرق لاستخدامه</h2>\n<ul>\n  <li><strong>لصناع محتوى وسائل التواصل الاجتماعي:</strong> تجميع الفلوجات والفيديوهات القصيرة بسرعة باستخدام الأصول الجاهزة، ثم استخدام التعليقات الصوتية بالذكاء الاصطناعي والترجمات المخصصة لجذب المشاهدين.</li>\n  <li><strong>لأصحاب المشاريع الصغيرة:</strong> تسجيل وتحسين عروض المنتجات أو تسجيلات الاجتماعات من خلال تنقية الصوت وإزالة ضوضاء الخلفية لإبهار العملاء.</li>\n  <li><strong>للمعلمين والطلاب:</strong> إنشاء فيديوهات تعليمية سهلة الوصول للواجبات المدرسية عن طريق إنشاء ترجمات دقيقة بلغات متعددة.</li>\n</ul>\n\n<h2>السعر والتوافر</h2>\n<p>يتوفر Clipchamp كمحرر فيديو مجاني عبر الإنترنت مع تصدير غير محدود بدقة HD وبدون علامات مائية. كما تتوفر ميزات تحرير فيديو متقدمة من خلال خطط مدفوعة.</p>\n\n<h2>معلومات تهمك</h2>\n<p>يمكن للمستخدمين تصدير عدد غير محدود من ملفات الفيديو والصوت بجودة HD دون التعامل مع العلامات المائية المزعجة. تتيح لك المنصة إنشاء محتوى احترافي مباشرة من متصفح الويب الخاص بك دون الحاجة لتنزيل برامج ثقيلة، على الرغم من توفر تطبيق لنظام Windows أيضاً.</p>",
+   "product": "محرر مايكروسوفت كليب تشامب بالذكاء الاصطناعي",
+   "tags": [
+    "تحرير الفيديو",
+    "تعليق صوتي بالذكاء الاصطناعي",
+    "مايكروسوفت",
+    "صناعة المحتوى"
+   ]
+  }
+ },
+ {
   "id": "ffc7126d57956421",
   "slug": "google-antigravity-run-autonomous-ai-agents-from-desktop-to-mobile",
   "title": "Google Antigravity: Run Autonomous AI Agents From Desktop to Mobile",

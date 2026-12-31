@@ -33,5 +33,30 @@
   "name": "Google Antigravity",
   "date": "2026-12-31",
   "result": "added"
+ },
+ "https://support.google.com/pixelphone": {
+  "name": "Support",
+  "date": "2026-12-31",
+  "result": "skipped: the page did not show a usable AI tool"
+ },
+ "https://blog.google/products-and-platforms/products/search/nano-banana-3-search": {
+  "name": "Blog",
+  "date": "2026-12-31",
+  "result": "skipped: already on the site"
+ },
+ "https://notebooklm.google": {
+  "name": "Notebooklm",
+  "date": "2026-12-31",
+  "result": "added"
+ },
+ "https://www.media.io": {
+  "name": "Media",
+  "date": "2026-12-31",
+  "result": "added"
+ },
+ "https://clipchamp.com": {
+  "name": "Clipchamp",
+  "date": "2026-12-31",
+  "result": "added"
  }
 }
