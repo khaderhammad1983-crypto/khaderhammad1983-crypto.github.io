@@ -6,6 +6,9 @@ name: Publishing health check
 on:
   schedule:
     - cron: "41 2,10,18 * * *"
+  workflow_run:   # also check right after every build, in case GitHub skips this schedule
+    workflows: ["Build and publish site"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       test_alert:
