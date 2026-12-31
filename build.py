@@ -2098,7 +2098,8 @@ def body_with_pictures(a, root):
 # Khader's short-video channel "ومضة AI" (same subject: new AI tools), linked from every page.
 FOLLOW = [("youtube", "YouTube", "يوتيوب", "https://www.youtube.com/@WamdaAI_AR"),
           ("instagram", "Instagram", "إنستغرام", "https://www.instagram.com/wamdaai_ar/"),
-          ("facebook", "Facebook", "فيسبوك", "https://www.facebook.com/profile.php?id=61597747457906")]
+          ("facebook", "Facebook", "فيسبوك", "https://www.facebook.com/profile.php?id=61597747457906"),
+          ("telegram", "Telegram", "تيليغرام", "https://t.me/wamdaai_ar")]   # Dec 31: the channel the growth plan opened
 ICONS = {
     "whatsapp": '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/>'
                 '<path d="M8.8 7.9c.3-.4.8-.4 1 0l.9 1.8c.1.3 0 .6-.2.8l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.8-.2l1.8.9c.4.2.4.7 0 1l-.8.7c-.5.5-1.3.6-2 .3-2.5-1-4.4-2.9-5.4-5.4-.3-.7-.2-1.5.3-2z" fill="currentColor"/>',
