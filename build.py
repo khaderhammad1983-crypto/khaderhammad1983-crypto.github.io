@@ -327,6 +327,7 @@ Return JSON only with these keys:
   politics, regulation, research papers, enterprise-only or partner-only programs, opinion pieces,
   and stories mainly about controversy, misuse, privacy scares or what an AI "could be used for" against
   people. Never explain how to spy on people, guess passwords, get around safety limits or similar misuse,
+"skip_reason": when "relevant" is false, a few words on why (e.g. "company news", "no usable tool in the source", "page is an error or login screen"), else "",
 "product": the tool/app name plus the feature, short and canonical (e.g. "ChatGPT Skydive", "Adobe Photoshop generative AI toggle"),
 "tagline": what the tool does for the reader in at most 60 characters, plain words (e.g. "Build phone apps by describing them"),
 "price": short price line only as stated, e.g. "Free", "Free + paid plans", "From $20/mo", "Price not stated",
@@ -815,6 +816,8 @@ def add_one(it, iid, key, articles, used_slugs, now, manual=None):
                     raise RuntimeError("HTTP 429")
         if not relevant or words < 400:
             log(f"skip (not relevant / too short: relevant={res.get('relevant')!r}, {words} words, by {LAST_MODEL[0]}):", it["title"])
+            if res.get("skip_reason"):
+                log("   why:", str(res.get("skip_reason"))[:120], "| source starts:", re.sub(r"\s+", " ", page[:140]))
             return False
         product = strip_tags(res.get("product") or "")[:80]
         if already_covered(product, articles):
