@@ -22,6 +22,8 @@ permissions:
 
 jobs:
   check:
+    # after a build: only when it really finished (a cancelled build says nothing about publishing)
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,6 +36,7 @@ jobs:
           MAX_HOURS: "36"
           TEST: ${{ github.event.inputs.test_alert || 'no' }}
           OWNER: ${{ github.repository_owner }}
+          EVENT: ${{ github.event_name }}
         run: |
           read -r hours newest <<< "$(python3 - <<'PY'
           import datetime as dt, json
@@ -53,12 +56,26 @@ jobs:
             exit 0
           fi
           if [ "$hours" -ge "$MAX_HOURS" ]; then
-            gh workflow run build.yml --ref main || true   # try to publish right away
-            body="ما نزلت مقالة جديدة على الموقع من $hours ساعة (آخر مقالة: $newest). بدأت تشغيل نشر جديد تلقائياً.
+            # start a build only from this check's own schedule, and only if no build is already waiting or running
+            busy=$(gh run list --workflow build.yml --json status --jq '[.[]|select(.status!="completed")]|length')
+            if [ "$EVENT" != "workflow_run" ] && [ "$busy" = "0" ]; then
+              gh workflow run build.yml --ref main || true
+              started="بدأت تشغيل نشر جديد تلقائياً."
+            else
+              started=""
+            fi
+            body="ما نزلت مقالة جديدة على الموقع من $hours ساعة (آخر مقالة: $newest). $started
           Runs: ${{ github.server_url }}/${{ github.repository }}/actions
           @$OWNER"
-            if [ -n "$open" ]; then gh issue comment "$open" --body "$body"
-            else gh issue create --title "تنبيه: مشكلة بالنشر التلقائي للموقع" --label publish-alert --body "$body"; fi
+            if [ -z "$open" ]; then
+              gh issue create --title "تنبيه: مشكلة بالنشر التلقائي للموقع" --label publish-alert --body "$body"
+            else
+              # at most one reminder every 12 hours, so the alert never floods the inbox
+              last=$(gh api "repos/$GH_REPO/issues/$open/comments" --jq '.[-1].created_at // empty')
+              [ -z "$last" ] && last=$(gh issue view "$open" --json createdAt --jq .createdAt)
+              age=$(( ( $(date +%s) - $(date -d "$last" +%s) ) / 3600 ))
+              if [ "$age" -ge 12 ]; then gh issue comment "$open" --body "$body"; fi
+            fi
           elif [ -n "$open" ]; then
             gh issue close "$open" --comment "رجع النشر: آخر مقالة $newest." || true
           fi
