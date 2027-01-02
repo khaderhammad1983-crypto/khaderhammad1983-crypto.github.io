@@ -1,5 +1,64 @@
 [
  {
+  "id": "1b9eed0ad1a748a4",
+  "slug": "uncraq-restore-aged-paintings-in-your-browser-with-ai",
+  "title": "Uncraq: Restore Aged Paintings in Your Browser with AI",
+  "product": "Uncraq",
+  "tool_url": "",
+  "app_store_url": "",
+  "play_url": "",
+  "tagline": "Remove cracks from old paintings using browser-based AI",
+  "price": "Price not stated",
+  "platforms": [
+   "Web",
+   "iPhone",
+   "Android"
+  ],
+  "meta": "Discover Uncraq, a new browser-based AI tool that digitally removes craquelure and aging cracks from old paintings while preserving fine details.",
+  "category": "Tools",
+  "tags": [
+   "ai tools",
+   "image restoration",
+   "browser ai",
+   "art"
+  ],
+  "takeaways": [
+   "Uncraq is a specialized AI model designed to digitally remove cracks and aging marks from old paintings.",
+   "The tool runs directly in your web browser using WebGPU, making it fast even on mobile devices.",
+   "Unlike some broader models, it aims to reduce cracks while keeping fine details like brush strokes intact."
+  ],
+  "body": "<p>If you have ever looked closely at centuries-old artwork, you have likely noticed a fine network of cracks spreading across the canvas. Known as craquelure, these aging marks are a natural part of a painting's history, but digitally restoring them without ruining the original artwork is a difficult challenge. <strong>Uncraq</strong> is a new browser-based AI tool designed to solve this problem by removing cracks from images of old paintings while keeping the fine details intact.</p>\n\n<h2>What it does</h2>\n<p>Uncraq is a compact machine learning model built to digitally clear away the network of aging cracks found in historical paintings. Built using a fine-tuned version of a smaller image-processing model, it focuses on reducing cracks without making sweeping, unwanted edits. According to its creator, broader AI image editors can sometimes overcorrect, removing fine brush strokes or adding heavy blurs that change the look of the original piece. Uncraq aims to strike a balance by clearing the cracks while preserving intricate details like embroidery and textures.</p>\n\n<h2>How to use it</h2>\n<ol>\n  <li>Open the Uncraq tool in your web browser.</li>\n  <li>Drop a JPEG, PNG, or WebP image file into the designated area, or select an image directly from your device. Alternatively, you can use an image URL.</li>\n  <li>Let the restoration run. The process happens directly on your device via your browser using WebGPU and WebAssembly.</li>\n  <li>Review the restored image provided by the browser tool.</li>\n</ol>\n\n<h2>3 ways to use it</h2>\n<ul>\n  <li><strong>Art restorers and digital creators:</strong> Clean up digital archives or reference photos of aged historical paintings for presentations or digital portfolios without losing vital texture details.</li>\n  <li><strong>Small business owners and gallery curators:</strong> Prepare clean digital displays of vintage artwork or classic prints for online shops and promotional materials.</li>\n  <li><strong>Students and educators:</strong> Enhance historical images for art history projects and classroom presentations to give viewers a clearer look at the original artwork style.</li>\n</ul>\n\n<h2>Price and availability</h2>\n<p>The price for Uncraq is not stated in the source. The tool is available to run directly in your web browser, utilizing WebGPU, and can function quickly even on mobile devices.</p>\n\n<h2>Good to know</h2>\n<p>Because crack patterns vary wildly across different eras and styles, Uncraq does not work universally. The model may struggle or fail on certain types of crack patterns. The creator welcomes feedback and encourages users to share images where the tool performs poorly so they can gather more training data and improve the model over time. Image restoration runs locally on your device, and the browser downloads 16-bit weights to perform 32-bit arithmetic.</p>",
+  "source_title": "Show HN: Uncraq – Put Humpty Dumpty back together with AI in the browser",
+  "source_url": "https://omalled.com/projects/apps/uncraq/",
+  "source_name": "Show HN",
+  "published": "2027-01-02T02:15:57+00:00",
+  "url_checked": true,
+  "photo2_tried": true,
+  "video_en_tries": 1,
+  "video_en_last": "2027-01-02",
+  "video_ar_tries": 1,
+  "video_ar_last": "2027-01-02",
+  "ar": {
+   "title": "أونكراك: استعادة اللوحات القديمة في المتصفح باستخدام الذكاء الاصطناعي",
+   "meta": "اكتشف أونكراك، أداة ذكاء اصطناعي جديدة في المتصفح تزيل التشققات وعلامات التقادم رقمياً مع الحفاظ على التفاصيل.",
+   "tagline": "إزالة التشققات من اللوحات القديمة عبر الذكاء الاصطناعي",
+   "price": "السعر غير مذكور",
+   "takeaways": [
+    "أونكراك هو نموذج ذكاء اصطناعي مخصص لإزالة التشققات وعلامات التقادم رقمياً من اللوحات القديمة.",
+    "تعمل الأداة مباشرة في متصفح الويب باستخدام WebGPU، مما يجعلها سريعة حتى على الأجهزة المحمولة.",
+    "على عكس النماذج الأوسع نطاقاً، تهدف الأداة إلى تقليل التشققات مع الحفاظ على التفاصيل الدقيقة مثل ضربات الفرشاة."
+   ],
+   "body": "<p>إذا سبق لك أن تفحست عن قرب أعمالاً فنية تعود إلى قرون مضت، فمن المرجح أنك لاحظت شبكة دقيقة من التشققات التي تنتشر عبر القماش. تُعرف هذه العلامات بعلامات التقادم أو التشققات، وهي جزء طبيعي من تاريخ اللوحة، لكن استعادتها رقمياً دون إفساد العمل الفني الأصلي يعد تحدياً صعباً. <strong>Uncraq</strong> هي أداة ذكاء الاصطناعي جديدة تعتمد على المتصفح مصممة لحل هذه المشكلة عن طريق إزالة التشققات من صور اللوحات القديمة مع الاحتفاظ بالتفاصيل الدقيقة سليمة.</p>\n\n<h2>ما الذي تفعله</h2>\n<p>أونكراك هو نموذج تعلم ماشية مدمج مصمم لمسح شبكة تشققات التقادم الموجودة في اللوحات التاريخية رقمياً. تم بناؤه باستخدام نسخة دقيقة الضبط من نموذج أصغر معالجة للصور، وهو يركز على تقليل التشققات دون إجراء تعديلات جذرية غير مرغوب فيها. وفقاً لمبتكره، قد تقوم محررات الصور الأوسع نطاقاً بالتعويض المبالغ فيه أحياناً، فتزيل ضربات الفرشاة الدقيقة أو تضيف ضبابية كثيفة تغير مظهر القطعة الأصلية. يهدف أونكراك إلى تحقيق التوازن عن طريق تنظيف التشققات مع الحفاظ على التفاصيل المعقدة مثل التطريز والأنسجة.</p>\n\n<h2>كيفية استخدامها</h2>\n<ol>\n  <li>افتح أداة أونكراك في متصفح الويب الخاص بك.</li>\n  <li>قم بإفلات ملف صورة بتنسيق JPEG أو PNG أو WebP في المنطقة المخصصة، أو حدد صورة مباشرة من جهازك. بدلاً من ذلك، يمكنك استخدام رابط صورة.</li>\n  <li>دع عملية الاستعادة تعمل. تتم العملية مباشرة على جهازك عبر المتصفح باستخدام WebGPU و WebAssembly.</li>\n  <li>راجع الصورة المستعادة التي توفرها أداة المتصفح.</li>\n</ol>\n\n<h2>3 طرق لاستخدامها</h2>\n<ul>\n  <li><strong>مرممو الفن والمبدعون الرقميون:</strong> تنظيف الأرشيفات الرقمية أو صور مرجعية للوحات التاريخية القديمة للعروض التقديمية أو المحافظ الرقمية دون فقدان تفاصيل النسيج الحيوية.</li>\n  <li><strong>أصحاب المشاريع الصغيرة ومنسقو المعارض:</strong> إعداد عروض رقمية نظيفة للأعمال الفنية القديمة أو المطبوعات الكلاسيكية للمتاجر عبر الإنترنت والمواد الترويجية.</li>\n  <li><strong>الطلاب والمعلمون:</strong> تحسين الصور التاريخية لمشاريع تاريخ الفن وعروض الفصل الدراسي لمنح المشاهدين نظرة أكثر وضوحاً على نمط العمل الفني الأصلي.</li>\n</ul>\n\n<h2>السعر والتوافر</h2>\n<p>السعر الخاص بأونكراك غير مذكور في المصدر. الأداة متاحة للتشغيل مباشرة في متصفح الويب الخاص بك، باستخدام WebGPU، ويمكنها العمل بسرعة حتى على الأجهزة المحمولة.</p>\n\n<h2>من الجيد معرفته</h2>\n<p>نظراً لأن أنماط التشققات تختلف بشكل كبير عبر العصور والأساليب المختلفة، فإن أونكراك لا يعمل بشكل عالمي. قد يواجه النموذج صعوبة أو يفشل في أنماط تشقق معينة. يرحب المبتكر بالتعليقات ويشجع المستخدمين على مشاركة الصور التي تؤدي فيها الأداة أداءً ضعيفاً حتى يتمكنوا من جمع المزيد من بيانات التدريب وتحسين النموذج بمرور الوقت. تعمل استعادة الصور محلياً على جهازك، ويقوم المتصفح بتنزيل أوزان 16 بت لإجراء حسابات حسابية بدقة 32 بت.</p>",
+   "product": "أونكراك",
+   "tags": [
+    "أدوات الذكاء الاصطناعي",
+    "استعادة الصور",
+    "ذكاء المتصفح",
+    "فن"
+   ]
+  }
+ },
+ {
   "id": "31b6a9eaee5bdaa4",
   "slug": "infology-skills-104-video-and-motion-graphics-prompts",
   "title": "Infology Skills: 104 Video and Motion Graphics Prompts",
