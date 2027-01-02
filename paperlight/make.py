@@ -85,7 +85,7 @@ def shell(path, title, desc, img, main, ld):
 <meta property="og:type" content="article"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:image" content="{BASE}/img/{img}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="Paperlight Studio"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Poppins:wght@600;700&display=swap">
 <style>{CSS}</style><script type="application/ld+json">{json.dumps(ld)}</script></head><body>
-<header><div class="in"><a class="logo" href="./">Paperlight Studio</a><nav>{nav}</nav></div></header>
+<header><div class="in"><a class="logo" href="./">Paperlight Studio</a><nav>{nav}<a href="ramadan-calendar-arabic.html" lang="ar">بالعربي</a></nav></div></header>
 {main}
 <footer><div class="in">Paperlight Studio makes printable books and cards for kids. The free printables are for personal and single classroom use. <a href="https://www.pinterest.com/khaderhammad1983/ramadan-activities-for-kids/">Follow us on Pinterest</a>.</div></footer></body></html>"""
 
