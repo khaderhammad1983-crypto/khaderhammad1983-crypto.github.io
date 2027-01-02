@@ -139,7 +139,12 @@ FEEDS = [
     ("Google", "https://blog.google/technology/ai/rss/"),
     ("The Verge", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
     ("TechCrunch", "https://techcrunch.com/category/artificial-intelligence/feed/"),
+    # makers posting their own AI tools; each entry links to the tool's own website (readable, unlike Product Hunt pages)
+    ("Show HN", "https://hnrss.org/show?q=AI+OR+LLM+OR+GPT+OR+agent&points=15"),
 ]
+# Text of a bot-check or "verify you are human" page: not the tool's page, so it is never used as a source
+BLOCK_PAGE = re.compile(r"performing security verification|verify you are human|just a moment\.\.\.|attention required|"
+                        r"enable javascript and cookies to continue|checking your browser", re.I)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_FILE = os.path.join(ROOT, "articles.json")
@@ -443,6 +448,9 @@ def research(it, key):
     read through a page reader; Google Search grounding only as a last try."""
     notes = ""
     listing = reader(it.get("link", "")) if it.get("link") else ""
+    if listing and BLOCK_PAGE.search(listing[:1500]):
+        log("listing page shows a bot check, not used:", it.get("link", ""))
+        listing = ""
     if listing:
         notes += listing[:4000]
         site = None
@@ -455,7 +463,7 @@ def research(it, key):
                 break
         if site:
             own = reader(site)
-            if own:
+            if own and not BLOCK_PAGE.search(own[:1500]):
                 notes += "\n\nOFFICIAL WEBSITE (" + site + "):\n" + own[:4000]
     if len(notes) >= 400 or not GROUNDING_OK[0]:
         return notes[:8000]
@@ -770,6 +778,8 @@ First draft (for reference):
 
 def add_one(it, iid, key, articles, used_slugs, now, manual=None):
         page = source_text(it["link"])
+        if BLOCK_PAGE.search(page[:1500]):
+            page = ""
         if len(page) < 400 and manual is not None:  # an editor's pick: read the page in the browser too
             shown = browser_text(it["link"])
             if len(shown) > len(page):
